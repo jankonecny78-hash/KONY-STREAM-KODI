@@ -1,0 +1,26 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: KONY STREAM 0.1.0\n"
+"Language: en_GB\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "#32000"
+msgid "Streaming services (in preparation)"
+msgstr "Streaming services (in preparation)"
+
+msgctxt "#32001"
+msgid "Oneplay username / e-mail"
+msgstr "Oneplay username / e-mail"
+
+msgctxt "#32002"
+msgid "Oneplay password"
+msgstr "Oneplay password"
+
+msgctxt "#32003"
+msgid "Prima+ username / e-mail"
+msgstr "Prima+ username / e-mail"
+
+msgctxt "#32004"
+msgid "Prima+ password"
+msgstr "Prima+ password"

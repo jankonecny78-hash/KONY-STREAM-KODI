@@ -1,0 +1,17 @@
+KONY STREAM KODI - PRVNI PUBLIKACE
+
+1. Otevrite https://github.com/new
+2. Owner: jankonecny78-hash
+3. Repository name: KONY-STREAM-KODI
+4. Visibility: Public
+5. Create repository (muzete zapnout Add README).
+6. Nainstalujte GitHub Desktop z https://desktop.github.com/ a prihlaseni stejnym uctem.
+7. File > Clone repository, vyberte KONY-STREAM-KODI.
+8. Z tohoto balicku zkopirujte VSECHNY soubory a slozky do klonovaneho adresare repozitare.
+9. V GitHub Desktop provedte Commit to main, potom Push origin.
+10. V prohlizeci GitHub: Settings > Pages > Source: Deploy from a branch > Branch: main > Folder: /docs > Save.
+11. Overte ze funguje URL:
+    https://jankonecny78-hash.github.io/KONY-STREAM-KODI/addons.xml
+12. Stahnete ze stejne adresy repository.konystream-1.0.0.zip, nainstalujte ho v Kodi, a PAK doplnek KONY STREAM z tohoto repozitare.
+
+POZOR: 0.2.0 je testovaci verze. Nezverejnujte zadna hesla / osobni udaje.

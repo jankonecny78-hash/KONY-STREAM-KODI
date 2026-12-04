@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="plugin.video.konystream" name="KONY STREAM" version="0.2.0" provider-name="KONY STREAM">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+    </requires>
+    <extension point="xbmc.python.pluginsource" library="default.py">
+        <provides>video</provides>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="cs_CZ">Televizní katalog KONY STREAM pro Kodi</summary>
+        <description lang="cs_CZ">Testovací verze 0.2.0: katalog ČT, přehrávání HLS/DASH, test přehrávače, přesnější diagnostika, oblíbené a historie. Integrace dalších služeb se připravují.</description>
+        <summary lang="en_GB">KONY STREAM video catalogue for Kodi</summary>
+        <description lang="en_GB">Version 0.2.0: Czech Television catalogue, HLS/DASH playback, player diagnostics, favourites and history. Additional services are planned.</description>
+        <disclaimer lang="cs_CZ">Neoficiální doplněk. Není spojen s Českou televizí ani jinými poskytovateli. Přehrávání závisí na dostupnosti, regionu a technických podmínkách služeb.</disclaimer>
+        <disclaimer lang="en_GB">Unofficial add-on, not affiliated with any streaming provider. Availability, playback and region restrictions are determined by each service.</disclaimer>
+        <platform>all</platform>
+        <language>cs en</language>
+        <license>MIT</license>
+        <assets>
+            <icon>resources/icon.png</icon>
+            <fanart>resources/fanart.jpg</fanart>
+        </assets>
+    </extension>
+</addon>

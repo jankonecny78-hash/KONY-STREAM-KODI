@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+*.log
+.cache/
+build/
+site/
+.env
+.env.*
+*.db
+!docs/**/*.zip
+!docs/*.zip
