@@ -1,0 +1,8 @@
+KONY STREAM v0.6.6 – VYSSI BANNER A JEDNODUSSI MENU
+
+1) PRO INSTALACI V KODI: rozbalovat nemusite. Pouzijte soubor plugin.video.konystream-0.6.6.zip.
+2) PRO GITHUB: rozbalte ZIP KONY_STREAM_GITHUB_066_WEB_UPLOAD.zip a nahrajte jeho obsah do korene vetve main; zachovejte slozku docs/ pro GitHub Pages.
+3) Pridava se nove docs/plugin.video.konystream/plugin.video.konystream-0.6.6.zip a aktualizuje docs/addons.xml, addons.xml.md5 a version.json.
+4) Grafika: vyssi banner, 3 rady poradu, zanry jsou jen na barevnych tlacitkach (ne v levem menu); odstraneny nadbytecne texty.
+5) Funkce: katalogy, auto-nacitani, TMDB, historii, seznam a prehravani ponechava puvodni verze.
+6) Kodi neprobehlo v tomto prostredi: po instalaci otestujte obrazovku a pohyb dalkovym ovladacem.

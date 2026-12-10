@@ -1,13 +1,13 @@
 {
-  "latest_version": "0.6.5",
-  "released_at": "2026-12-10T20:33:50+00:00",
+  "latest_version": "0.6.6",
+  "released_at": "2026-12-10T20:57:26+00:00",
   "grace_days": 14,
   "release_notes": [
-    "Vyhledávání již neprohledává jen omezené domovské výběry: používá abecedně řazené, stránkované kategorie ČT Filmy, Seriály a Dokumenty.",
-    "Vyhledávání podle začátku názvu (například princezna) ignoruje diakritiku; v již načtených položkách hledá i uprostřed názvu.",
-    "Soukromá kontaktní e-mailová adresa byla odstraněna z aktuální distribuované verze.",
-    "Přehrávání i grafika z verze 0.6.4 zůstávají beze změny."
+    "Hlavní filmový banner byl zvětšen z 328 px na 436 px pro méně oříznutou fotografii.",
+    "Z levého menu odstraněna duplicitní položka Žánry; tlačítka žánrů vpravo zůstávají.",
+    "Odstraněny nadbytečné nápisy nad žánry a informace Další pořady automaticky.",
+    "Tři vodorovné řady pořadů se nadále vejdou na obrazovku 1080p. Navigace a přehrávání beze změny."
   ],
   "free_update": true,
-  "download_url": "https://jankonecny78-hash.github.io/KONY-STREAM-KODI/plugin.video.konystream/plugin.video.konystream-0.6.5.zip"
+  "download_url": "https://jankonecny78-hash.github.io/KONY-STREAM-KODI/plugin.video.konystream/plugin.video.konystream-0.6.6.zip"
 }
