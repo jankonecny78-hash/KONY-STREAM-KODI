@@ -15,6 +15,7 @@ import xbmcvfs
 
 import ct_client as ct
 import ct_categories
+import catalog_search
 import library
 import version_ui
 from cache import cached
@@ -157,7 +158,7 @@ def legacy_root():
     add("[B]ČT iVysílání – aktuální nabídka[/B]", "ct_home", plot="Nativní katalog ČT")
     add("[B]ČT – tematické kategorie (aktuální nabídka)[/B]", "ct_categories",
         plot="Výběry ČT rozdělené podle tématu jejich původních řádků; nejde o celý archiv.")
-    add("Hledat v načtené nabídce", "search", plot="Hledá v úvodních řádcích katalogu ČT")
+    add("Hledat v katalogu ČT", "search", plot="Hledá v katalogu filmů, seriálů a dokumentů ČT")
     add("[B]TEST: Přehrávač Kodi (nezávislé video)[/B]", "player_test", isfolder=False, playable=True, plot="Veřejný testovací HLS stream od Mux; nevyžaduje ČT")
     add("[B]Diagnostika ČT / přehrávání[/B]", "diagnostics", plot="Ověření dostupnosti katalogu ČT a Kodi InputStream Adaptive")
     add("Moje oblíbené", "favorites")
@@ -320,21 +321,22 @@ def episodes(show_id, season_id="", offset=0):
 
 
 def search():
-    word = DIALOG.input("Hledat v aktuální nabídce ČT", type=xbmcgui.INPUT_ALPHANUM).strip()
+    word = DIALOG.input("Hledat v katalogu ČT", type=xbmcgui.INPUT_ALPHANUM).strip()
     if not word:
         return finish()
-    key = title_normalized(word)
-    hits = []
-    seen = set()
-    # ČT's homepage is not a global index; search only the currently loaded part.
-    for offset in (0, 6, 12, 18):
-        for row in cached_home(offset):
-            for card in row["items"]:
-                if key in title_normalized(card["title"]) and card["id"] not in seen:
-                    hits.append(card)
-                    seen.add(card["id"])
+    # The backend uses the same cached and paginated category pages as TV mode.
+    local = []
+    try:
+        for row in cached_home(0):
+            local.extend(row.get("items", []))
+    except Exception:
+        pass
+    hits, problems = catalog_search.find_titles(word, cached_category, local)
     if not hits:
-        info("V načtené nabídce nic nenalezeno. Nejde zatím o vyhledávání celého archivu.")
+        info("Vyhledávání nebylo dokončeno pro všechny kategorie ČT." if problems else
+             "Nenalezeno. Vyhledávání pokrývá začátky názvů filmů, seriálů a dokumentů ČT.")
+    elif problems:
+        info("Část katalogu ČT nebyla dostupná; zobrazuji nalezené výsledky.")
     for card in hits:
         add_show(card)
     finish("tvshows")
@@ -548,19 +550,18 @@ def diagnostics():
 
 
 def about():
-    DIALOG.textviewer("KONY STREAM 0.5.1", (
+    DIALOG.textviewer("KONY STREAM 0.6.5", (
         "KONY STREAM – testovací video doplněk pro Kodi 19+.\n\n"
         "Funkční části: ČT katalog, detail pořadů, sezóny, epizody, oblíbené, "
         "historie a pokus o přehrání podporovaných nechráněných manifestů.\n\n"
         "Nové: televizní detail filmu/seriálu, grafické sezóny/epizody a volitelné TMDB obsazení s filmografií.\n"
-        "Vyhledávání: pouze položky aktuálního úvodního katalogu ČT.\n"
+        "Vyhledávání: katalog ČT podle začátku názvu, doplněný o již načtené tituly.\n"
         "Oneplay/Prima+: připravené přihlašovací položky, nikoliv funkční integrace.\n"
         "ČT může měnit API, přístup či regionální podmínky.\n\n"
         "Aktualizace: vždy zdarma, stará verze je podporována 14 dní od vydání nové.\n"
         "Fotografie a obsazení: TMDB po vložení vlastního API klíče.\n"
         "This product uses the TMDB API but is not endorsed or certified by TMDB.\n"
         "Zdroj: https://www.themoviedb.org\n"
-        "Podpora: jan.konecny@sasgroup.cz"
     ))
 
 

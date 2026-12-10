@@ -18,6 +18,7 @@ import xbmcgui
 
 import ct_client as ct
 import ct_categories
+import catalog_search
 import library
 
 NAV = {101: "home", 102: "films", 103: "series", 104: "docs",
@@ -430,13 +431,22 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
         self._set_rails(split_rails(cards, NAV_LABELS[section].upper(), self.ROW_SIZE), "favorites" if favorite else "history", section)
 
     def show_search(self):
-        term = xbmcgui.Dialog().input("Vyhledat v načtené nabídce ČT", type=xbmcgui.INPUT_ALPHANUM).strip()
+        term = xbmcgui.Dialog().input("Vyhledat v katalogu ČT", type=xbmcgui.INPUT_ALPHANUM).strip()
         if not term:
             return
-        result = [c for c in deduplicate(self.rows, True) if fold(term) in fold(c.get("title"))]
+        local = deduplicate(self.rows, True)
+        local.extend(c for group in self.catalog.values() for c in group)
+        if not self.get_category:
+            self._notice("Katalogové vyhledávání není dostupné.")
+            return
+        self._notice("Hledám v katalogu ČT…")
+        result, problems = catalog_search.find_titles(term, self.get_category, local)
         self._set_rails(split_rails(result, "VÝSLEDKY  •  " + term[:28].upper(), self.ROW_SIZE), "search", 108)
-        if not result:
-            self._notice("Nenalezeno v načtené nabídce ČT.")
+        if problems:
+            self._notice("Část katalogu ČT nebyla dostupná." if result else
+                         "Vyhledávání se nepodařilo dokončit. Zkus to znovu.")
+        elif not result:
+            self._notice("Nenalezeno. Zkus začátek názvu pořadu.")
 
     def _reload(self):
         if self.mode == "home": self.show_home()

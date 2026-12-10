@@ -1,3 +1,9 @@
+0.6.5
+- Hledání napříč kategoriemi ČT podle začátku názvu, s využitím indexovaného stránkování.
+- Diakritika a velikost písmen se ignorují.
+- Odstraněna soukromá kontaktní e-mailová adresa z doplňku.
+- Přímé HLS/DASH přehrávání nebylo měněno.
+
 KONY STREAM 0.6.4
 - Automatické načítání dalších stránek výběrů ČT při listování dolů.
 - Odstraněno tlačítko Načíst další; fokus zůstává na katalogu.

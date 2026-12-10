@@ -1,0 +1,7 @@
+KONY STREAM v0.6.5 – HLEDANI ČT A OCHRANA SOUKROMI
+1. V Kodi nainstalujte plugin.video.konystream-0.6.5.zip a vyzkousejte hledani princezna.
+2. Vyhledavani prohledava abecedne razene kategorie podle ZACATKU NAZVU; u jiz nactenych titulu i cely nazev. Nejde o fulltext v popisech a epizodach.
+3. Po uspesnem testu rozbalte GitHub ZIP a nahrajte jeho obsah do korene vetve main.
+4. GitHub Pages vyzaduje docs/. Starsi soubory v docs se automaticky nemazou.
+5. Stare historicke ZIPy na GitHubu mohou stale obsahovat puvodni kontakt; pro uplne odstraneni z historie je nutne je zvlast smazat a upravit historii repozitare.
+6. Ponechte si posledni nastaveni HLS InputStream Adaptive a DXVA2, pokud prehravani funguje.

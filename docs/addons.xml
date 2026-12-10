@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<addons><addon id="plugin.video.konystream" name="KONY STREAM" version="0.6.4" provider-name="KONY STREAM">
+<addons><addon id="plugin.video.konystream" name="KONY STREAM" version="0.6.5" provider-name="KONY STREAM">
   <requires>
     <import addon="xbmc.python" version="3.0.0" />
   </requires>
@@ -8,12 +8,12 @@
   </extension>
   <extension point="xbmc.addon.metadata">
     <summary lang="cs_CZ">Televizní katalog KONY STREAM pro Kodi</summary>
-    <description lang="cs_CZ">0.6.4: automatické průběžné načítání celého kategoriálního katalogu ČT Filmy, Seriály a Dokumenty (GraphQL), bez tlačítka. Menší dvouřádkové názvy plakátů, přehrávání beze změny. Kategorie se načítají podle dostupnosti API.</description>
+    <description lang="cs_CZ">0.6.5: Opravené vyhledávání podle začátku názvu napříč katalogem ČT Filmy/Seriály/Dokumenty, včetně diakritiky a již načtených titulů. Odstraněn soukromý kontakt ze všech nově distribuovaných souborů.</description>
     <summary lang="en_GB">KONY STREAM video catalogue for Kodi</summary>
-    <description lang="en_GB">KONY STREAM 0.6.4: automatic browse pagination, two-line card titles; live sidebar navigation, full-width hero, smaller two-line titles, three visible poster rows and CT catalogue pagination. Prima+ and Oneplay not connected yet.</description>
+    <description lang="en_GB">0.6.5: Catalogue-backed indexed prefix title search across Czech Television films, series and documentaries; removed private contact. Previous playback preserved.</description>
     <disclaimer lang="cs_CZ">Neoficiální doplněk. Není spojen s Českou televizí ani jinými poskytovateli. Přehrávání závisí na dostupnosti, regionu a technických podmínkách služeb.</disclaimer>
     <disclaimer lang="en_GB">Unofficial add-on, not affiliated with any streaming provider. Availability, playback and region restrictions are determined by each service.</disclaimer>
-    <news>0.6.4: Kategoriální katalog ČT Filmy/Seriály/Dokumenty s automatickým stránkováním při posunu dolů, odstraněno tlačítko Načíst další, větší prostor pro dvojřádkové názvy. 0.6.3: focus horních tlačítek, čitelný popis, duplicitní stránky výběrů ČT. 0.6.2: Okamžité zvýraznění i přepnutí obsahu levého menu při posunu; banner přes celou šířku, menší texty, dvojřádkové názvy, tři řady svislých plakátů, šipkové procházení dalších řad. Přehrávání beze změny. 0.6.1: Oprava velkého písma, více vrstev na kartách, ořezu banneru, návaznosti výběru a přehlednějšího levého menu. 0.6.0: Schválený levý televizní panel, filmový banner, tematické karty a svislé plakáty, více řad a podpora pro budoucí sjednocení tří služeb. 0.5.1: moderní tmavá hlavní obrazovka TV se dvěma vodorovnými řadami; TMDB má vlastní kategorii v nastavení; lze použít API klíč v3 nebo Read Access Token. Detaily a přehrávání beze změny.</news>
+    <news>0.6.5: Hledání v katalogu ČT podle začátku názvu, příklady princezna / komisař; ignoruje diakritiku. Odstranění osobní e-mailové adresy. Ostatní funkcionalita a přehrávání beze změny. 0.6.4: Kategoriální katalog ČT Filmy/Seriály/Dokumenty s automatickým stránkováním při posunu dolů, odstraněno tlačítko Načíst další, větší prostor pro dvojřádkové názvy. 0.6.3: focus horních tlačítek, čitelný popis, duplicitní stránky výběrů ČT. 0.6.2: Okamžité zvýraznění i přepnutí obsahu levého menu při posunu; banner přes celou šířku, menší texty, dvojřádkové názvy, tři řady svislých plakátů, šipkové procházení dalších řad. Přehrávání beze změny. 0.6.1: Oprava velkého písma, více vrstev na kartách, ořezu banneru, návaznosti výběru a přehlednějšího levého menu. 0.6.0: Schválený levý televizní panel, filmový banner, tematické karty a svislé plakáty, více řad a podpora pro budoucí sjednocení tří služeb. 0.5.1: moderní tmavá hlavní obrazovka TV se dvěma vodorovnými řadami; TMDB má vlastní kategorii v nastavení; lze použít API klíč v3 nebo Read Access Token. Detaily a přehrávání beze změny.</news>
     <platform>all</platform>
     <language>cs en</language>
     <license>MIT</license>
