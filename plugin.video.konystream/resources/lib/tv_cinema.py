@@ -170,8 +170,9 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
                     fresh += 1
             added += fresh
             if not fresh:
-                self.end = True
-                break
+                # ČT homepage sometimes repeats editorial sections between pages.
+                # A duplicate page is not evidence that the full catalog ended.
+                continue
         self.setProperty("kony.counter", "%d TITULŮ ČT" % len(deduplicate(self.rows)))
         return added
 
@@ -244,7 +245,7 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
                 year = str(detail.get("year") or "")[:4]
                 item.setProperty("hero_meta", "   •   ".join(x for x in ("HD", year, genres) if x))
                 description = str(detail.get("shortDescription") or "")
-                item.setProperty("hero_description", description[:155].rsplit(" ", 1)[0] + "…" if len(description)>155 else (description or "Otevřete podrobný profil pořadu."))
+                item.setProperty("hero_description", description[:94].rsplit(" ", 1)[0] + "…" if len(description)>94 else (description or "Otevřete podrobný profil pořadu."))
             contents.append(item)
         if contents:
             control.addItems(contents)
@@ -290,7 +291,7 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
         year = str(detail.get("year") or "")[:4]
         self.setProperty("kony.hero.meta", "    •    ".join(s for s in ("HD", year, genre) if s))
         description = str(detail.get("shortDescription") or "")
-        self.setProperty("kony.hero.description", (description[:155].rsplit(" ", 1)[0] + "…") if len(description) > 155
+        self.setProperty("kony.hero.description", (description[:94].rsplit(" ", 1)[0] + "…") if len(description) > 94
                          else (description or "Otevřete podrobný profil pořadu a dostupné epizody."))
         _poster, backdrop = self._art(card)
         self.setProperty("kony.hero.image", backdrop)
@@ -317,7 +318,7 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
         count = len(self.rails)
         self.setProperty("kony.rail.more", ("ŘADY %s–%s / %s" % (
             self.rail_start + 1, min(self.rail_start + len(VISIBLE_RAILS), count), count)) if count else "")
-        self.setProperty("kony.more", "NAČÍST DALŠÍ ČT" if not self.end else "DALŠÍ TITULY NENALEZENY")
+        self.setProperty("kony.more", "NAČÍST DALŠÍ VÝBĚRY ČT" if not self.end else "KONEC VÝBĚRŮ ČT")
         self._hero(first, fetch=False)
 
     def show_home(self):
@@ -405,7 +406,7 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
 
     def _more(self):
         if not self._get_more(3):
-            self._notice("ČT nevrátila další tematické výběry.")
+            self._notice("Další domovské výběry ČT nejsou dostupné. To není celý archiv iVysílání.")
             return
         self._reload()
         self.setFocusId(500 if self.panels[500] else 400)
@@ -528,6 +529,8 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
             self._sync_hero_selection(self.last_focus)
         self.last_focus = controlId
         self.setProperty("kony.focus.id", str(controlId))
+        actions = {250: "VÝBĚR: DETAIL", 251: "VÝBĚR: PŘEHRÁT", 252: "VÝBĚR: MŮJ SEZNAM", 260: "VÝBĚR: DALŠÍ VÝBĚRY ČT"}
+        self.setProperty("kony.focus.action", actions.get(controlId, ""))
         if controlId in NAV:
             self._navigate_focused(controlId)
 

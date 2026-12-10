@@ -513,9 +513,9 @@
     </control>
     <control type="textbox">
       <left>313</left>
-      <top>174</top>
+      <top>172</top>
       <width>720</width>
-      <height>66</height>
+      <height>58</height>
       <label>$INFO[Window.Property(kony.hero.description)]</label>
       <font>font10</font>
       <textcolor>FFEEE9F5</textcolor>
@@ -559,9 +559,9 @@
     </control>
     <control type="textbox">
       <left>313</left>
-      <top>174</top>
+      <top>172</top>
       <width>720</width>
-      <height>66</height>
+      <height>58</height>
       <label>$INFO[Container(500).ListItem.Property(hero_description)]</label>
       <font>font10</font>
       <textcolor>FFEEE9F5</textcolor>
@@ -605,9 +605,9 @@
     </control>
     <control type="textbox">
       <left>313</left>
-      <top>174</top>
+      <top>172</top>
       <width>720</width>
-      <height>66</height>
+      <height>58</height>
       <label>$INFO[Container(501).ListItem.Property(hero_description)]</label>
       <font>font10</font>
       <textcolor>FFEEE9F5</textcolor>
@@ -651,9 +651,9 @@
     </control>
     <control type="textbox">
       <left>313</left>
-      <top>174</top>
+      <top>172</top>
       <width>720</width>
-      <height>66</height>
+      <height>58</height>
       <label>$INFO[Container(502).ListItem.Property(hero_description)]</label>
       <font>font10</font>
       <textcolor>FFEEE9F5</textcolor>
@@ -667,12 +667,12 @@
       <height>45</height>
       <label>PŘEHRÁT</label>
       <font>font10</font>
-      <textcolor>FFE7E0EE</textcolor>
+      <textcolor>FFE6DAF3</textcolor>
       <focusedcolor>FFFFFFFF</focusedcolor>
       <align>center</align>
       <aligny>center</aligny>
-      <texturefocus>$INFO[Window.Property(kony.button.focus)]</texturefocus>
-      <texturenofocus>$INFO[Window.Property(kony.static.sidebar_active_060)]</texturenofocus>
+      <texturefocus>special://home/addons/plugin.video.konystream/resources/media/cta_focus_063.png</texturefocus>
+      <texturenofocus>special://home/addons/plugin.video.konystream/resources/media/cta_idle_063.png</texturenofocus>
       <onup>101</onup>
       <ondown>400</ondown>
       <onleft>101</onleft>
@@ -685,12 +685,12 @@
       <height>45</height>
       <label>DETAIL</label>
       <font>font10</font>
-      <textcolor>FFE7E0EE</textcolor>
+      <textcolor>FFE6DAF3</textcolor>
       <focusedcolor>FFFFFFFF</focusedcolor>
       <align>center</align>
       <aligny>center</aligny>
-      <texturefocus>$INFO[Window.Property(kony.button.focus)]</texturefocus>
-      <texturenofocus>$INFO[Window.Property(kony.static.sidebar_active_060)]</texturenofocus>
+      <texturefocus>special://home/addons/plugin.video.konystream/resources/media/cta_focus_063.png</texturefocus>
+      <texturenofocus>special://home/addons/plugin.video.konystream/resources/media/cta_idle_063.png</texturenofocus>
       <onup>101</onup>
       <ondown>400</ondown>
       <onleft>251</onleft>
@@ -703,16 +703,16 @@
       <height>45</height>
       <label>+  MŮJ SEZNAM</label>
       <font>font10</font>
-      <textcolor>FFE7E0EE</textcolor>
+      <textcolor>FFE6DAF3</textcolor>
       <focusedcolor>FFFFFFFF</focusedcolor>
       <align>center</align>
       <aligny>center</aligny>
-      <texturefocus>$INFO[Window.Property(kony.button.focus)]</texturefocus>
-      <texturenofocus>$INFO[Window.Property(kony.static.sidebar_active_060)]</texturenofocus>
+      <texturefocus>special://home/addons/plugin.video.konystream/resources/media/cta_focus_063.png</texturefocus>
+      <texturenofocus>special://home/addons/plugin.video.konystream/resources/media/cta_idle_063.png</texturenofocus>
       <onup>101</onup>
       <ondown>400</ondown>
       <onleft>250</onleft>
-      <onright>252</onright>
+      <onright>260</onright>
     </control>
     <control type="label">
       <left>1510</left>
@@ -743,13 +743,13 @@
       <height>33</height>
       <label>$INFO[Window.Property(kony.more)]</label>
       <font>font10</font>
-      <textcolor>FFE7E0EE</textcolor>
+      <textcolor>FFE6DAF3</textcolor>
       <focusedcolor>FFFFFFFF</focusedcolor>
       <align>center</align>
       <aligny>center</aligny>
-      <texturefocus>$INFO[Window.Property(kony.button.focus)]</texturefocus>
-      <texturenofocus>-</texturenofocus>
-      <onup>101</onup>
+      <texturefocus>special://home/addons/plugin.video.konystream/resources/media/cta_focus_063.png</texturefocus>
+      <texturenofocus>special://home/addons/plugin.video.konystream/resources/media/cta_idle_063.png</texturenofocus>
+      <onup>252</onup>
       <ondown>400</ondown>
       <onleft>400</onleft>
       <onright>260</onright>
@@ -1051,6 +1051,54 @@
           <autoscroll>false</autoscroll>
         </control>
       </focusedlayout>
+    </control>
+    <control type="image">
+      <left>495</left>
+      <top>251</top>
+      <width>146</width>
+      <height>45</height>
+      <texture>special://home/addons/plugin.video.konystream/resources/media/cta_focus_border_063.png</texture>
+      <aspectratio>stretch</aspectratio>
+      <visible>Control.HasFocus(250)</visible>
+    </control>
+    <control type="image">
+      <left>317</left>
+      <top>251</top>
+      <width>166</width>
+      <height>45</height>
+      <texture>special://home/addons/plugin.video.konystream/resources/media/cta_focus_border_063.png</texture>
+      <aspectratio>stretch</aspectratio>
+      <visible>Control.HasFocus(251)</visible>
+    </control>
+    <control type="image">
+      <left>654</left>
+      <top>251</top>
+      <width>196</width>
+      <height>45</height>
+      <texture>special://home/addons/plugin.video.konystream/resources/media/cta_focus_border_063.png</texture>
+      <aspectratio>stretch</aspectratio>
+      <visible>Control.HasFocus(252)</visible>
+    </control>
+    <control type="image">
+      <left>1525</left>
+      <top>324</top>
+      <width>355</width>
+      <height>33</height>
+      <texture>special://home/addons/plugin.video.konystream/resources/media/cta_focus_border_063.png</texture>
+      <aspectratio>stretch</aspectratio>
+      <visible>Control.HasFocus(260)</visible>
+    </control>
+    <control type="label">
+      <left>930</left>
+      <top>259</top>
+      <width>700</width>
+      <height>27</height>
+      <label>$INFO[Window.Property(kony.focus.action)]</label>
+      <font>font10</font>
+      <textcolor>FFFFEEFF</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <visible>Control.HasFocus(250) | Control.HasFocus(251) | Control.HasFocus(252)</visible>
     </control>
   </controls>
 </window>

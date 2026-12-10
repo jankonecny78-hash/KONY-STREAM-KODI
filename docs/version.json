@@ -1,15 +1,13 @@
 {
-  "latest_version": "0.6.2",
-  "released_at": "2026-12-10T19:51:00+00:00",
+  "latest_version": "0.6.3",
+  "released_at": "2026-12-10T20:04:10+00:00",
   "grace_days": 14,
   "release_notes": [
-    "Levé menu okamžitě označuje zvolenou sekci a současně přepíná obsah bez tlačítka OK.",
-    "Velký horní banner vyplňuje celou pravou část obrazovky.",
-    "Názvy pořadů se zobrazují menším písmem na nejvýše dvou řádcích.",
-    "Tři samostatné řady filmových plakátů, které lze posouvat šipkami dál.",
-    "Žánry jsou dostupné v sekcích Filmy, Seriály a Dokumenty.",
-    "Funkční přehrávání ČT a uložený TMDB API klíč zůstávají nedotčeny."
+    "Výrazný fialový focus při výběru Přehrát, Detail, Můj seznam a Načíst další ČT.",
+    "Zkrácený popis na horním banneru, aby nepřekrýval tlačítka.",
+    "Duplicitní stránka domovských výběrů ČT již automaticky neukončuje stránkování.",
+    "Přehrávání ČT zůstává beze změny. Úplný katalog ČT není součástí tohoto vydání."
   ],
   "free_update": true,
-  "download_url": "https://jankonecny78-hash.github.io/KONY-STREAM-KODI/plugin.video.konystream/plugin.video.konystream-0.6.2.zip"
+  "download_url": "https://jankonecny78-hash.github.io/KONY-STREAM-KODI/plugin.video.konystream/plugin.video.konystream-0.6.3.zip"
 }

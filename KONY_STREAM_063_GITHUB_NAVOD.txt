@@ -1,0 +1,6 @@
+KONY STREAM v0.6.3 — OPRAVA FOCUSU
+1) Nejdříve vyzkoušejte samostatný ZIP přímo v Kodi.
+2) Teprve po potvrzení opravy rozbalte GitHub ZIP a nahrajte jeho obsah do kořene větve main.
+3) GitHub Pages používá složku docs, v ní jsou aktualizovaná metadata vydání.
+4) Starší vydání nemažte, pouze doplňte a přepište změněné soubory.
+5) Neobsahuje skutečný katalog ČT, pouze opravu fokusu a posunu domovských výběrů.
