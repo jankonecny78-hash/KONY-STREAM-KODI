@@ -1,16 +1,15 @@
 {
-  "latest_version": "0.6.0",
-  "released_at": "2026-12-10T19:16:31+00:00",
+  "latest_version": "0.6.1",
+  "released_at": "2026-12-10T19:30:00+00:00",
   "grace_days": 14,
   "release_notes": [
-    "Nová nativní hlavní obrazovka Kodi s levým menu a viditelně fokusovanou položkou.",
-    "Filmový hero banner používající skutečné ČT podklady, s přehráváním a detaily.",
-    "Vodorovné řady svislých filmových plakátů, doplňované ověřenými obrázky TMDB podle cache.",
-    "Žánry jsou dostupné na domovské obrazovce i v sekcích Filmy, Seriály a Dokumenty.",
-    "Vodorovné i svislé procházení a načítání dalších výběrů ČT.",
-    "Prima+ a Oneplay jsou zatím pouze připravené nepřipojené zdroje, bez vymyšlených titulů.",
-    "Stávající grafické detaily i přehrávání HLS/DASH zachovány."
+    "Oprava překrývání plakátů, menší texty a kompaktní filmové karty.",
+    "Horní banner zobrazí obrázek napravo se zachováním poměru stran a krátkým popisem.",
+    "Náhled pořadu při výběru filmů přímo sleduje skutečně zvolenou položku Kodi.",
+    "Levé menu má jasnou fokusovou barvu, oddělené indikátory sekcí a nové čitelné ikony.",
+    "Žánry používají obrázky bez předtištěného textu a Kodi vykreslí názvy jen jednou.",
+    "Přehrávání ČT HLS/DASH a uložená nastavení TMDB se nemění."
   ],
   "free_update": true,
-  "download_url": "https://jankonecny78-hash.github.io/KONY-STREAM-KODI/plugin.video.konystream/plugin.video.konystream-0.6.0.zip"
+  "download_url": "https://jankonecny78-hash.github.io/KONY-STREAM-KODI/plugin.video.konystream/plugin.video.konystream-0.6.1.zip"
 }

@@ -104,6 +104,7 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
         self.play_url = None
         self.route_url = None
         self.is_ready = False
+        self.last_focus = 101
 
     def _media(self, filename):
         return os.path.join(self.addon.getAddonInfo("path"), "resources", "media", filename)
@@ -209,13 +210,22 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
             label = str(card.get("title") or "Pořad")
             item = xbmcgui.ListItem(label=label, offscreen=True)
             if genre:
-                picture = self._media("genre_%s_060.png" % card.get("genre", "drama"))
+                picture = self._media("genre_%s_061.png" % card.get("genre", "drama"))
                 item.setArt({"thumb": picture, "poster": picture})
                 item.setProperty("genre", str(card.get("genre", "")))
             else:
                 poster, backdrop = self._art(card)
                 item.setArt({"thumb": poster, "poster": poster, "fanart": backdrop})
                 item.setProperty("source", "ČT")
+                detail = self._card_information(card, fetch=False)
+                title = str(detail.get("title") or card.get("title") or "Pořad")
+                item.setProperty("hero_title", title[:70])
+                item.setProperty("hero_kicker", "ČT iVYSÍLÁNÍ  •  " + ("SERIÁL" if detail and ct.is_series(detail) else "POŘAD"))
+                genres = ", ".join(str(x.get("title") or "") for x in (detail.get("flatGenres") or [])[:2] if isinstance(x,dict))
+                year = str(detail.get("year") or "")[:4]
+                item.setProperty("hero_meta", "   •   ".join(x for x in ("HD", year, genres) if x))
+                description = str(detail.get("shortDescription") or "")
+                item.setProperty("hero_description", description[:155].rsplit(" ", 1)[0] + "…" if len(description)>155 else (description or "Otevřete podrobný profil pořadu."))
             contents.append(item)
         if contents:
             control.addItems(contents)
@@ -261,7 +271,7 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
         year = str(detail.get("year") or "")[:4]
         self.setProperty("kony.hero.meta", "    •    ".join(s for s in ("HD", year, genre) if s))
         description = str(detail.get("shortDescription") or "")
-        self.setProperty("kony.hero.description", (description[:205].rsplit(" ", 1)[0] + "…") if len(description) > 205
+        self.setProperty("kony.hero.description", (description[:155].rsplit(" ", 1)[0] + "…") if len(description) > 155
                          else (description or "Otevřete podrobný profil pořadu a dostupné epizody."))
         _poster, backdrop = self._art(card)
         self.setProperty("kony.hero.image", backdrop)
@@ -427,13 +437,15 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
 
     def onInit(self):
         assets = {"kony.logo": "logo_kony.png", "kony.nav.focus": "sidebar_focus_060.png",
-                  "kony.hero.fade": "hero_mask_060.png", "kony.bg": "cinema_bg_060.png",
+                  "kony.hero.fade": "hero_mask_061.png", "kony.bg": "cinema_bg_060.png",
                   "kony.card.focus": "poster_focus_060.png", "kony.genre.focus": "genre_focus_060.png",
                   "kony.button.focus": "cta_focus_060.png"}
         for key, file in assets.items():
             self.setProperty(key, self._media(file))
-        for name in ("sidebar_bg_060.png", "sidebar_active_060.png"):
+        for name in ("sidebar_bg_060.png", "sidebar_active_060.png", "sidebar_marker_061.png"):
             self.setProperty("kony.static." + name[:-4], self._media(name))
+        for key in ("home","films","series","docs","genres","fav","history","search","settings"):
+            self.setProperty("kony.static.nav_"+key+"_061", self._media("nav_"+key+"_061.png"))
         self.setProperty("kony.provider.info", "ČT iVYSÍLÁNÍ  •  AKTIVNÍ")
         self.setProperty("kony.hero.image", self._media("hero_empty_060.jpg"))
         self._active(101)
@@ -445,8 +457,24 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
         except Exception:
             pass
 
+    def _sync_hero_selection(self, control_id):
+        cards = self.panels.get(control_id) or []
+        if not cards:
+            return
+        try:
+            index = self.getControl(control_id).getSelectedPosition()
+        except Exception:
+            return
+        if 0 <= index < len(cards):
+            self._hero(cards[index])
+
     def onFocus(self, controlId):
-        # Focus is visually drawn by Kodi's texturefocus, including side rail.
+        # Persist the selected poster when leaving its row (for the hero buttons).
+        # While inside a row, XML binds the hero DIRECTLY to the selected Kodi
+        # ListItem, never to an estimated next/previous position.
+        if self.last_focus in VISIBLE_RAILS and self.last_focus != controlId:
+            self._sync_hero_selection(self.last_focus)
+        self.last_focus = controlId
         self.setProperty("kony.focus.id", str(controlId))
 
     def onClick(self, controlId):
@@ -486,6 +514,7 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
             pos = self.getControl(controlId).getSelectedPosition()
             cards = self.panels.get(controlId) or []
             if 0 <= pos < len(cards):
+                self._hero(cards[pos])
                 self._details(cards[pos])
 
     def onAction(self, action):
@@ -507,10 +536,6 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
             if key == 1 and pos <= 0:
                 self.setFocusId(self.active_section)
                 return
-            if key in (1, 2):
-                nextpos = pos + (-1 if key == 1 else +1)
-                if 0 <= nextpos < len(cards):
-                    self._hero(cards[nextpos])
             if key in (4, 104) and focus == 501:
                 if self.rail_start + 2 < len(self.rails):
                     self.rail_start += 1

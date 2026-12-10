@@ -1,3 +1,8 @@
+0.6.1 (10.12.2026)
+- Kompaktní TV obrazovka, opravená navigace a filmové karty bez překryvu.
+- Výběr v horním náhledu sleduje skutečně zvolenou kartu.
+- Přehrávání ČT a nastavení TMDB beze změny.
+
 KONY STREAM 0.6.0 – CINEMA TV HOME
 ---------------------------------
 - Nová filmová domovská obrazovka s jediným levým menu a viditelným fokusem.
