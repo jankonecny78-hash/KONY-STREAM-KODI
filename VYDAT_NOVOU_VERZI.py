@@ -35,7 +35,7 @@ if __name__ == "__main__":
         history[current_version] = published_at
     prior.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     raw_changelog = (ROOT / 'plugin.video.konystream' / 'resources' / 'CHANGELOG.txt').read_text(encoding='utf-8')
-    notes = [line.lstrip('•- ').strip() for line in raw_changelog.splitlines() if line.startswith(('•', '- '))]
+    notes = [line.lstrip('•- ').strip() for line in raw_changelog.split('\n\n', 1)[0].splitlines() if line.startswith(('•', '- '))]
     manifest = {
         'latest_version': current_version,
         'released_at': history[current_version],

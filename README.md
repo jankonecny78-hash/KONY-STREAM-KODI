@@ -1,3 +1,25 @@
+# KONY STREAM Kodi 0.5.0 – grafické detaily, sezóny, epizody a obsazení
+
+**Vývojová testovací verze pro Kodi 20+ (Python 3).** Podklad vychází z funkčního přehrávání ČT ve verzi 0.4.2 a **nemění** jeho stream resolver ani HLS/DASH předání. V Kodi je nutné ověřit vizuální rozložení a chování na skutečné televizi.
+
+## TV ovládání
+
+- V úvodním televizním katalogu stiskni OK na filmu či seriálu → **nové celoobrazovkové okno detailu**.
+- Film → **Přehrát film** → přehrávač ČT z 0.4.2.
+- Seriál → **Vybrat sérii** → **grafické karty seriálových řad** → zvol sérii → **grafický přehled epizod** s fotografií, popisem, délkou (pokud dostupná) → vyber epizodu.
+- V detailu se zobrazí klikací fotografie herců a režisérů, pokud se pro pořad spolehlivě podaří dohledat metadata TMDB.
+- Kliknutí na osobu → její **profil a filmografie**; díla mimo aktuální ČT katalog mají pouze informační detail, přehrávání se nevymýšlí.
+- Šipky/OK/Zpět ovládají grafické okno; původní seznam slouží jako záloha při chybě vykreslení.
+
+## Volitelné TMDB fotografie herců a filmografie
+
+1. V Kodi otevři **KONY STREAM → Nastavení → Přihlašovací údaje**.
+2. Do pole **TMDB API klíč (nepovinný – fotografie herců a filmografie)** vlož vlastní TMDB v3 API klíč (32 hexadecimálních znaků).
+3. Klíč lze získat u svého účtu na [TMDB](https://www.themoviedb.org/settings/api). Bez vlastního klíče zůstanou filmové detaily a epizody ČT funkční, ale fotky obsazení nebudou dostupné.
+4. Údaje z TMDB jsou přiřazovány jen při spolehlivé shodě názvu, není tedy garantováno přiřazení u každého pořadu.
+
+**TMDB:** This product uses the TMDB API but is not endorsed or certified by TMDB. TMDB vyžaduje uvedení zdroje, použití schváleného loga a dodržení licenčních podmínek; pro komerční použití může vyžadovat licenci. Viz [oficiální TMDB FAQ](https://developer.themoviedb.org/docs/faq). API klíče, cookies a hesla nikdy neposílejte na veřejný GitHub.
+
 # Kodi 0.4.2 – kompatibilita přehrávání s Kodi 20
 
 Při používání ČT v KONY STREAM se některým uživatelům pravidelně zasekává obraz, zatímco zvuk jde dál. Verze 0.4.2 opravuje parametr `inputstream.adaptive.manifest_type`, který Kodi 20 vyžaduje; 0.4.1 jej chybně vynechala. Volba HLS přes InputStream Adaptive a volitelně DASH zůstává dostupná. Toto je testovací alternativní metoda přehrávání, nikoli garantované odstranění problému.
@@ -6,7 +28,7 @@ Při používání ČT v KONY STREAM se některým uživatelům pravidelně zase
 
 **Nevypínej globální hardwarovou akceleraci automaticky všem uživatelům**. DXVA2 je systémové nastavení Kodi a výsledek závisí na ovladači, GPU a kodeku. Na tomto konkrétním Windows PC uživatel pozoroval zlepšení po jejím vypnutí.
 
-# KONY STREAM pro Kodi (vývojová verze 0.4.2)
+# KONY STREAM pro Kodi (vývojová verze 0.5.0)
 
 Neoficiální testovací doplněk pro Kodi 19+ (Python 3). Projekt je ve vývoji. Přehrávání ČT zatím **nebylo potvrzeno na všech zařízeních**. Prima+ a Oneplay zatím **nemají funkční přihlášení ani přehrávání**, pouze konfiguraci.
 

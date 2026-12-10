@@ -36,3 +36,7 @@ msgstr "Use InputStream Adaptive for Czech TV HLS (recommended)"
 msgctxt "#32007"
 msgid "Prefer DASH for Czech TV"
 msgstr "Czech TV: prefer DASH over HLS (test)"
+
+msgctxt "#32008"
+msgid "TMDB API key (optional for cast/filmography)"
+msgstr "TMDB API key (optional – actor photos and filmography)"

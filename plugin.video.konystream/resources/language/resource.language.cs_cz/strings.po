@@ -37,3 +37,7 @@ msgstr "Přehrávat ČT HLS přes InputStream Adaptive (doporučeno)"
 msgctxt "#32007"
 msgid "Prefer DASH for Czech TV"
 msgstr "ČT: upřednostnit DASH před HLS (test)"
+
+msgctxt "#32008"
+msgid "TMDB API key (optional for cast/filmography)"
+msgstr "TMDB API klíč (nepovinný – fotografie herců a filmografie)"

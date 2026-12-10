@@ -1,0 +1,16 @@
+KONY STREAM KODI 0.5.0 - NAVOD K PUBLIKACI
+
+1) Rozbalte KONY_STREAM_GITHUB_050.zip.
+2) Otevřete https://github.com/jankonecny78-hash/KONY-STREAM-KODI/upload/main
+3) Pretahnete vsechny soubory a slozky z rozbaleneho archivu do korene repozitare.
+4) Kliknete na Commit changes a potvrďte.
+5) Overte: https://jankonecny78-hash.github.io/KONY-STREAM-KODI/version.json
+   MUSI ukazovat latest_version 0.5.0 a free_update true.
+6) V Kodi pouzijte Doplňky > Moje doplňky > KONY STREAM > Aktualizovat.
+   Repozitar KONY STREAM Repository NEODINSTALOVAVEJTE.
+7) Spustte KONY STREAM, vyberte serial, serii a epizodu.
+8) Pro fotografie hercu je treba vlozit vlastni TMDB v3 API klic v Nastaveni.
+9) Pokud se graficke okno nespusti, vypnete v Nastaveni polozku Televizni graficke rozhrani.
+
+Puvodni cteni streamu ze CT / InputStream Adaptive z 0.4.2 nebylo meneno.
+Nejde o otestovanou aplikaci v Kodi na fyzickem zarizeni; Kodi je nutne otestovat.

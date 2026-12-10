@@ -173,6 +173,26 @@ class KonyWindow(xbmcgui.WindowXMLDialog):
         # Full service-wide name, actor, director search is planned for TMDB milestone.
 
     def show_detail(self, card):
+        """New full-screen detail, cast, seasons and episode cards.
+
+        Keep the proven list-style detail as an emergency fallback if a
+        particular Kodi skin/device cannot open the WindowXMLDialog.
+        """
+        try:
+            from details_ui import open_detail
+            play = open_detail(self.addon, card, self.get_show, self.favorites_file,
+                               os.path.join(os.path.dirname(self.favorites_file), "cache", "tmdb"),
+                               home_cards=unique_cards(self.rows))
+            if play:
+                self.queue_play = self.root + "?" + urlencode(dict(play, action="play"))
+                self.close()
+            return
+        except Exception as exc:
+            xbmc.log("[KONY STREAM TV] nové detaily: " + type(exc).__name__, xbmc.LOGWARNING)
+            xbmcgui.Dialog().notification("KONY STREAM", "Náhradní zobrazení detailu")
+            self._legacy_show_detail(card)
+
+    def _legacy_show_detail(self, card):
         show_id = str(card.get("id") or "")
         if not ct.valid_id(show_id):
             return

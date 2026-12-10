@@ -244,6 +244,21 @@ def ct_row(offset, index):
 
 
 def show(show_id):
+    # Native detail is also available when navigating from a classic Kodi list.
+    if ADDON.getSetting("tv_ui").lower() != "false":
+        try:
+            from details_ui import open_detail
+            obj = cached_show(show_id)
+            img = obj.get("images") or {}
+            card = {"id": show_id, "title": obj.get("title") or "Pořad", "image": img.get("card") or ""}
+            play = open_detail(ADDON, card, cached_show, fav_path(),
+                               os.path.join(folder_path(), "cache", "tmdb"))
+            if play:
+                xbmc.executebuiltin("PlayMedia(%s)" % href("play", **play))
+            finish()
+            return
+        except Exception as exc:
+            log_event("TV DETAIL", "Náhradní seznam: " + type(exc).__name__)
     obj = cached_show(show_id)
     title = str(obj.get("title") or "Bez názvu")
     img = obj.get("images") or {}
@@ -509,7 +524,7 @@ def diagnostics():
     kodi_ver = xbmc.getInfoLabel("System.BuildVersion") if hasattr(xbmc, "getInfoLabel") else "nezjištěno"
     adaptive = bool(xbmc.getCondVisibility("System.HasAddon(inputstream.adaptive)"))
     messages = [
-        "KONY STREAM 0.4.0",
+        "KONY STREAM 0.5.0",
         "Kodi: %s" % kodi_ver,
         "InputStream Adaptive: %s" % ("Nainstalován" if adaptive else "Chybí / je zakázán"),
         "Test veřejného HLS videa najdete v hlavním menu.",
@@ -528,15 +543,18 @@ def diagnostics():
 
 
 def about():
-    DIALOG.textviewer("KONY STREAM 0.4.1", (
+    DIALOG.textviewer("KONY STREAM 0.5.0", (
         "KONY STREAM – testovací video doplněk pro Kodi 19+.\n\n"
         "Funkční části: ČT katalog, detail pořadů, sezóny, epizody, oblíbené, "
         "historie a pokus o přehrání podporovaných nechráněných manifestů.\n\n"
-        "Nové: nastavení HLS InputStream Adaptive a přepnutí na DASH.\n"
+        "Nové: televizní detail filmu/seriálu, grafické sezóny/epizody a volitelné TMDB obsazení s filmografií.\n"
         "Vyhledávání: pouze položky aktuálního úvodního katalogu ČT.\n"
         "Oneplay/Prima+: připravené přihlašovací položky, nikoliv funkční integrace.\n"
         "ČT může měnit API, přístup či regionální podmínky.\n\n"
         "Aktualizace: vždy zdarma, stará verze je podporována 14 dní od vydání nové.\n"
+        "Fotografie a obsazení: TMDB po vložení vlastního API klíče.\n"
+        "This product uses the TMDB API but is not endorsed or certified by TMDB.\n"
+        "Zdroj: https://www.themoviedb.org\n"
         "Podpora: jan.konecny@sasgroup.cz"
     ))
 

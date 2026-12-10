@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.konystream" name="KONY STREAM" version="0.4.2" provider-name="KONY STREAM">
+<addon id="plugin.video.konystream" name="KONY STREAM" version="0.5.0" provider-name="KONY STREAM">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
     </requires>
@@ -8,12 +8,12 @@
     </extension>
     <extension point="xbmc.addon.metadata">
         <summary lang="cs_CZ">Televizní katalog KONY STREAM pro Kodi</summary>
-        <description lang="cs_CZ">KONY STREAM 0.4.2: oprava přehrávání ČT přes InputStream Adaptive v Kodi 20, včetně povinného typu manifestu. Grafika a knihovna beze změny.</description>
+        <description lang="cs_CZ">KONY STREAM 0.5.0: nová nativní obrazovka detailu filmů a seriálů, grafické sezóny/epizody, volitelné TMDB obsazení, profily herců a filmografie. Stabilní přehrávání ČT zachováno.</description>
         <summary lang="en_GB">KONY STREAM video catalogue for Kodi</summary>
-        <description lang="en_GB">KONY STREAM 0.4.2: fix InputStream Adaptive playback on Kodi 20 by providing mandatory manifest type and request headers. TV UI unchanged.</description>
+        <description lang="en_GB">KONY STREAM 0.5.0: native film/series detail, illustrated season and episode cards, optional TMDB cast, people profiles and filmography. Previous CT player preserved.</description>
         <disclaimer lang="cs_CZ">Neoficiální doplněk. Není spojen s Českou televizí ani jinými poskytovateli. Přehrávání závisí na dostupnosti, regionu a technických podmínkách služeb.</disclaimer>
         <disclaimer lang="en_GB">Unofficial add-on, not affiliated with any streaming provider. Availability, playback and region restrictions are determined by each service.</disclaimer>
-        <news>0.4.2: oprava kompatibility InputStream Adaptive s Kodi 20: manifest_type a hlavičky HLS/DASH; ostatní funkce beze změny.</news>
+        <news>0.5.0: moderní grafický detail filmu/seriálu; série a epizody bez běžných Kodi seznamů; fotografie herců, režiséři a filmografie (po zadání TMDB API klíče). Přehrávač ČT z 0.4.2 zachován.</news>
         <platform>all</platform>
         <language>cs en</language>
         <license>MIT</license>

@@ -1,3 +1,19 @@
+KONY STREAM 0.5.0 – GRAFICKÉ DETAILY
+===================================
+- Nový celoobrazovkový detail filmu či seriálu v tmavém TV stylu.
+- Film: tlačítko Přehrát film přímo v detailu.
+- Seriál: Výběr série > grafický katalog jednotlivých epizod > přehrávání.
+- Náhledy epizod, názvy, popisy, dostupnost a další stránkování.
+- Fotografie obsazení, režiséři, profil osoby a filmografie přes oficiální TMDB API.
+- TMDB API klíč je volitelný: bez něj funguje katalog a přehrávání ČT.
+- Filmografie může zobrazovat i díla mimo nabídku ČT, u kterých není přehrávání k dispozici.
+- Zachováno přehrávání ČT HLS InputStream Adaptive z verze 0.4.2.
+- Původní detail funguje jako záložní režim, kdyby grafické okno selhalo.
+- Údaje z TMDB jsou uloženy do dočasné mezipaměti, klíč se neloguje.
+- Aktualizace a používání doplňku jsou zdarma.
+
+TMDB: This product uses the TMDB API but is not endorsed or certified by TMDB.
+
 KONY STREAM Kodi 0.4.2 – OPRAVA PŘEHRÁVÁNÍ V KODI 20
 
 • Opraven chybějící povinný parametr manifest_type pro Kodi 20 (Nexus).

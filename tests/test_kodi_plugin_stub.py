@@ -93,6 +93,9 @@ class KodiStubTests(unittest.TestCase):
 
     @patch.object(plugin, 'cached_show')
     def test_movie_detail(self, fake_show):
+        # Fallback list is only used when TV native UI is explicitly disabled.
+        FakeAddon.getSetting = lambda self, key: 'false' if key == 'tv_ui' else ''
+        self.addCleanup(lambda: delattr(FakeAddon, 'getSetting'))
         fake_show.return_value = {'id':'123456789012','title':'Example movie', 'isPlayable':True,
                                   'playableIdec':'987654321012', 'images': {}}
         plugin.run(['plugin://plugin.video.konystream/','7','?action=show&id=123456789012'])
