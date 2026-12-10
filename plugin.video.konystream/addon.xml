@@ -1,25 +1,25 @@
-<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.konystream" name="KONY STREAM" version="0.5.1" provider-name="KONY STREAM">
-    <requires>
-        <import addon="xbmc.python" version="3.0.0"/>
-    </requires>
-    <extension point="xbmc.python.pluginsource" library="default.py">
-        <provides>video</provides>
-    </extension>
-    <extension point="xbmc.addon.metadata">
-        <summary lang="cs_CZ">Televizní katalog KONY STREAM pro Kodi</summary>
-        <description lang="cs_CZ">KONY STREAM 0.5.1: nová domovská obrazovka inspirovaná moderními TV službami, dvě horizontální řady, oddělené nastavení TMDB a podporovaný TMDB v3 klíč i Read Access Token. Předešlý detail i přehrávač ČT zachovány.</description>
-        <summary lang="en_GB">KONY STREAM video catalogue for Kodi</summary>
-        <description lang="en_GB">KONY STREAM 0.5.1: refreshed TV home with two horizontal content rows, clearer TMDB settings, support for v3 API key and Read Access Token. Native details and CT playback preserved.</description>
-        <disclaimer lang="cs_CZ">Neoficiální doplněk. Není spojen s Českou televizí ani jinými poskytovateli. Přehrávání závisí na dostupnosti, regionu a technických podmínkách služeb.</disclaimer>
-        <disclaimer lang="en_GB">Unofficial add-on, not affiliated with any streaming provider. Availability, playback and region restrictions are determined by each service.</disclaimer>
-        <news>0.5.1: moderní tmavá hlavní obrazovka TV se dvěma vodorovnými řadami; TMDB má vlastní kategorii v nastavení; lze použít API klíč v3 nebo Read Access Token. Detaily a přehrávání beze změny.</news>
-        <platform>all</platform>
-        <language>cs en</language>
-        <license>MIT</license>
-        <assets>
-            <icon>resources/icon.png</icon>
-            <fanart>resources/fanart.jpg</fanart>
-        </assets>
-    </extension>
+<?xml version='1.0' encoding='utf-8'?>
+<addon id="plugin.video.konystream" name="KONY STREAM" version="0.5.2" provider-name="KONY STREAM">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0" />
+  </requires>
+  <extension point="xbmc.python.pluginsource" library="default.py">
+    <provides>video</provides>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="cs_CZ">Televizní katalog KONY STREAM pro Kodi</summary>
+    <description lang="cs_CZ">KONY STREAM 0.5.2: nová filmová domovská obrazovka s čitelnou navigací, žánry z nabídky ČT, více stránkami katalogu, řadami se svislým procházením a načítáním dalších výběrů. Grafické detaily i přehrávání z 0.4.2 zachovány.</description>
+    <summary lang="en_GB">KONY STREAM video catalogue for Kodi</summary>
+    <description lang="en_GB">KONY STREAM 0.5.2: cinematic TV home, accessible navigation focus, curated CT genres, multi-page content discovery and pageable horizontal rails. Details and proven 0.4.2 playback unchanged.</description>
+    <disclaimer lang="cs_CZ">Neoficiální doplněk. Není spojen s Českou televizí ani jinými poskytovateli. Přehrávání závisí na dostupnosti, regionu a technických podmínkách služeb.</disclaimer>
+    <disclaimer lang="en_GB">Unofficial add-on, not affiliated with any streaming provider. Availability, playback and region restrictions are determined by each service.</disclaimer>
+    <news>0.5.1: moderní tmavá hlavní obrazovka TV se dvěma vodorovnými řadami; TMDB má vlastní kategorii v nastavení; lze použít API klíč v3 nebo Read Access Token. Detaily a přehrávání beze změny.</news>
+    <platform>all</platform>
+    <language>cs en</language>
+    <license>MIT</license>
+    <assets>
+      <icon>resources/icon.png</icon>
+      <fanart>resources/fanart.jpg</fanart>
+    </assets>
+  </extension>
 </addon>

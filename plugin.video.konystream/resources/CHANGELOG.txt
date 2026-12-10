@@ -1,3 +1,14 @@
+KONY STREAM Kodi 0.5.2 — OPRAVA NAVIGACE A NOVÝCH ŘADŮ
+• Přepracovaná domovská obrazovka s fotografií vpravo a samostatnou textovou částí bez překrytí.
+• Výrazné bílo-fialové zvýraznění fokusované položky horního menu a označení aktivní sekce.
+• Více stránek skutečných tematických výběrů ČT, ne jen první stránka s deseti tituly.
+• Žánry z redakčních řad ČT (nikoliv kompletní archiv filmů) a jejich samostatné grafické karty.
+• Procházení vodorovných řad dolů/nahoru a tlačítko načítání dalších výběrů ČT.
+• Všechny položky a popisy jsou v bezpečných rozměrech pro Full HD Kodi.
+• Grafické detaily filmů, seriálů, sezón, dílů, herců a filmografie zachovány.
+• Stávající ČT HLS InputStream Adaptive, uložený TMDB klíč a uživatelská data beze změny.
+• Přehrávání a skutečné vykreslení je nutné ověřit v uživatelově Kodi 20.
+
 KONY STREAM Kodi 0.5.1 — modernizace hlavní obrazovky
 • Kompletně přepracovaná televizní domovská obrazovka v tmavém stylu streamovacích služeb.
 • Dvě vodorovné řady katalogu; oddělené navigování ovladačem.

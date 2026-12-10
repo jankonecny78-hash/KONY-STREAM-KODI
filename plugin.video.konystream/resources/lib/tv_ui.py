@@ -51,6 +51,24 @@ def movie_mode(obj):
 
 
 class KonyWindow(xbmcgui.WindowXMLDialog):
+    """Native TV-first discovery, with two vertically pageable cinematic rails.
+
+    HomepageRows is an editorial selection, not the complete CT archive.
+    Further 6-row batches can be requested without leaving this window.
+    """
+
+    PAGE_STEP = 6
+    MAX_OFFSET = 120
+    CHUNK = 28
+    NAV_LABELS = {101: "DOMŮ", 102: "FILMY", 103: "SERIÁLY", 104: "DOKUMENTY",
+                  105: "ŽÁNRY", 106: "MŮJ SEZNAM", 107: "HISTORIE", 108: "HLEDAT",
+                  109: "NASTAVENÍ"}
+    THEME_NAMES = {"filmy": "FILMY", "serialy": "SERIÁLY", "dokumenty": "DOKUMENTY",
+                   "pohadky": "POHÁDKY A DĚTI", "zabava": "KOMEDIE A ZÁBAVA",
+                   "krimi": "KRIMI A NAPĚTÍ", "historie": "HISTORIE",
+                   "sport": "SPORT", "zpravy": "ZPRÁVY A PUBLICISTIKA",
+                   "kultura": "KULTURA A UMĚNÍ", "ostatni": "DALŠÍ VÝBĚRY ČT"}
+
     def __init__(self, *args, **kwargs):
         self.addon = kwargs.get("addon")
         self.root = kwargs.get("root", "")
@@ -59,11 +77,20 @@ class KonyWindow(xbmcgui.WindowXMLDialog):
         self.favorites_file = kwargs.get("favorites_file", "")
         self.history_file = kwargs.get("history_file", "")
         self.rows = []
+        self.loaded_signatures = set()
+        self.next_offset = 0
+        self.catalogue_end = False
+        self.rails = []
+        self.rail_start = 0
         self.items = []
         self.row_items = {500: [], 501: []}
-        self.section = "Úvodní nabídka"
+        self.section = "KATALOG ČT"
         self.stage = "home"
+        self.mode = "home"
+        self.current_genre = None
+        self.nav_current = 101
         self.hero = None
+        self.hero_cached = {}
         self.detail = None
         self.detail_parent = None
         self.navigate_to = None
@@ -72,37 +99,78 @@ class KonyWindow(xbmcgui.WindowXMLDialog):
     def _media(self, name):
         return os.path.join(self.addon.getAddonInfo("path"), "resources", "media", name)
 
+    def _set_nav(self, control_id):
+        self.nav_current = control_id
+        for key, label in self.NAV_LABELS.items():
+            self.setProperty("kony.nav.%d" % key, ("●  " if key == control_id else "") + label)
+        self.setProperty("kony.nav.context", self.NAV_LABELS.get(control_id, "KATALOG"))
+
     def onInit(self):
-        self.setProperty("kony.background", self._media("home_bg_051.jpg"))
-        self.setProperty("kony.hero.shadow", self._media("hero_shadow_051.png"))
-        self.setProperty("kony.card.focus", self._media("tile_focus_051.png"))
-        self.setProperty("kony.logo", self._media("logo_kony.png"))
-        self.setProperty("kony.focus", self._media("nav_focus.png"))
-        self.setProperty("kony.poster.focus", self._media("poster_focus.png"))
-        self.setProperty("kony.hero.fade", self._media("hero_fade.png"))
+        for key, asset in (
+            ("kony.background", "home_bg_051.jpg"),
+            ("kony.hero.shadow", "hero_shadow_052.png"),
+            ("kony.card.focus", "tile_focus_052.png"),
+            ("kony.logo", "logo_kony.png"),
+            ("kony.focus", "nav_focus_052.png"),
+            ("kony.poster.focus", "poster_focus.png"),
+            ("kony.hero.fade", "hero_fade.png"),
+        ):
+            self.setProperty(key, self._media(asset))
         self.setProperty("kony.hero.image", self._media("placeholder.jpg"))
-        self.setProperty("kony.hero.kicker", "KONY STREAM  •  TELEVIZNÍ KATALOG")
-        self.setProperty("kony.hero.title", "Vítejte v KONY STREAM")
-        self.setProperty("kony.hero.meta", "ČT iVysílání • Kodi")
-        self.setProperty("kony.hero.description", "Načítám aktuální nabídku ČT…")
-        self.setProperty("kony.hero.action", "▶  Otevřít detail")
-        self.setProperty("kony.status", "ŠIPKY: pohyb   •   OK: výběr   •   ZPĚT: návrat")
-        self.setProperty("kony.section", "NOVINKY A DOPORUČENÉ")
+        self.setProperty("kony.hero.kicker", "KONY STREAM • ČT iVYSÍLÁNÍ")
+        self.setProperty("kony.hero.title", "Výběr pořadů")
+        self.setProperty("kony.hero.meta", "FILMY   •   SERIÁLY   •   DOKUMENTY")
+        self.setProperty("kony.hero.description", "Procházejte pořady pomocí šipek a tlačítka OK.")
+        self.setProperty("kony.hero.action", "OTEVŘÍT DETAIL")
+        self.setProperty("kony.row.1", "PRÁVĚ V NABÍDCE")
+        self.setProperty("kony.row.2", "DALŠÍ Z ČT")
+        self.setProperty("kony.section", "PRÁVĚ V NABÍDCE")
         self.setProperty("kony.section2", "DALŠÍ Z ČT")
-        self.setProperty("kony.counter", "")
-        try:
-            self.rows = list(self.get_home(0))
-        except Exception as exc:
-            xbmc.log("[KONY STREAM TV] ČT katalog: " + type(exc).__name__, xbmc.LOGWARNING)
-            self.rows = []
+        self.setProperty("kony.status", "ŠIPKY  •  OK: DETAIL  •  ↓ DALŠÍ ŘADY")
+        self._set_nav(101)
+        self._load_more_pages(3)
         self.show_home()
         try:
-            self.setFocusId(500 if self.items else 101)
+            self.setFocusId(500 if self.row_items[500] else 101)
         except Exception:
             pass
 
+    def _load_more_pages(self, pages=3):
+        """Load genuine successive editorial CT pages, with duplicate detection."""
+        loaded = 0
+        for _ in range(pages):
+            if self.catalogue_end or self.next_offset > self.MAX_OFFSET:
+                self.catalogue_end = True
+                break
+            offset = self.next_offset
+            self.next_offset += self.PAGE_STEP
+            try:
+                batch = list(self.get_home(offset) or [])
+            except Exception as exc:
+                xbmc.log("[KONY STREAM TV] stránka %s: %s" %
+                         (offset, type(exc).__name__), xbmc.LOGWARNING)
+                self.next_offset = offset  # enable retry with next click
+                break
+            if not batch:
+                self.catalogue_end = True
+                break
+            fresh = 0
+            for row in batch:
+                if not isinstance(row, dict) or not row.get("items"):
+                    continue
+                signature = (str(row.get("title") or ""),
+                             tuple(str(x.get("id")) for x in row.get("items", []) if isinstance(x, dict)))
+                if signature not in self.loaded_signatures:
+                    self.rows.append(row)
+                    self.loaded_signatures.add(signature)
+                    fresh += 1
+            if fresh == 0:
+                self.catalogue_end = True
+                break
+            loaded += fresh
+        return loaded
+
     def _fill_panel(self, control_id, cards):
-        """One on-screen Kodi row. Preserve source IDs for native detail routing."""
         cards = list(cards)
         self.row_items[control_id] = cards
         panel = self.getControl(control_id)
@@ -110,91 +178,172 @@ class KonyWindow(xbmcgui.WindowXMLDialog):
         entries = []
         fallback = self._media("placeholder.jpg")
         for card in cards:
-            item = xbmcgui.ListItem(label=str(card.get("title") or "Bez názvu"), offscreen=True)
+            label = str(card.get("title") or "Bez názvu")
+            item = xbmcgui.ListItem(label=label, offscreen=True)
             thumb = str(card.get("image") or "")
             if not ct.valid_https(thumb):
                 thumb = fallback
             item.setArt({"thumb": thumb, "poster": thumb, "icon": thumb})
+            item.setProperty("kind", card.get("kind", "show"))
             entries.append(item)
         if entries:
             panel.addItems(entries)
             panel.selectItem(0)
 
-    def _draw(self, cards, section, kicker=None, secondary=None, secondary_title="DALŠÍ Z ČT"):
-        primary = list(cards)
-        others = list(secondary or [])
-        self.items = primary + others
-        self.section = section
-        self.setProperty("kony.section", section)
-        self.setProperty("kony.section2", secondary_title if others else "")
-        self.setProperty("kony.counter", "%d TITULŮ" % len(self.items))
-        self._fill_panel(500, primary)
-        self._fill_panel(501, others)
-        self.hero = primary[0] if primary else (others[0] if others else None)
-        self._hero(self.hero, kicker)
+    @staticmethod
+    def _chunks(cards, title, size=28):
+        cards = list(cards)
+        return [{"title": title if len(cards) <= size else "%s  •  %d–%d" %
+                 (title, offset + 1, min(offset + size, len(cards))),
+                 "cards": cards[offset:offset + size]} for offset in range(0, len(cards), size)]
 
-    def _hero(self, card, kicker=None):
-        title = card.get("title", "Bez dostupných pořadů") if card else "KONY STREAM"
-        image = str(card.get("image") or "") if card else ""
-        self.setProperty("kony.hero.title", str(title)[:78])
+    def _set_rails(self, rails, stage="home", mode="home"):
+        self.stage, self.mode = stage, mode
+        self.rails = [r for r in rails if r.get("cards")]
+        self.rail_start = 0
+        self.items = [c for r in self.rails for c in r["cards"]]
+        self._render_rails()
+
+    def _render_rails(self):
+        for index, control_id in enumerate((500, 501)):
+            rail_index = self.rail_start + index
+            rail = self.rails[rail_index] if rail_index < len(self.rails) else None
+            cards = rail["cards"] if rail else []
+            self._fill_panel(control_id, cards)
+            self.setProperty("kony.row.%d" % (index + 1), rail["title"] if rail else "")
+            # Keep original keys for old detail fallback.
+            self.setProperty("kony.section" if index == 0 else "kony.section2",
+                             rail["title"] if rail else "")
+        self.section = self.rails[self.rail_start]["title"] if self.rails else "KATALOG ČT"
+        total = len(self.rails)
+        upper = min(self.rail_start + 2, total)
+        self.setProperty("kony.rail.position", "ŘADY %d–%d / %d" %
+                         (self.rail_start + 1, upper, total) if total else "ŽÁDNÉ ŘADY")
+        all_cards = unique_cards(self.rows)
+        self.setProperty("kony.counter", "%d TITULŮ V NABÍDCE" % len(all_cards))
+        self.setProperty("kony.status", "DALŠÍ ŘADY ↓" if upper < total else "NAČÍST DALŠÍ VÝBĚRY →")
+        hero = self.row_items[500][0] if self.row_items[500] else (
+            self.row_items[501][0] if self.row_items[501] else None)
+        self._hero(hero)
+
+    def _hero(self, card, kicker=None, load_details=True):
+        self.hero = card
+        if card is None:
+            self.setProperty("kony.hero.title", "Katalog ČT není dostupný")
+            self.setProperty("kony.hero.description", "Zkontrolujte připojení nebo načtěte další výběry.")
+            self.setProperty("kony.hero.image", self._media("placeholder.jpg"))
+            return
+        self.setProperty("kony.hero.title", str(card.get("title") or "Bez názvu")[:49])
+        self.setProperty("kony.hero.kicker", kicker or "KONY STREAM   /   ČT iVYSÍLÁNÍ")
+        self.setProperty("kony.hero.action", "OTEVŘÍT ŽÁNR" if card.get("kind") == "genre" else "OTEVŘÍT DETAIL")
+        self.setProperty("kony.hero.meta", "VÝBĚRY ČT   •   HD PŘEHRÁVÁNÍ")
+        desc = "Prohlédněte si tematické výběry ČT." if card.get("kind") == "genre" else "Kliknutím na kartu otevřete podrobný profil pořadu."
+        image = str(card.get("image") or "")
+        ident = str(card.get("id") or "")
+        if ct.valid_id(ident) and (load_details or ident in self.hero_cached):
+            if ident not in self.hero_cached:
+                try:
+                    self.hero_cached[ident] = self.get_show(ident)
+                except Exception:
+                    self.hero_cached[ident] = {}
+            data = self.hero_cached.get(ident) or {}
+            d = str(data.get("shortDescription") or "").strip()
+            if d:
+                desc = d[:140].rsplit(" ", 1)[0] + ("…" if len(d) > 140 else "")
+            art = data.get("images") or {}
+            hero = art.get("hero") or {}
+            if isinstance(hero, dict):
+                backdrop = hero.get("desktop") or hero.get("tablet")
+                if ct.valid_https(backdrop):
+                    image = backdrop
+            year = str(data.get("year") or "").strip()
+            self.setProperty("kony.hero.meta", ("ČT iVYSÍLÁNÍ" + ("   •   " + year if year else "")))
+        self.setProperty("kony.hero.description", desc)
         self.setProperty("kony.hero.image", image if ct.valid_https(image) else self._media("placeholder.jpg"))
-        self.setProperty("kony.hero.kicker", kicker or "ČT iVysílání  •  AKTUÁLNĚ V NABÍDCE")
-        self.setProperty("kony.hero.meta", "Katalog ČT   •   Více informací stisknutím OK")
-        self.setProperty("kony.hero.description", (
-            "Vyberte titul ze spodní nabídky. Jeho detail otevřete tlačítkem OK."
-            if card else "Katalog se nepodařilo načíst. Přehrávání a původní nabídka jsou stále dostupné."
-        ))
-        self.setProperty("kony.hero.action", "▶  Otevřít detail")
+
+    def _topic_groups(self):
+        import ct_categories
+        return ct_categories.group(self.rows)
 
     def show_home(self):
-        self.stage = "home"
-        # Separate genuinely different ČT catalogue selections, never duplicate
-        # a tile between the two Netflix-style rows.
-        first = unique_cards(self.rows[:1])[:36]
-        other = unique_cards(self.rows[1:])[:64]
-        first_ids = {str(c.get("id")) for c in first}
-        other = [c for c in other if str(c.get("id")) not in first_ids]
-        if not first:
-            first, other = other[:36], other[36:]
-        primary_title = str(self.rows[0].get("title") or "VÝBĚR ČT").upper() if self.rows else "DOPORUČENÉ Z ČT"
-        self._draw(first, primary_title,
-                   "KONY STREAM  •  ČT iVYSÍLÁNÍ", other,
-                   "DALŠÍ POŘADY Z ČT")
+        from ct_categories import group
+        # First row is an editorial mix; remaining rows are browsable genres.
+        first = unique_cards(self.rows[:2])
+        rails = [{"title": "PRO TEBE   •   VÝBĚR ČT", "cards": first}] if first else []
+        for key, label, rows in group(self.rows):
+            if key == "ostatni":
+                continue
+            cards = unique_cards(rows)
+            rails.extend(self._chunks(cards, label.upper() + "   •   VÝBĚR ČT"))
+        others = unique_cards([r for r in self.rows if group([r])[0][0] == "ostatni"])
+        if others:
+            rails.extend(self._chunks(others, "OBJEVUJ DALŠÍ TITULY ČT"))
+        self._set_rails(rails, mode="home")
+
+    def _show_genre(self, genre):
+        choices = self._topic_groups()
+        match = next(((label, rows) for key, label, rows in choices if key == genre), None)
+        if not match:
+            xbmcgui.Dialog().notification("KONY STREAM", "Výběr není v katalogu ČT k dispozici")
+            return
+        label, rows = match
+        self.current_genre = genre
+        self._set_rails(self._chunks(unique_cards(rows), label.upper() + "   •   ČT"),
+                        stage="home", mode="genre:" + genre)
 
     def show_topic(self, topic):
-        self.stage = "home"
-        groups = filter_rows(self.rows, topic)
-        title = {"films": "FILMY", "series": "SERIÁLY", "docs": "DOKUMENTY"}[topic]
-        if not groups:
-            xbmcgui.Dialog().notification("KONY STREAM", "V aktuální nabídce ČT nejsou výběry: " + title)
-        self._draw(unique_cards(groups), title + " • VÝBĚR ČT", "ČT iVysílání  •  TEMATICKÝ VÝBĚR")
+        genre = {"films": "filmy", "series": "serialy", "docs": "dokumenty"}.get(topic, "filmy")
+        # Unlike 0.5.1, search multiple real editorial pages, not only offset 0.
+        if self.next_offset < 30 and not self.catalogue_end:
+            self._load_more_pages(3)
+        self._show_genre(genre)
 
     def show_categories(self):
-        self.stage = "categories"
-        cards = [{"kind": "row", "row_index": i, "title": str(row.get("title") or "Kategorie"),
-                  "image": (row.get("items") or [{}])[0].get("image", "")}
-                 for i, row in enumerate(self.rows)]
-        self._draw(cards, "KATEGORIE ČT", "VÝBĚRY Z AKTUÁLNÍ NABÍDKY ČT")
+        if self.next_offset < 30 and not self.catalogue_end:
+            self._load_more_pages(3)
+        cards = []
+        for key, label, rows in self._topic_groups():
+            examples = unique_cards(rows)
+            if not examples:
+                continue
+            cards.append({"kind": "genre", "genre": key, "title": label,
+                          "image": examples[0].get("image", "")})
+        self._set_rails(self._chunks(cards, "ŽÁNRY   •   VYBERTE KATEGORII"),
+                        stage="categories", mode="categories")
 
     def show_favorites(self):
-        self.stage = "home"
-        cards = [i for i in library.load(self.favorites_file) if ct.valid_id(i.get("id", ""))]
-        self._draw(cards, "MŮJ SEZNAM", "VAŠE ULOŽENÉ POŘADY")
+        cards = [i for i in library.load(self.favorites_file) if ct.valid_id(str(i.get("id", "")))]
+        self._set_rails(self._chunks(cards, "MŮJ SEZNAM"), mode="favorites")
 
     def show_history(self):
-        self.stage = "home"
-        cards = [i for i in library.load(self.history_file) if ct.valid_id(i.get("id", ""))]
-        self._draw(cards, "HISTORIE PŘEHRÁVÁNÍ", "NEDÁVNO OTEVŘENÉ POŘADY")
+        cards = [i for i in library.load(self.history_file) if ct.valid_id(str(i.get("id", "")))]
+        self._set_rails(self._chunks(cards, "HISTORIE PŘEHRÁVÁNÍ"), mode="history")
 
     def show_search(self):
-        text = xbmcgui.Dialog().input("Hledat v aktuální nabídce ČT", type=xbmcgui.INPUT_ALPHANUM).strip()
-        if not text:
+        query = xbmcgui.Dialog().input("Hledat v načtených pořadech ČT", type=xbmcgui.INPUT_ALPHANUM).strip()
+        if not query:
             return
-        self.stage = "home"
-        keyword = normalized(text)
+        keyword = normalized(query)
         cards = [c for c in unique_cards(self.rows) if keyword in normalized(c.get("title"))]
-        self._draw(cards, "VYHLEDÁVÁNÍ: " + text, "VÝSLEDKY V AKTUÁLNÍ NABÍDCE ČT")
-        # Full service-wide name, actor, director search is planned for TMDB milestone.
+        self._set_rails(self._chunks(cards, "VÝSLEDKY   •   " + query.upper()), mode="search")
+        if not cards:
+            xbmcgui.Dialog().notification("KONY STREAM", "V načteném výběru nebyl pořad nalezen")
+
+    def _redraw_mode(self):
+        mode = self.mode
+        if mode == "categories": self.show_categories()
+        elif mode.startswith("genre:"): self._show_genre(mode.split(":", 1)[1])
+        elif mode == "favorites": self.show_favorites()
+        elif mode == "history": self.show_history()
+        else: self.show_home()
+
+    def _more(self):
+        result = self._load_more_pages(3)
+        if not result:
+            xbmcgui.Dialog().notification("KONY STREAM", "Další výběry ČT nejsou dostupné")
+            return
+        self._redraw_mode()
+        self.setFocusId(500 if self.row_items[500] else 101)
 
     def show_detail(self, card):
         """New full-screen detail, cast, seasons and episode cards.
@@ -266,12 +415,17 @@ class KonyWindow(xbmcgui.WindowXMLDialog):
         self.setFocusId(250)
 
     def back(self):
-        if self.stage == "detail" and self.detail_parent:
-            stage, items, section = self.detail_parent
+        if self.stage == "detail":
             self.detail = None
-            self.stage = stage
-            self._draw(items, section)
-            self.setFocusId(500)
+            self._redraw_mode()
+            self.setFocusId(500 if self.row_items[500] else 101)
+        elif self.mode.startswith("genre:") and self.nav_current == 105:
+            self.show_categories()
+            self.setFocusId(500 if self.row_items[500] else 105)
+        elif self.mode != "home":
+            self._set_nav(101)
+            self.show_home()
+            self.setFocusId(500 if self.row_items[500] else 101)
         else:
             self.close()
 
@@ -319,8 +473,18 @@ class KonyWindow(xbmcgui.WindowXMLDialog):
         else:
             xbmcgui.Dialog().notification("KONY STREAM", "Pořad nyní nemá dostupné video")
 
+    def _scroll_rails(self, amount, target):
+        newer = self.rail_start + amount
+        if newer < 0 or newer >= len(self.rails):
+            return False
+        self.rail_start = newer
+        self._render_rails()
+        self.setFocusId(target)
+        return True
+
     def onClick(self, controlId):
         if controlId in NAV:
+            self._set_nav(controlId)
             action = NAV[controlId]
             if action == "home": self.show_home()
             elif action in ("films", "series", "docs"): self.show_topic(action)
@@ -329,31 +493,56 @@ class KonyWindow(xbmcgui.WindowXMLDialog):
             elif action == "history": self.show_history()
             elif action == "search": self.show_search()
             elif action == "settings": self.addon.openSettings()
-            try: self.setFocusId(500 if self.items else 101)
-            except Exception: pass
-        elif controlId == 250:
+            # Keep the menu clearly marked even after switching sections.
+            if action != "settings":
+                try: self.setFocusId(500 if self.row_items[500] else controlId)
+                except Exception: pass
+            return
+        if controlId == 260:
+            self._more()
+            return
+        if controlId == 250:
             if self.stage == "detail": self._start_detail()
-            elif self.hero and self.stage != "categories": self.show_detail(self.hero)
-        elif controlId in (500, 501):
-            sel = self.getControl(controlId).getSelectedPosition()
-            choices = self.row_items.get(controlId) or []
-            if sel < 0 or sel >= len(choices):
+            elif self.hero and self.hero.get("kind") == "genre": self._show_genre(self.hero.get("genre"))
+            elif self.hero: self.show_detail(self.hero)
+            return
+        if controlId in (500, 501):
+            pos = self.getControl(controlId).getSelectedPosition()
+            cards = self.row_items.get(controlId) or []
+            if pos < 0 or pos >= len(cards):
                 return
-            item = choices[sel]
-            if self.stage != "detail":
-                self._hero(item)
-            if self.stage == "detail": self._detail_action(item)
-            elif self.stage == "categories":
-                idx = item.get("row_index", -1)
-                if idx in range(len(self.rows)):
-                    self.stage = "home"
-                    self._draw(unique_cards([self.rows[idx]]), str(self.rows[idx].get("title") or "Výběr ČT"))
+            item = cards[pos]
+            if self.stage == "detail":
+                self._detail_action(item)
+            elif self.stage == "categories" or item.get("kind") == "genre":
+                self._show_genre(item.get("genre"))
+                self.setFocusId(500)
             elif ct.valid_id(str(item.get("id") or "")):
                 self.show_detail(item)
 
     def onAction(self, action):
-        if action.getId() in BACK_ACTIONS:
+        key = action.getId()
+        if key in BACK_ACTIONS:
             self.back()
+            return
+        try:
+            focus = self.getFocusId()
+        except Exception:
+            focus = 0
+        # Kodi remote control: travel up/down through ALL thematic rails,
+        # while two are drawn at any given instant to avoid clipping.
+        if key in (4, 104) and focus == 501:
+            if self._scroll_rails(+1, 501):
+                return
+        if key in (3, 103) and focus == 500 and self.rail_start:
+            if self._scroll_rails(-1, 500):
+                return
+        if key in (1, 2) and focus in (500, 501):
+            cards = self.row_items.get(focus) or []
+            pos = self.getControl(focus).getSelectedPosition()
+            next_pos = pos + (1 if key == 2 else -1)
+            if 0 <= next_pos < len(cards):
+                self._hero(cards[next_pos], load_details=False)
 
 
 def open_tv_home(addon, root, get_home, get_show, favorites_file, history_file):
