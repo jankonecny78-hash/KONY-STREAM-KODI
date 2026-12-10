@@ -1,3 +1,10 @@
+KONY STREAM 0.6.4
+- Automatické načítání dalších stránek výběrů ČT při listování dolů.
+- Odstraněno tlačítko Načíst další; fokus zůstává na katalogu.
+- Názvy pod plakáty mají plných 61 px pro dva řádky, výška obrázků upravena.
+- Zachováno přehrávání ze 0.4.2 a možnost nastavení TMDB.
+- POZOR: Domovské výběry ČT nejsou úplný katalog iVysílání.
+
 0.6.3 – Viditelný fialový focus CTA a načítání dalších výběrů; zkrácené popisy; oprava duplicitních stránek katalogu.
 0.6.2 – Kompaktní Cinema UI: okamžitý focus menu, široký hero, 3 řady, dvouřádkové názvy; ČT přehrávání beze změny.
 0.6.1 (10.12.2026)

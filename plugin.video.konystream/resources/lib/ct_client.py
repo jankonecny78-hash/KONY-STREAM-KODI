@@ -134,7 +134,7 @@ EPISODES_QUERY = """query GetEpisodes(
 
 
 def home(offset=0):
-    if not isinstance(offset, int) or offset < 0 or offset > 120 or offset % 6:
+    if not isinstance(offset, int) or offset < 0 or offset > 600 or offset % 6:
         raise CTError("Neplatné stránkování katalogu.")
     data = gql("HomepageRows", HOME_QUERY, {"deviceType": "website", "limit": 6, "offset": offset})
     rows = (data.get("homepageConfig") or {}).get("rows")
@@ -161,6 +161,75 @@ def home(offset=0):
         if cards:
             cleaned.append({"title": str(row.get("title") or "Pořady"), "items": cards})
     return cleaned
+
+
+
+# Full-category browsing. Unlike homepageConfig.rows, showFindByGenre
+# returns the actual programme catalogue. IDs are the public ČT categories.
+CATEGORY_IDS = {"films": "3947", "series": "3976", "docs": "4003"}
+CATEGORY_PAGE_SIZE = 40
+
+CATEGORY_QUERY = """query GetCategoryById(
+  $limit: PaginationAmount!, $offset: Int!, $categoryId: String!,
+  $order: OrderByDirection, $orderBy: CategoryOrderByType
+) {
+  showFindByGenre(
+    limit: $limit, offset: $offset, categoryId: $categoryId,
+    order: $order, orderBy: $orderBy
+  ) {
+    totalCount
+    items { id slug title images { card } showType }
+  }
+}"""
+
+# If ČT removes an optional presentation field, keep the catalogue readable.
+CATEGORY_QUERY_MINIMAL = """query GetCategoryById(
+  $limit: PaginationAmount!, $offset: Int!, $categoryId: String!,
+  $order: OrderByDirection, $orderBy: CategoryOrderByType
+) {
+  showFindByGenre(
+    limit: $limit, offset: $offset, categoryId: $categoryId,
+    order: $order, orderBy: $orderBy
+  ) {
+    totalCount
+    items { id slug title }
+  }
+}"""
+
+
+def category(kind, offset=0):
+    """One public category page, non-DRM metadata only; no bulk background crawl."""
+    if kind not in CATEGORY_IDS:
+        raise CTError("Neplatná kategorie ČT.")
+    if not isinstance(offset, int) or offset < 0 or offset > 100000 or offset % CATEGORY_PAGE_SIZE:
+        raise CTError("Neplatné stránkování kategorie.")
+    variables = {"categoryId": CATEGORY_IDS[kind], "limit": CATEGORY_PAGE_SIZE,
+                 "offset": offset, "order": "asc", "orderBy": "alphabet"}
+    try:
+        data = gql("GetCategoryById", CATEGORY_QUERY, variables)
+    except CTError:
+        # A schema change to the artwork fields should not kill browsing.
+        data = gql("GetCategoryById", CATEGORY_QUERY_MINIMAL, variables)
+    payload = data.get("showFindByGenre")
+    if not isinstance(payload, dict) or not isinstance(payload.get("items"), list):
+        raise CTError("Katalog ČT nevrátil platnou kategorii.")
+    cleaned = []
+    seen = set()
+    for entry in payload["items"]:
+        if not isinstance(entry, dict):
+            continue
+        sidp = str(entry.get("id") or "")
+        if not valid_id(sidp) or sidp in seen:
+            continue
+        seen.add(sidp)
+        images = entry.get("images") or {}
+        picture = images.get("card") if isinstance(images, dict) else ""
+        cleaned.append({"id": sidp, "title": str(entry.get("title") or "Pořad"),
+                        "image": picture if valid_https(picture) else "",
+                        "source": "ct", "_catalog_type": kind})
+    total = max(0, int(payload.get("totalCount") or 0))
+    return {"items": cleaned, "total": total, "offset": offset,
+            "category": kind}
 
 
 def show(show_id):

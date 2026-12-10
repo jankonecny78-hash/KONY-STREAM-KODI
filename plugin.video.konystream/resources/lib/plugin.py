@@ -46,6 +46,11 @@ def cached_home(offset):
     return cached(os.path.join(folder_path(), "cache"), "ct-home-%d" % offset, 600, ct.home, offset)
 
 
+def cached_category(kind, offset):
+    return cached(os.path.join(folder_path(), "cache"),
+                  "ct-category-%s-%d" % (kind, offset), 1200,
+                  ct.category, kind, offset)
+
 def cached_show(show_id):
     return cached(os.path.join(folder_path(), "cache"), "ct-show-%s" % show_id, 600, ct.show, show_id)
 
@@ -141,7 +146,7 @@ def root():
     if enabled:
         try:
             from tv_cinema import open_tv_home
-            open_tv_home(ADDON, ROOT, cached_home, cached_show, fav_path(), history_path())
+            open_tv_home(ADDON, ROOT, cached_home, cached_show, fav_path(), history_path(), get_category=cached_category)
         except Exception as exc:
             log_event("TV GUI", "TV rozhraní selhalo: " + type(exc).__name__)
             DIALOG.notification("KONY STREAM", "Televizní zobrazení selhalo – otevřeno klasické menu.")

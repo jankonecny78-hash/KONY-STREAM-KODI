@@ -1,0 +1,6 @@
+KONY STREAM v0.6.4 – AUTO KATALOG ČT
+1. Nejdříve v Kodi nainstalujte plugin.video.konystream-0.6.4.zip a vyzkoušejte Filmy/Seriály/Dokumenty.
+2. Při posunu dolů se načítají další pořady automaticky, bez klikání.
+3. Po úspěšném testu rozbalte GitHub ZIP a nahrajte obsah do kořene větve main.
+4. GitHub Pages používá složku docs. Starší verze nemažte.
+5. Žánrové filtry zatím nezaručují úplné pokrytí všech kategorií.

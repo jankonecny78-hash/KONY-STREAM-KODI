@@ -79,7 +79,7 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
     """The approved Netflix-inspired home screen; actual details remain separate."""
 
     PAGE_STEP = 6
-    MAX_OFFSET = 120
+    MAX_OFFSET = 600
     ROW_SIZE = 8
 
     def __init__(self, *args, **kwargs):
@@ -87,12 +87,18 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
         self.addon = None
         self.root = ""
         self.get_home = None
+        self.get_category = None
         self.get_show = None
         self.favorites_file = ""
         self.history_file = ""
         self.rows = []
         self.offset = 0
         self.end = False
+        self.catalog = {"films": [], "series": [], "docs": []}
+        self.catalog_offsets = {"films": 0, "series": 0, "docs": 0}
+        self.catalog_totals = {"films": None, "series": None, "docs": None}
+        self.catalog_end = {"films": False, "series": False, "docs": False}
+        self.catalog_error = set()
         self.signatures = set()
         self.mode = "home"
         self.active_section = 101
@@ -108,6 +114,7 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
         self.is_ready = False
         self.last_focus = 101
         self._nav_busy = False
+        self._autoload_busy = False
 
     def _media(self, filename):
         return os.path.join(self.addon.getAddonInfo("path"), "resources", "media", filename)
@@ -176,6 +183,37 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
         self.setProperty("kony.counter", "%d TITULŮ ČT" % len(deduplicate(self.rows)))
         return added
 
+    def _catalog_more(self, kind, batch=1):
+        """Fetch complete ČT category pages on demand as user browses down."""
+        if kind not in self.catalog or self.catalog_end[kind] or not self.get_category:
+            return 0
+        added = 0
+        for _ in range(batch):
+            offset = self.catalog_offsets[kind]
+            try:
+                result = self.get_category(kind, offset)
+            except Exception as exc:
+                xbmc.log("[KONY CINEMA] category %s: %s" % (kind, type(exc).__name__), xbmc.LOGWARNING)
+                self.catalog_error.add(kind)
+                break
+            if not isinstance(result, dict):
+                self.catalog_error.add(kind)
+                break
+            total = max(0, int(result.get("total") or 0))
+            self.catalog_totals[kind] = total
+            existing = {str(c.get("id")) for c in self.catalog[kind]}
+            new = [c for c in result.get("items", [])
+                   if isinstance(c, dict) and ct.valid_id(str(c.get("id") or ""))
+                   and str(c.get("id")) not in existing]
+            self.catalog[kind].extend(new)
+            added += len(new)
+            self.catalog_offsets[kind] += ct.CATEGORY_PAGE_SIZE
+            if not result.get("items") or (total and self.catalog_offsets[kind] >= total):
+                self.catalog_end[kind] = True
+                break
+        self.setProperty("kony.counter", "%d TITULŮ ČT" % len(self.catalog[kind]))
+        return added
+
     def _cached_file(self, key):
         """Use metadata already verified by the detail screen; no blocking bulk TMDB requests."""
         if not self.favorites_file:
@@ -228,7 +266,7 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
         for card in cards:
             label = str(card.get("title") or "Pořad")
             item = xbmcgui.ListItem(label=label, offscreen=True)
-            item.setProperty("card_title", self._two_lines(label, width=18))
+            item.setProperty("card_title", self._two_lines(label, width=16))
             if genre:
                 picture = self._media("genre_%s_062.png" % card.get("genre", "drama"))
                 item.setArt({"thumb": picture, "poster": picture})
@@ -316,9 +354,12 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
             self._list(control_id, current["cards"] if current else [])
             self.setProperty("kony.rail.%d.title" % (idx + 1), current["title"] if current else "")
         count = len(self.rails)
+        if self.mode in self.catalog and self.catalog_totals[self.mode] is not None:
+            self.setProperty("kony.counter", "%s / %s POŘADŮ" % (len(self.catalog[self.mode]), self.catalog_totals[self.mode]))
         self.setProperty("kony.rail.more", ("ŘADY %s–%s / %s" % (
             self.rail_start + 1, min(self.rail_start + len(VISIBLE_RAILS), count), count)) if count else "")
-        self.setProperty("kony.more", "NAČÍST DALŠÍ VÝBĚRY ČT" if not self.end else "KONEC VÝBĚRŮ ČT")
+        has_more = (not self.catalog_end[self.mode] and self.mode not in self.catalog_error) if self.mode in self.catalog else not self.end
+        self.setProperty("kony.load.status", "DALŠÍ POŘADY AUTOMATICKY ↓" if has_more else "KONEC DOSTUPNÝCH POŘADŮ")
         self._hero(first, fetch=False)
 
     def show_home(self):
@@ -338,20 +379,22 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
         self._set_rails(rails, "home", 101)
 
     def show_topic(self, kind):
-        # Source classification uses explicit editorial headings, not guessed programmes.
-        catkey = {"films": "filmy", "series": "serialy", "docs": "dokumenty"}.get(kind, "filmy")
-        groups = ct_categories.group(self.rows)
-        matching = next((rows for key, _name, rows in groups if key == catkey), [])
-        # Do not do network I/O on sidebar focus; load more via the explicit button.
-        selected = deduplicate(matching, with_context=True)
         section = {"films": 102, "series": 103, "docs": 104}[kind]
+        if self.get_category and not self.catalog[kind] and not self.catalog_end[kind]:
+            self._catalog_more(kind, batch=1)
+        selected = self.catalog[kind]
+        if not selected and (kind in self.catalog_error or not self.get_category):
+            # Preserve a usable UI if ČT changes its public GraphQL schema.
+            catkey = {"films": "filmy", "series": "serialy", "docs": "dokumenty"}[kind]
+            matching = next((items for key, _name, items in ct_categories.group(self.rows) if key == catkey), [])
+            selected = deduplicate(matching, with_context=True)
         rails = split_rails(selected, NAV_LABELS[section].upper() + "  •  ČT", self.ROW_SIZE)
         for n, rail in enumerate(rails):
             if n:
                 rail["title"] = "DALŠÍ " + NAV_LABELS[section].upper() + "  •  ČT"
         self._set_rails(rails, kind, section)
         if not selected:
-            self._notice("ČT zatím nevrátila výběr pro tuto sekci. Zkus Načíst další.")
+            self._notice("Katalog ČT není momentálně dostupný pro tuto kategorii.")
 
     def show_genres(self):
         # No fictional collection: the genre bar filters available CT editorial titles / metadata.
@@ -378,7 +421,7 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
         label = next((name for key, name, words in GENRES if key == genre), "Žánr")
         self._set_rails(split_rails(matches, label.upper() + "  •  ČT", self.ROW_SIZE), "genre:" + genre, current)
         if not matches:
-            self._notice("Žánr v načtených výběrech není; použij Načíst další.")
+            self._notice("V dosud načtených výběrech nebyl nalezen tento žánr.")
 
     def show_library(self, favorite=True):
         cards = [dict(x, source="ct") for x in library.load(self.favorites_file if favorite else self.history_file)
@@ -404,12 +447,47 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
         elif self.mode == "history": self.show_library(False)
         else: self.show_home()
 
-    def _more(self):
-        if not self._get_more(3):
-            self._notice("Další domovské výběry ČT nejsou dostupné. To není celý archiv iVysílání.")
-            return
-        self._reload()
-        self.setFocusId(500 if self.panels[500] else 400)
+    def _auto_more(self, minimum_rails=1):
+        """Fetch on DOWN near the end. No button or manual paging.
+
+        Requests are bounded to avoid an uncontrolled number of network calls.
+        Preserve window/selection when the additional rows are installed.
+        The editorial homepage endpoint is NOT the complete ČT archive.
+        """
+        if self._autoload_busy or self.mode in ("favorites", "history", "search"):
+            return False
+        if self.mode in self.catalog:
+            if self.catalog_end[self.mode] or self.mode in self.catalog_error:
+                return False
+        elif self.end:
+            return False
+        self._autoload_busy = True
+        before = len(self.rails)
+        old_start = self.rail_start
+        try:
+            self.setProperty("kony.load.status", "NAČÍTÁM DALŠÍ POŘADY ČT…")
+            for _ in range(3):
+                if self.mode in self.catalog:
+                    if self.catalog_end[self.mode]:
+                        break
+                    fresh = self._catalog_more(self.mode, batch=1)
+                else:
+                    if self.end:
+                        break
+                    fresh = self._get_more(batch=1)
+                if fresh:
+                    self._reload()
+                    self.rail_start = min(old_start, max(0, len(self.rails) - 1))
+                    self._render()
+                    if len(self.rails) >= before + minimum_rails:
+                        break
+                if self.mode in self.catalog and self.mode in self.catalog_error:
+                    break
+            return len(self.rails) > before
+        finally:
+            has_more = (not self.catalog_end[self.mode] and self.mode not in self.catalog_error) if self.mode in self.catalog else not self.end
+            self.setProperty("kony.load.status", "DALŠÍ POŘADY PŘI POSUNU DOLŮ" if has_more else "KONEC DOSTUPNÝCH POŘADŮ")
+            self._autoload_busy = False
 
     def _details(self, card):
         if not card or not ct.valid_id(str(card.get("id") or "")):
@@ -529,7 +607,7 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
             self._sync_hero_selection(self.last_focus)
         self.last_focus = controlId
         self.setProperty("kony.focus.id", str(controlId))
-        actions = {250: "VÝBĚR: DETAIL", 251: "VÝBĚR: PŘEHRÁT", 252: "VÝBĚR: MŮJ SEZNAM", 260: "VÝBĚR: DALŠÍ VÝBĚRY ČT"}
+        actions = {250: "VÝBĚR: DETAIL", 251: "VÝBĚR: PŘEHRÁT", 252: "VÝBĚR: MŮJ SEZNAM"}
         self.setProperty("kony.focus.action", actions.get(controlId, ""))
         if controlId in NAV:
             self._navigate_focused(controlId)
@@ -544,9 +622,6 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
             else:
                 self._navigate_focused(controlId)
                 self.setFocusId(400 if controlId == 105 else (500 if self.panels[500] else 400))
-            return
-        if controlId == 260:
-            self._more()
             return
         if controlId in (270, 271, 272, 273, 210, 211, 212):
             which = {270: "ct", 271: "ct", 272: "prima", 273: "oneplay",
@@ -594,11 +669,22 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
             if key == 1 and pos <= 0:
                 self.setFocusId(self.active_section)
                 return
-            if key in (4, 104) and focus == 502:
-                if self.rail_start + len(VISIBLE_RAILS) < len(self.rails):
-                    self.rail_start += 1
-                    self._render()
-                    self.setFocusId(502)
+            if key in (4, 104):
+                index = VISIBLE_RAILS.index(focus)
+                current_rail = self.rail_start + index
+                # When the next rail is not yet available, transparently fetch.
+                # This also handles a single-row catalogue (focus 500 only).
+                more_available = (not self.catalog_end[self.mode] and self.mode not in self.catalog_error) if self.mode in self.catalog else not self.end
+                if current_rail >= len(self.rails) - 2 and more_available:
+                    self._auto_more(minimum_rails=1)
+                if focus == 502:
+                    if self.rail_start + len(VISIBLE_RAILS) < len(self.rails):
+                        self.rail_start += 1
+                        self._render()
+                        self.setFocusId(502)
+                    return
+                next_focus = VISIBLE_RAILS[index + 1]
+                if not self.panels.get(next_focus):
                     return
             if key in (3, 103) and focus == 500 and self.rail_start > 0:
                 self.rail_start -= 1
@@ -610,12 +696,13 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
             return
 
 
-def open_tv_home(addon, root, get_home, get_show, favorites_file, history_file):
+def open_tv_home(addon, root, get_home, get_show, favorites_file, history_file, get_category=None):
     base = addon.getAddonInfo("path")
     dialog = CinemaWindow("KonyStreamCinema.xml", base, "Default", "1080i")
     dialog.addon = addon
     dialog.root = root
     dialog.get_home = get_home
+    dialog.get_category = get_category
     dialog.get_show = get_show
     dialog.favorites_file = favorites_file
     dialog.history_file = history_file
