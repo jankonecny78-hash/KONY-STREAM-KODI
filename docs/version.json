@@ -1,8 +1,14 @@
 {
-  "latest_version": "0.4.0",
-  "released_at": "2026-12-10T17:23:43+00:00",
+  "latest_version": "0.4.1",
+  "released_at": "2026-12-10T17:47:53+00:00",
   "grace_days": 14,
   "release_notes": [
+    "Nová možnost přehrávat HLS přes InputStream Adaptive (ve výchozím stavu zapnutá, pokud je doplněk dostupný).",
+    "Lze vypnout a vrátit původní FFmpeg přehrávání HLS.",
+    "Přibyla volba preferovat DASH před HLS pro ověření rozdílů na stejném pořadu.",
+    "Diagnostika zaznamenává zvolený způsob předání streamu bez ukládání URL a přihlašovacích údajů.",
+    "Grafika KONY STREAM Kodi 0.4.0, katalog ČT, oblíbené a historie beze změny.",
+    "Testovací aktualizace; skutečná plynulost vyžaduje ověření na zařízení.",
     "Nová celoobrazovková úvodní obrazovka v Kodi bez WebView.",
     "Horní menu podle KONY STREAM webu: Domů, Filmy, Seriály, Dokumenty, Kategorie, Můj seznam, Historie.",
     "Velký banner pořadu, obrázky ČT, vodorovná řada filmových karet.",
@@ -14,5 +20,5 @@
     "Oneplay a Prima+ zůstávají ve vývoji, přihlašovací údaje nejsou v této verzi propojené."
   ],
   "free_update": true,
-  "download_url": "https://jankonecny78-hash.github.io/KONY-STREAM-KODI/plugin.video.konystream/plugin.video.konystream-0.4.0.zip"
+  "download_url": "https://jankonecny78-hash.github.io/KONY-STREAM-KODI/plugin.video.konystream/plugin.video.konystream-0.4.1.zip"
 }

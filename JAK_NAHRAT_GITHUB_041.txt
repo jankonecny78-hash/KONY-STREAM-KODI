@@ -1,0 +1,15 @@
+KONY STREAM KODI 0.4.1 – TEST VÝPADKŮ OBRAZU
+
+1) Rozbalte tento ZIP.
+2) Na https://github.com/jankonecny78-hash/KONY-STREAM-KODI otevřete Add file > Upload files.
+3) Nahrajte OBSAH archivu, nikoliv samotný archiv. Pokud jsou názvy již na GitHubu, přepište je.
+4) Commit changes do větve main.
+5) GitHub Pages běží z /docs. Ověřte version.json (latest_version 0.4.1).
+6) V Kodi vyvolejte kontrolu aktualizací repozitáře a nainstalujte 0.4.1.
+7) KONY STREAM > Nastavení: HLS přes InputStream Adaptive = zapnuto, DASH = vypnuto.
+8) Pusťte stejné video ČT 2 minuty. Poté porovnejte s přepínačem HLS Adaptive vypnuto.
+9) Pokud HLS Adaptive nepomůže, zapněte preferenci DASH a test opakujte.
+
+Jde o testovací opravu konkrétního rozdílu přehrávání mezi KONY a iVysílání.
+Nezasahuje do stávajícího TV grafického vzhledu.
+Automatické aktualizace zůstávají ZDARMA.

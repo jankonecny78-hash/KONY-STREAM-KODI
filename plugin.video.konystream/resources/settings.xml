@@ -27,6 +27,14 @@
           <level>0</level><default>true</default>
           <control type="toggle"/>
         </setting>
+        <setting id="ct_hls_adaptive" type="boolean" label="32006">
+          <level>0</level><default>true</default>
+          <control type="toggle"/>
+        </setting>
+        <setting id="ct_prefer_dash" type="boolean" label="32007">
+          <level>0</level><default>false</default>
+          <control type="toggle"/>
+        </setting>
       </group>
     </category>
   </section>

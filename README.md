@@ -1,39 +1,23 @@
-# KONY STREAM Kodi 0.4.0 – televizní grafické rozhraní
+# Testovací oprava stability ČT 0.4.1
 
-**Vývojová / testovací verze.** První nativní grafické okno Kodi vytvořené podle webového designu
-KONY STREAM. Dosavadní přehrávání ČT, oblíbené, historie, nastavení služeb a 14denní politika
-bezplatných aktualizací zůstávají zachovány.
+Při používání ČT v KONY STREAM se některým uživatelům pravidelně zasekává obraz, zatímco zvuk jde dál. Nová volba v nastavení zpřístupňuje HLS přes InputStream Adaptive a volitelně DASH. Toto je testovací alternativní metoda přehrávání, nikoli garantované odstranění problému.
 
-## Co je v 0.4.0 nové
-- Kodi WindowXMLDialog: vlastní celoobrazovkové menu bez WebView.
-- Grafika podle stávajícího webu: fialový pás, logo, horní položky menu, velký hero banner, plakáty a spodní řada.
-- Obrázky se načítají z aktuálního katalogu ČT; není nutné stahovat celý katalog.
-- Výběr pořadu otevře detail se základními metadaty. Přehrání používá původní HLS/DASH handler 0.3.1.
-- Přepínač do původního seznamového režimu: **KONY STREAM → Nastavení → Televizní grafické rozhraní** (vypnout).
-- V Kodi v nabídce Doplňky lze i nadále zkontrolovat aktualizace z našeho repozitáře.
+**Doporučený test:** Nastavení doplňku → „Přehrávat ČT HLS přes InputStream Adaptive“ ZAPNUTO, „ČT: upřednostnit DASH“ VYPNUTO. Přehraj stejný pořad alespoň 2 minuty. Potom srovnej s FFmpeg (vypnout první přepínač) nebo DASH (zapnout druhý přepínač).
 
-**Omezení této etapy:** Filmy/Seriály/Dokumenty jsou tematické výběry z aktuální nabídky ČT,
-nikoli úplný archív; integrace Prima+/Oneplay a úplná filmografie TMDB budou doplněny.
-Vzhled je navržený pro Full HD i 4K. Skutečné vykreslení musí být ověřeno na Kodi ve Windows/TV.
+**Nevypínej globální hardwarovou akceleraci automaticky všem uživatelům**. DXVA2 je systémové nastavení Kodi a výsledek závisí na ovladači, GPU a kodeku. Na tomto konkrétním Windows PC uživatel pozoroval zlepšení po jejím vypnutí.
 
-## Instalace z existujícího GitHub repozitáře
-Kodi → Doplňky → Moje doplňky → Repozitáře doplňků → **KONY STREAM Repository**;
-pak Dostupné aktualizace / Zkontrolovat aktualizace → **KONY STREAM 0.4.0**.
-Repozitář se **neodinstalovává** a není nutné znovu instalovat předchozí verze.
+# KONY STREAM pro Kodi (vývojová verze 0.4.1)
 
-## Obnova klasického menu, pokud grafika nefunguje
-Doplňky → Moje doplňky → Doplňky videí → KONY STREAM → Konfigurovat →
-**Televizní grafické rozhraní: vypnout**. Následující spuštění otevře původní seznam.
-Pokud přepínač není dostupný, původní menu je automatický fallback při chybě vykreslení.
+Neoficiální testovací doplněk pro Kodi 19+ (Python 3). Projekt je ve vývoji. Přehrávání ČT zatím **nebylo potvrzeno na všech zařízeních**. Prima+ a Oneplay zatím **nemají funkční přihlášení ani přehrávání**, pouze konfiguraci.
 
-
+## Instalace a aktualizace přes vlastní Kodi repozitář
 
 1. Stáhnout [KONY STREAM Repository ZIP](https://jankonecny78-hash.github.io/KONY-STREAM-KODI/repository.konystream-1.0.0.zip).
 2. V Kodi: Doplňky → Instalovat ze souboru ZIP → vybrat soubor `repository.konystream-1.0.0.zip`.
 3. Doplňky → Instalovat z repozitáře → **KONY STREAM Repository** → Doplňky videí → **KONY STREAM** → Instalovat.
 4. Zkontrolovat nastavení aktualizací doplňků (automatická aktualizace nebo upozornění). Kodi dostupnost nových verzí pravidelně kontroluje, ne vždy okamžitě.
 
-## Dosavadní funkce
+## Aktuálně implementováno
 - Katalog ČT, epizody, oblíbené a historie.
 - HLS / DASH předání do přehrávače (testovací).
 - Samostatný test přehrávání veřejného videa a základní diagnostika.

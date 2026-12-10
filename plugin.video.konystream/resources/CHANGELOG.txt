@@ -1,3 +1,12 @@
+KONY STREAM Kodi 0.4.1 – TEST STABILITY PŘEHRÁVÁNÍ ČT
+
+• Nová možnost přehrávat HLS přes InputStream Adaptive (ve výchozím stavu zapnutá, pokud je doplněk dostupný).
+• Lze vypnout a vrátit původní FFmpeg přehrávání HLS.
+• Přibyla volba preferovat DASH před HLS pro ověření rozdílů na stejném pořadu.
+• Diagnostika zaznamenává zvolený způsob předání streamu bez ukládání URL a přihlašovacích údajů.
+• Grafika KONY STREAM Kodi 0.4.0, katalog ČT, oblíbené a historie beze změny.
+• Testovací aktualizace; skutečná plynulost vyžaduje ověření na zařízení.
+
 KONY STREAM Kodi 0.4.0 – GRAFICKÝ ZÁKLAD
 
 • Nová celoobrazovková úvodní obrazovka v Kodi bez WebView.

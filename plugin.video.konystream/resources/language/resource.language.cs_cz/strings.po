@@ -29,3 +29,11 @@ msgstr "Prima+ – heslo"
 msgctxt "#32005"
 msgid "Televizní grafické rozhraní KONY STREAM"
 msgstr "Televizní grafické rozhraní KONY STREAM"
+
+msgctxt "#32006"
+msgid "Use InputStream Adaptive for Czech TV HLS"
+msgstr "Přehrávat ČT HLS přes InputStream Adaptive (doporučeno)"
+
+msgctxt "#32007"
+msgid "Prefer DASH for Czech TV"
+msgstr "ČT: upřednostnit DASH před HLS (test)"

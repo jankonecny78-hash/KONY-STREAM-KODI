@@ -348,6 +348,14 @@ def favorite_toggle(show_id, title, image):
 def playback(idec, show_id, title, image, mode="hls"):
     if not ct.valid_id(idec) or not ct.valid_id(show_id):
         raise ct.CTError("Neplatné ID pro přehrávání.")
+    # HLS or DASH can be selected in Kodi settings. A route with mode=dash
+    # remains an explicit override for controlled A/B playback tests.
+    if mode == "hls":
+        try:
+            if ADDON.getSetting("ct_prefer_dash").lower() == "true":
+                mode = "dash"
+        except (AttributeError, TypeError):
+            pass
     log_event("ČT PLAY", "Přehrávání: preferovaný protokol " + mode)
     video = ct.stream(idec, preferred=mode)
     url = video["url"]
@@ -375,7 +383,29 @@ def playback(idec, show_id, title, image, mode="hls"):
             pass
     elif kind == "hls":
         li.setMimeType("application/vnd.apple.mpegurl")
-        # HLS goes through Kodi's native FFmpeg player first (without external add-on).
+        # Kodi's default path uses FFmpeg for HLS. Alternative route through
+        # InputStream Adaptive can improve segment handling for certain
+        # providers/platforms; the Kodi setting makes this an A/B test.
+        use_adaptive = False
+        try:
+            use_adaptive = ADDON.getSetting("ct_hls_adaptive").lower() != "false"
+        except (AttributeError, TypeError):
+            use_adaptive = True
+        available = False
+        try:
+            available = bool(xbmc.getCondVisibility("System.HasAddon(inputstream.adaptive)"))
+        except (AttributeError, TypeError):
+            pass
+        if use_adaptive and available:
+            li.setProperty("inputstream", "inputstream.adaptive")
+            li.setProperty("inputstream.adaptive.common_headers", urlencode({
+                "User-Agent": ct.USER_AGENT,
+                "Referer": "https://www.ceskatelevize.cz/ivysilani/",
+            }))
+            log_event("ČT HLS", "Přehrávač InputStream Adaptive")
+        else:
+            log_event("ČT HLS", "Přehrávač vestavěný FFmpeg" +
+                      (" – InputStream Adaptive není dostupný" if use_adaptive else " – vybráno v nastavení"))
     if video.get("subtitles"):
         li.setSubtitles([t["url"] for t in video["subtitles"]])
     try:
@@ -475,11 +505,11 @@ def diagnostics():
 
 
 def about():
-    DIALOG.textviewer("KONY STREAM 0.4.0", (
+    DIALOG.textviewer("KONY STREAM 0.4.1", (
         "KONY STREAM – testovací video doplněk pro Kodi 19+.\n\n"
         "Funkční části: ČT katalog, detail pořadů, sezóny, epizody, oblíbené, "
         "historie a pokus o přehrání podporovaných nechráněných manifestů.\n\n"
-        "Nové: tematické skupiny z aktuálních výběrů ČT.\n"
+        "Nové: nastavení HLS InputStream Adaptive a přepnutí na DASH.\n"
         "Vyhledávání: pouze položky aktuálního úvodního katalogu ČT.\n"
         "Oneplay/Prima+: připravené přihlašovací položky, nikoliv funkční integrace.\n"
         "ČT může měnit API, přístup či regionální podmínky.\n\n"
