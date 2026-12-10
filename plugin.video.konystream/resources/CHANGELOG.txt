@@ -1,3 +1,10 @@
+KONY STREAM 0.6.7 (10.12.2026)
+- Osm zvětšených obrázků v každé ze tří řad, bez popisků a s menšími mezerami.
+- Obrázky zachovávají poměr stran (na výšku i na šířku), bez deformace.
+- Opravený úvodní banner: obrázek vpravo se zobrazuje v celém poměru stran, za ním jemně ztmavené pozadí.
+- Zachovány názvy v horním detailu, ovládání, automatické načítání a přehrávání.
+- Skutečné vykreslení a přehrávání vyžadují kontrolu v Kodi.
+
 0.6.5
 - Hledání napříč kategoriemi ČT podle začátku názvu, s využitím indexovaného stránkování.
 - Diakritika a velikost písmen se ignorují.
