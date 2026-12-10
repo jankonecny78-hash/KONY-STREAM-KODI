@@ -1,0 +1,18 @@
+{
+  "latest_version": "0.4.0",
+  "released_at": "2026-12-10T17:23:43+00:00",
+  "grace_days": 14,
+  "release_notes": [
+    "Nová celoobrazovková úvodní obrazovka v Kodi bez WebView.",
+    "Horní menu podle KONY STREAM webu: Domů, Filmy, Seriály, Dokumenty, Kategorie, Můj seznam, Historie.",
+    "Velký banner pořadu, obrázky ČT, vodorovná řada filmových karet.",
+    "Detail pořadu s popisem, sezónami a předáním do původního přehrávače ČT.",
+    "Ovládání klávesnicí i dálkovým ovladačem, souřadnice 1920 × 1080 škálované Kodi.",
+    "Přepínač do původního seznamového režimu v nastavení (TV rozhraní: vypnout).",
+    "ZACHOVÁNO: přehrávání ČT HLS/DASH, historie, oblíbené a aktualizace z GitHubu.",
+    "Filmy, Seriály a Dokumenty zatím filtrují aktuální výběry ČT, ne kompletní archiv.",
+    "Oneplay a Prima+ zůstávají ve vývoji, přihlašovací údaje nejsou v této verzi propojené."
+  ],
+  "free_update": true,
+  "download_url": "https://jankonecny78-hash.github.io/KONY-STREAM-KODI/plugin.video.konystream/plugin.video.konystream-0.4.0.zip"
+}

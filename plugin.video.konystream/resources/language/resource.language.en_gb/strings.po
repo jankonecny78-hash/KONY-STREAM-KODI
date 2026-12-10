@@ -24,3 +24,7 @@ msgstr "Prima+ username / e-mail"
 msgctxt "#32004"
 msgid "Prima+ password"
 msgstr "Prima+ password"
+
+msgctxt "#32005"
+msgid "Televizní grafické rozhraní KONY STREAM"
+msgstr "KONY STREAM TV interface"

@@ -76,9 +76,15 @@ class KodiStubTests(unittest.TestCase):
         called['items'].clear()
         called['end'].clear()
         called['resolved'].clear()
+        self.patch_note = patch.object(plugin.version_ui, 'show_changelog_if_new')
+        self.patch_check = patch.object(plugin.version_ui, 'check_version', return_value=True)
+        self.patch_note.start()
+        self.patch_check.start()
+        self.addCleanup(self.patch_note.stop)
+        self.addCleanup(self.patch_check.stop)
     def test_root_menu(self):
         plugin.run(['plugin://plugin.video.konystream/','7',''])
-        self.assertEqual(len(called['items']),11)
+        self.assertEqual(len(called['items']),14)
         self.assertTrue(called['end'])
     def test_player_test(self):
         plugin.run(['plugin://plugin.video.konystream/','7','?action=player_test'])

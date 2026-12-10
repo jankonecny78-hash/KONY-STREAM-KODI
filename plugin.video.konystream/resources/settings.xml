@@ -23,6 +23,10 @@
           <constraints><allowempty>true</allowempty></constraints>
           <control type="edit" format="string"><heading>32004</heading><hidden>true</hidden></control>
         </setting>
+        <setting id="tv_ui" type="boolean" label="32005">
+          <level>0</level><default>true</default>
+          <control type="toggle"/>
+        </setting>
       </group>
     </category>
   </section>

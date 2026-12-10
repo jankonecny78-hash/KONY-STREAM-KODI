@@ -14,7 +14,9 @@ import xbmcplugin
 import xbmcvfs
 
 import ct_client as ct
+import ct_categories
 import library
+import version_ui
 from cache import cached
 
 ADDON_ID = "plugin.video.konystream"
@@ -130,7 +132,26 @@ def error(exc):
 
 
 def root():
+    """TV-first Kodi window, with complete original list as safe fallback."""
+    enabled = True
+    try:
+        enabled = ADDON.getSetting("tv_ui").lower() != "false"
+    except (AttributeError, TypeError):
+        pass
+    if enabled:
+        try:
+            from tv_ui import open_tv_home
+            open_tv_home(ADDON, ROOT, cached_home, cached_show, fav_path(), history_path())
+        except Exception as exc:
+            log_event("TV GUI", "TV rozhraní selhalo: " + type(exc).__name__)
+            DIALOG.notification("KONY STREAM", "Televizní zobrazení selhalo – otevřeno klasické menu.")
+    legacy_root()
+
+
+def legacy_root():
     add("[B]ČT iVysílání – aktuální nabídka[/B]", "ct_home", plot="Nativní katalog ČT")
+    add("[B]ČT – tematické kategorie (aktuální nabídka)[/B]", "ct_categories",
+        plot="Výběry ČT rozdělené podle tématu jejich původních řádků; nejde o celý archiv.")
     add("Hledat v načtené nabídce", "search", plot="Hledá v úvodních řádcích katalogu ČT")
     add("[B]TEST: Přehrávač Kodi (nezávislé video)[/B]", "player_test", isfolder=False, playable=True, plot="Veřejný testovací HLS stream od Mux; nevyžaduje ČT")
     add("[B]Diagnostika ČT / přehrávání[/B]", "diagnostics", plot="Ověření dostupnosti katalogu ČT a Kodi InputStream Adaptive")
@@ -140,6 +161,8 @@ def root():
     add("Prima+ – připravujeme", "soon", service="Prima+")
     add("Přihlašovací údaje a nastavení", "settings")
     add("Podpořit vývoj / napsat zprávu", "support")
+    add("Zkontrolovat aktualizace", "check_updates")
+    add("Novinky této verze", "changelog")
     add("O doplňku", "about")
     finish()
 
@@ -154,6 +177,52 @@ def ct_home(offset=0):
     if len(rows) >= 1 and offset < 36:
         add("Další kategorie ČT ›", "ct_home", offset=offset + 6)
     finish()
+
+
+def ct_category_groups():
+    """Short cached snapshot; avoid N per-show API calls and slow TV navigation."""
+    rows = []
+    for offset in (0, 6, 12, 18):
+        rows.extend(cached_home(offset))
+    return ct_categories.group(rows)
+
+
+def ct_categories_menu():
+    categories = ct_category_groups()
+    if not categories:
+        info("ČT právě nenabízí tematické výběry.")
+    for key, label, groups in categories:
+        count = sum(len(row.get("items", [])) for row in groups)
+        add("%s  (%d pořadů)" % (label, count), "ct_category", category=key,
+            plot="Tematické výběry z aktuální nabídky České televize")
+    add("[I]Poznámka: nejde o kompletní žánrový archiv ČT[/I]", "ct_category_info")
+    finish("tvshows")
+
+
+def ct_category(key):
+    categories = ct_category_groups()
+    matched = next((groups for group_id, _, groups in categories if group_id == key), None)
+    if matched is None:
+        raise ct.CTError("Kategorie nebyla nalezena.")
+    for row in matched:
+        # Preserve provider row structure and artworks; duplicate programme IDs
+        # are hidden only within this category.
+        add("[B]%s[/B]" % row.get("title", "Výběr ČT"), "ct_row_title", title=row.get("title", ""))
+    finish("tvshows")
+
+
+def ct_row_title(title):
+    if not title or len(title) > 250:
+        raise ct.CTError("Neplatný výběr ČT.")
+    groups = ct_category_groups()
+    matching = [r for _, _, section in groups for r in section if r.get("title") == title]
+    seen = set()
+    for row in matching:
+        for card in row["items"]:
+            if card["id"] not in seen:
+                add_show(card)
+                seen.add(card["id"])
+    finish("tvshows")
 
 
 def add_show(card):
@@ -323,48 +392,53 @@ def playback(idec, show_id, title, image, mode="hls"):
 
 
 def show_support():
-    choice = DIALOG.select("Podpořit vývoj KONY STREAM", [
-        "Odeslat zprávu / dobrovolný příspěvek",
-        "Kontaktní e-mail",
+    choice = DIALOG.select("KONY STREAM – Podpořit vývoj", [
+        "Dobrovolný příspěvek PaysafeCard (16místný PIN)",
+        "Napsat zprávu vývojáři",
+        "Kontakt na vývojáře",
     ])
     if choice == -1:
         return
-    if choice == 1:
-        info("Kontakt: jan.konecny@sasgroup.cz")
+    if choice == 2:
+        info("Kontakt pro příspěvky a zprávy: akv7v@seznam.cz")
         return
-    raw = DIALOG.input("PaysafeCard PIN (nepovinné, 16 číslic)",
-                       type=xbmcgui.INPUT_ALPHANUM,
-                       option=xbmcgui.ALPHANUM_HIDE_INPUT)
-    code = re.sub(r"\s", "", raw)
-    if code and not re.fullmatch(r"[0-9]{16}", code):
-        info("PIN musí mít přesně 16 číslic. Kód nebyl odeslán.")
+    import support_client
+    if choice == 0:
+        info("Příspěvek je vždy dobrovolný. Aktualizace a používání doplňku jsou zdarma. "
+             "PIN PaysafeCard má hodnotu hotovosti. Po odeslání bude předán autorovi e-mailem a odeslání nelze vzít zpět.")
+        raw = DIALOG.input("Sem vlozte PIN", type=xbmcgui.INPUT_ALPHANUM,
+                           option=xbmcgui.ALPHANUM_HIDE_INPUT)
+        if not raw:
+            return
+        try:
+            pin = support_client.clean_pin(raw)
+        except support_client.SupportError as exc:
+            info(str(exc))
+            return
+        if not DIALOG.yesno(
+                "Potvrdit dobrovolný příspěvek?",
+                "Zadaný PIN má peněžní hodnotu. Bude odeslán na akv7v@seznam.cz. "
+                "Odeslání nelze vrátit. Přispění není vyžadováno k používání doplňku.",
+                nolabel="Zrušit", yeslabel="Odeslat dobrovolně"):
+            return
+        try:
+            support_client.submit("pin", pin)
+            info("PIN byl předán serveru k e-mailovému doručení. Děkujeme za dobrovolnou podporu!")
+        except support_client.SupportError as exc:
+            info(str(exc))
         return
-    message = DIALOG.input("Vaše zpráva (nepovinné)", type=xbmcgui.INPUT_ALPHANUM).strip()
-    if not message and not code:
+    message = DIALOG.input("Vaše zpráva (nepovinná podpora)",
+                           type=xbmcgui.INPUT_ALPHANUM).strip()
+    if not message:
         return
-    if not DIALOG.yesno("Odeslat vývojáři?", "Odeslat dobrovolnou zprávu / kód na jan.konecny@sasgroup.cz?",
-                        "Upozornění: PIN je hotovostní hodnota, odeslání nelze vrátit."):
+    if not DIALOG.yesno("Odeslat zprávu?", "Odeslat vaši zprávu na akv7v@seznam.cz?",
+                        nolabel="Zrušit", yeslabel="Odeslat"):
         return
-    # Endpoint must be explicitly installed on JK server; failures are visible to user.
-    from urllib.parse import urlencode
-    from urllib.request import Request, urlopen
-    from urllib.error import URLError
-    import json
-    import ssl
-    payload = urlencode({"message": message[:2000], "paysafecard": code}).encode("utf-8")
-    req = Request("https://jk.sasgroup.cz/kony/TV/kony_kodi_support.php",
-                  data=payload, headers={"User-Agent": "KonyStream-Kodi/0.2.0",
-                                         "Content-Type": "application/x-www-form-urlencoded"}, method="POST")
     try:
-        with urlopen(req, timeout=12, context=ssl.create_default_context()) as response:
-            result = json.loads(response.read(65536).decode("utf-8"))
-            if response.status == 200 and result.get("ok") is True:
-                info("Zpráva byla odeslána. Děkujeme za podporu!")
-            else:
-                info("Zprávu se nepodařilo odeslat.")
-    except Exception:
-        info("Odesílání není zatím dostupné. Zprávu lze poslat na jan.konecny@sasgroup.cz."
-             " Nic nebylo uloženo ani odesláno z doplňku.")
+        support_client.submit("message", message)
+        info("Zpráva byla předána k doručení. Děkujeme!")
+    except support_client.SupportError as exc:
+        info(str(exc))
 
 
 def player_test():
@@ -382,7 +456,7 @@ def diagnostics():
     kodi_ver = xbmc.getInfoLabel("System.BuildVersion") if hasattr(xbmc, "getInfoLabel") else "nezjištěno"
     adaptive = bool(xbmc.getCondVisibility("System.HasAddon(inputstream.adaptive)"))
     messages = [
-        "KONY STREAM 0.2.0",
+        "KONY STREAM 0.4.0",
         "Kodi: %s" % kodi_ver,
         "InputStream Adaptive: %s" % ("Nainstalován" if adaptive else "Chybí / je zakázán"),
         "Test veřejného HLS videa najdete v hlavním menu.",
@@ -401,13 +475,15 @@ def diagnostics():
 
 
 def about():
-    DIALOG.textviewer("KONY STREAM 0.2.0", (
+    DIALOG.textviewer("KONY STREAM 0.4.0", (
         "KONY STREAM – testovací video doplněk pro Kodi 19+.\n\n"
         "Funkční části: ČT katalog, detail pořadů, sezóny, epizody, oblíbené, "
         "historie a pokus o přehrání podporovaných nechráněných manifestů.\n\n"
+        "Nové: tematické skupiny z aktuálních výběrů ČT.\n"
         "Vyhledávání: pouze položky aktuálního úvodního katalogu ČT.\n"
         "Oneplay/Prima+: připravené přihlašovací položky, nikoliv funkční integrace.\n"
         "ČT může měnit API, přístup či regionální podmínky.\n\n"
+        "Aktualizace: vždy zdarma, stará verze je podporována 14 dní od vydání nové.\n"
         "Podpora: jan.konecny@sasgroup.cz"
     ))
 
@@ -419,8 +495,26 @@ def run(argv):
     params = {k: v[0] for k, v in parse_qs(argv[2].lstrip("?"), keep_blank_values=True).items()}
     action = params.get("action", "root")
     try:
+        # Every app entry checks update policy. Only our own menu needs a check.
+        profile = folder_path()
+        version_ui.show_changelog_if_new(ADDON, profile, DIALOG)
+        if not version_ui.check_version(ADDON, profile, DIALOG):
+            if action in ("play", "player_test"):
+                xbmcplugin.setResolvedUrl(HANDLE, False, xbmcgui.ListItem())
+            else:
+                xbmcplugin.endOfDirectory(HANDLE, succeeded=False, cacheToDisc=False)
+            return
         if action == "root":
             root()
+        elif action == "ct_categories":
+            ct_categories_menu()
+        elif action == "ct_category":
+            ct_category(params.get("category", ""))
+        elif action == "ct_row_title":
+            ct_row_title(params.get("title", ""))
+        elif action == "ct_category_info":
+            info("Tematické skupiny jsou sestavené z aktuálních výběrů ČT, nikoli z úplného archivu. Plný žánrový katalog doplníme později.")
+            finish()
         elif action == "ct_home":
             ct_home(int(params.get("offset", "0")))
         elif action == "ct_row":
@@ -451,6 +545,14 @@ def run(argv):
             finish()
         elif action == "support":
             show_support()
+            finish()
+        elif action == "check_updates":
+            version_ui.check_version(ADDON, profile, DIALOG, force=True)
+            DIALOG.notification("KONY STREAM", "Kontrola aktualizací dokončena")
+            finish()
+        elif action == "changelog":
+            with open(os.path.join(ADDON.getAddonInfo("path"), "resources", "CHANGELOG.txt"), encoding="utf-8") as fp:
+                DIALOG.textviewer("KONY STREAM – novinky", fp.read(7000))
             finish()
         elif action == "about":
             about()

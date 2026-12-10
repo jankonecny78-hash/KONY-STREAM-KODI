@@ -1,0 +1,370 @@
+<?xml version='1.0' encoding='utf-8'?>
+<window>
+  <defaultcontrol always="true">500</defaultcontrol>
+  <coordinates>
+    <system>1</system>
+    <posx>0</posx>
+    <posy>0</posy>
+  </coordinates>
+  <controls>
+    <control type="image" id="1">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <texture>$INFO[Window.Property(kony.background)]</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="2">
+      <left>78</left>
+      <top>20</top>
+      <width>435</width>
+      <height>85</height>
+      <texture>$INFO[Window.Property(kony.logo)]</texture>
+      <aspectratio>keep</aspectratio>
+    </control>
+    <control type="label" id="3">
+      <left>1540</left>
+      <top>45</top>
+      <width>300</width>
+      <height>45</height>
+      <font>font13</font>
+      <textcolor>FFAB91EA</textcolor>
+      <align>right</align>
+      <aligny>center</aligny>
+      <label>KODI • TV REŽIM</label>
+    </control>
+    <control type="button" id="101">
+      <left>68</left>
+      <top>142</top>
+      <width>124</width>
+      <height>54</height>
+      <font>font13</font>
+      <textcolor>FFECEAF6</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <label>Domů</label>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus>$INFO[Window.Property(kony.focus)]</texturefocus>
+      <texturenofocus>-</texturenofocus>
+      <onleft>109</onleft>
+      <onright>102</onright>
+      <ondown>500</ondown>
+    </control>
+    <control type="button" id="102">
+      <left>199</left>
+      <top>142</top>
+      <width>112</width>
+      <height>54</height>
+      <font>font13</font>
+      <textcolor>FFECEAF6</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <label>Filmy</label>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus>$INFO[Window.Property(kony.focus)]</texturefocus>
+      <texturenofocus>-</texturenofocus>
+      <onleft>101</onleft>
+      <onright>103</onright>
+      <ondown>500</ondown>
+    </control>
+    <control type="button" id="103">
+      <left>316</left>
+      <top>142</top>
+      <width>132</width>
+      <height>54</height>
+      <font>font13</font>
+      <textcolor>FFECEAF6</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <label>Seriály</label>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus>$INFO[Window.Property(kony.focus)]</texturefocus>
+      <texturenofocus>-</texturenofocus>
+      <onleft>102</onleft>
+      <onright>104</onright>
+      <ondown>500</ondown>
+    </control>
+    <control type="button" id="104">
+      <left>453</left>
+      <top>142</top>
+      <width>168</width>
+      <height>54</height>
+      <font>font13</font>
+      <textcolor>FFECEAF6</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <label>Dokumenty</label>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus>$INFO[Window.Property(kony.focus)]</texturefocus>
+      <texturenofocus>-</texturenofocus>
+      <onleft>103</onleft>
+      <onright>105</onright>
+      <ondown>500</ondown>
+    </control>
+    <control type="button" id="105">
+      <left>626</left>
+      <top>142</top>
+      <width>156</width>
+      <height>54</height>
+      <font>font13</font>
+      <textcolor>FFECEAF6</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <label>Kategorie</label>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus>$INFO[Window.Property(kony.focus)]</texturefocus>
+      <texturenofocus>-</texturenofocus>
+      <onleft>104</onleft>
+      <onright>106</onright>
+      <ondown>500</ondown>
+    </control>
+    <control type="button" id="106">
+      <left>787</left>
+      <top>142</top>
+      <width>169</width>
+      <height>54</height>
+      <font>font13</font>
+      <textcolor>FFECEAF6</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <label>Můj seznam</label>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus>$INFO[Window.Property(kony.focus)]</texturefocus>
+      <texturenofocus>-</texturenofocus>
+      <onleft>105</onleft>
+      <onright>107</onright>
+      <ondown>500</ondown>
+    </control>
+    <control type="button" id="107">
+      <left>961</left>
+      <top>142</top>
+      <width>147</width>
+      <height>54</height>
+      <font>font13</font>
+      <textcolor>FFECEAF6</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <label>Historie</label>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus>$INFO[Window.Property(kony.focus)]</texturefocus>
+      <texturenofocus>-</texturenofocus>
+      <onleft>106</onleft>
+      <onright>108</onright>
+      <ondown>500</ondown>
+    </control>
+    <control type="button" id="108">
+      <left>1240</left>
+      <top>143</top>
+      <width>264</width>
+      <height>53</height>
+      <font>font13</font>
+      <textcolor>FFECEAF6</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <label>⌕  Hledat</label>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus>$INFO[Window.Property(kony.focus)]</texturefocus>
+      <texturenofocus>-</texturenofocus>
+      <onleft>107</onleft>
+      <onright>109</onright>
+      <ondown>500</ondown>
+    </control>
+    <control type="button" id="109">
+      <left>1540</left>
+      <top>143</top>
+      <width>288</width>
+      <height>53</height>
+      <font>font13</font>
+      <textcolor>FFECEAF6</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <label>Můj profil / Nastavení</label>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus>$INFO[Window.Property(kony.focus)]</texturefocus>
+      <texturenofocus>-</texturenofocus>
+      <onleft>108</onleft>
+      <onright>101</onright>
+      <ondown>500</ondown>
+    </control>
+    <control type="image" id="11">
+      <left>0</left>
+      <top>211</top>
+      <width>1920</width>
+      <height>545</height>
+      <texture>$INFO[Window.Property(kony.hero.image)]</texture>
+      <aspectratio>scale</aspectratio>
+    </control>
+    <control type="image" id="12">
+      <left>0</left>
+      <top>211</top>
+      <width>1920</width>
+      <height>545</height>
+      <texture>$INFO[Window.Property(kony.hero.fade)]</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image" id="13">
+      <left>0</left>
+      <top>741</top>
+      <width>1920</width>
+      <height>22</height>
+      <texture>$INFO[Window.Property(kony.hero.fade)]</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="label" id="14">
+      <left>86</left>
+      <top>360</top>
+      <width>600</width>
+      <height>42</height>
+      <font>font13</font>
+      <textcolor>FFC2AEFA</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label>$INFO[Window.Property(kony.hero.kicker)]</label>
+    </control>
+    <control type="label" id="15">
+      <left>86</left>
+      <top>405</top>
+      <width>860</width>
+      <height>135</height>
+      <font>font60</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label>$INFO[Window.Property(kony.hero.title)]</label>
+    </control>
+    <control type="label" id="16">
+      <left>87</left>
+      <top>542</top>
+      <width>690</width>
+      <height>32</height>
+      <font>font13</font>
+      <textcolor>FFD0B7FF</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label>$INFO[Window.Property(kony.hero.meta)]</label>
+    </control>
+    <control type="textbox" id="17">
+      <left>87</left>
+      <top>582</top>
+      <width>800</width>
+      <height>102</height>
+      <font>font13</font>
+      <textcolor>FFE5E1F2</textcolor>
+      <label>$INFO[Window.Property(kony.hero.description)]</label>
+    </control>
+    <control type="button" id="250">
+      <left>88</left>
+      <top>689</top>
+      <width>343</width>
+      <height>60</height>
+      <font>font13</font>
+      <textcolor>FFECEAF6</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <label>$INFO[Window.Property(kony.hero.action)]</label>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus>$INFO[Window.Property(kony.focus)]</texturefocus>
+      <texturenofocus>-</texturenofocus>
+      <onleft>250</onleft>
+      <onright>500</onright>
+      <onup>101</onup>
+      <ondown>500</ondown>
+    </control>
+    <control type="label" id="18">
+      <left>86</left>
+      <top>769</top>
+      <width>1500</width>
+      <height>52</height>
+      <font>font30</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label>$INFO[Window.Property(kony.section)]</label>
+    </control>
+    <control type="label" id="19">
+      <left>1600</left>
+      <top>769</top>
+      <width>250</width>
+      <height>52</height>
+      <font>font13</font>
+      <textcolor>FFA997C7</textcolor>
+      <align>right</align>
+      <aligny>center</aligny>
+      <label>$INFO[Window.Property(kony.counter)]</label>
+    </control>
+    <control type="panel" id="500">
+      <left>83</left>
+      <top>824</top>
+      <width>1755</width>
+      <height>213</height>
+      <orientation>horizontal</orientation>
+      <scrolltime>180</scrolltime>
+      <itemwidth>271</itemwidth>
+      <itemheight>211</itemheight>
+      <focusposition>0</focusposition>
+      <onup>250</onup>
+      <onleft>500</onleft>
+      <onright>500</onright>
+      <ondown>500</ondown>
+      <itemlayout width="271" height="211">
+        <control type="image">
+          <left>2</left>
+          <top>2</top>
+          <width>260</width>
+          <height>165</height>
+          <texture>$INFO[ListItem.Art(thumb)]</texture>
+          <aspectratio>scale</aspectratio>
+        </control>
+        <control type="label">
+          <left>6</left>
+          <top>168</top>
+          <width>250</width>
+          <height>34</height>
+          <label>$INFO[ListItem.Label]</label>
+          <font>font13</font>
+          <textcolor>FFD5D2E5</textcolor>
+          <scroll>false</scroll>
+        </control>
+      </itemlayout>
+      <focusedlayout width="271" height="211">
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>263</width>
+          <height>178</height>
+          <texture>$INFO[Window.Property(kony.poster.focus)]</texture>
+        </control>
+        <control type="image">
+          <left>7</left>
+          <top>6</top>
+          <width>249</width>
+          <height>159</height>
+          <texture>$INFO[ListItem.Art(thumb)]</texture>
+          <aspectratio>scale</aspectratio>
+        </control>
+        <control type="label">
+          <left>10</left>
+          <top>166</top>
+          <width>245</width>
+          <height>36</height>
+          <label>$INFO[ListItem.Label]</label>
+          <font>font13</font>
+          <textcolor>FFFFFFFF</textcolor>
+          <scroll>true</scroll>
+        </control>
+      </focusedlayout>
+    </control>
+    <control type="label" id="20">
+      <left>86</left>
+      <top>1040</top>
+      <width>1650</width>
+      <height>26</height>
+      <font>font13</font>
+      <textcolor>FF9B94B5</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label>$INFO[Window.Property(kony.status)]</label>
+    </control>
+  </controls>
+</window>

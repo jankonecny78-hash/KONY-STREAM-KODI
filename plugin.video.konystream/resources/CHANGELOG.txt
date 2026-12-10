@@ -1,0 +1,13 @@
+KONY STREAM Kodi 0.4.0 – GRAFICKÝ ZÁKLAD
+
+• Nová celoobrazovková úvodní obrazovka v Kodi bez WebView.
+• Horní menu podle KONY STREAM webu: Domů, Filmy, Seriály, Dokumenty, Kategorie, Můj seznam, Historie.
+• Velký banner pořadu, obrázky ČT, vodorovná řada filmových karet.
+• Detail pořadu s popisem, sezónami a předáním do původního přehrávače ČT.
+• Ovládání klávesnicí i dálkovým ovladačem, souřadnice 1920 × 1080 škálované Kodi.
+• Přepínač do původního seznamového režimu v nastavení (TV rozhraní: vypnout).
+• ZACHOVÁNO: přehrávání ČT HLS/DASH, historie, oblíbené a aktualizace z GitHubu.
+• Filmy, Seriály a Dokumenty zatím filtrují aktuální výběry ČT, ne kompletní archiv.
+• Oneplay a Prima+ zůstávají ve vývoji, přihlašovací údaje nejsou v této verzi propojené.
+
+Všechny aktualizace jsou ZDARMA. Příspěvek na vývoj je vždy dobrovolný.

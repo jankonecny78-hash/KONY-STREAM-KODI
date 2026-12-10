@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.konystream" name="KONY STREAM" version="0.2.0" provider-name="KONY STREAM">
+<addon id="plugin.video.konystream" name="KONY STREAM" version="0.4.0" provider-name="KONY STREAM">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
     </requires>
@@ -8,11 +8,12 @@
     </extension>
     <extension point="xbmc.addon.metadata">
         <summary lang="cs_CZ">Televizní katalog KONY STREAM pro Kodi</summary>
-        <description lang="cs_CZ">Testovací verze 0.2.0: katalog ČT, přehrávání HLS/DASH, test přehrávače, přesnější diagnostika, oblíbené a historie. Integrace dalších služeb se připravují.</description>
+        <description lang="cs_CZ">KONY STREAM 0.4.0: nové celoobrazovkové televizní prostředí Kodi podle grafiky webu, banner ČT, filmové karty, horní menu a detaily. Zachováno přehrávání HLS/DASH, původní katalog, nastavení a systém aktualizací.</description>
         <summary lang="en_GB">KONY STREAM video catalogue for Kodi</summary>
-        <description lang="en_GB">Version 0.2.0: Czech Television catalogue, HLS/DASH playback, player diagnostics, favourites and history. Additional services are planned.</description>
+        <description lang="en_GB">KONY STREAM 0.4.0: native Kodi TV homepage with hero artwork, shelves and navigation. Czech TV playback and legacy menu retained.</description>
         <disclaimer lang="cs_CZ">Neoficiální doplněk. Není spojen s Českou televizí ani jinými poskytovateli. Přehrávání závisí na dostupnosti, regionu a technických podmínkách služeb.</disclaimer>
         <disclaimer lang="en_GB">Unofficial add-on, not affiliated with any streaming provider. Availability, playback and region restrictions are determined by each service.</disclaimer>
+        <news>0.4.0: nové televizní Kodi rozhraní podle webové předlohy, horní navigace, filmové karty, detail ČT; původní přehrávání zachováno.</news>
         <platform>all</platform>
         <language>cs en</language>
         <license>MIT</license>
