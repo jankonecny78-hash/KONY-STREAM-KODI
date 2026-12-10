@@ -1,20 +1,17 @@
 {
-  "latest_version": "0.5.0",
-  "released_at": "2026-12-10T18:18:20+00:00",
+  "latest_version": "0.5.1",
+  "released_at": "2026-12-10T18:37:52+00:00",
   "grace_days": 14,
   "release_notes": [
-    "Nový celoobrazovkový detail filmu či seriálu v tmavém TV stylu.",
-    "Film: tlačítko Přehrát film přímo v detailu.",
-    "Seriál: Výběr série > grafický katalog jednotlivých epizod > přehrávání.",
-    "Náhledy epizod, názvy, popisy, dostupnost a další stránkování.",
-    "Fotografie obsazení, režiséři, profil osoby a filmografie přes oficiální TMDB API.",
-    "TMDB API klíč je volitelný: bez něj funguje katalog a přehrávání ČT.",
-    "Filmografie může zobrazovat i díla mimo nabídku ČT, u kterých není přehrávání k dispozici.",
-    "Zachováno přehrávání ČT HLS InputStream Adaptive z verze 0.4.2.",
-    "Původní detail funguje jako záložní režim, kdyby grafické okno selhalo.",
-    "Údaje z TMDB jsou uloženy do dočasné mezipaměti, klíč se neloguje.",
-    "Aktualizace a používání doplňku jsou zdarma."
+    "Kompletně přepracovaná televizní domovská obrazovka v tmavém stylu streamovacích služeb.",
+    "Dvě vodorovné řady katalogu; oddělené navigování ovladačem.",
+    "Přehledná horní navigace a výrazný úvodní banner.",
+    "TMDB má vlastní kategorii v nastavení Kodi, žádné hledání mezi hesly.",
+    "TMDB přijímá API klíč v3 i API Read Access Token (Bearer).",
+    "Stávající grafický detail pořadu, sezóny, epizody, herci a filmografie zachovány.",
+    "Stabilní přehrávání z verze 0.4.2 ponecháno beze změny.",
+    "Aktualizace a používání doplňku zůstávají zcela zdarma."
   ],
   "free_update": true,
-  "download_url": "https://jankonecny78-hash.github.io/KONY-STREAM-KODI/plugin.video.konystream/plugin.video.konystream-0.5.0.zip"
+  "download_url": "https://jankonecny78-hash.github.io/KONY-STREAM-KODI/plugin.video.konystream/plugin.video.konystream-0.5.1.zip"
 }

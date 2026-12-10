@@ -524,7 +524,7 @@ def diagnostics():
     kodi_ver = xbmc.getInfoLabel("System.BuildVersion") if hasattr(xbmc, "getInfoLabel") else "nezjištěno"
     adaptive = bool(xbmc.getCondVisibility("System.HasAddon(inputstream.adaptive)"))
     messages = [
-        "KONY STREAM 0.5.0",
+        "KONY STREAM 0.5.1",
         "Kodi: %s" % kodi_ver,
         "InputStream Adaptive: %s" % ("Nainstalován" if adaptive else "Chybí / je zakázán"),
         "Test veřejného HLS videa najdete v hlavním menu.",
@@ -543,7 +543,7 @@ def diagnostics():
 
 
 def about():
-    DIALOG.textviewer("KONY STREAM 0.5.0", (
+    DIALOG.textviewer("KONY STREAM 0.5.1", (
         "KONY STREAM – testovací video doplněk pro Kodi 19+.\n\n"
         "Funkční části: ČT katalog, detail pořadů, sezóny, epizody, oblíbené, "
         "historie a pokus o přehrání podporovaných nechráněných manifestů.\n\n"

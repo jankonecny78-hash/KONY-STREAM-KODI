@@ -34,7 +34,7 @@ class Control:
 class FakeWindow:
     def __init__(self, *args, **kwargs):
         self.props = {}
-        self.controls = {500: Control()}
+        self.controls = {500: Control(), 501: Control()}
         self.focus = None
         self.closed = False
 
@@ -129,6 +129,8 @@ class TestTVUI(unittest.TestCase):
         self.assertEqual(len(self.ui.items), 2)
         self.assertEqual(self.ui.props['kony.hero.title'], 'Pokusný pořad')
         self.assertEqual(self.ui.focus, 500)
+        self.assertEqual(len(self.ui.row_items[500]),1)
+        self.assertEqual(len(self.ui.row_items[501]),1)
 
     def test_filter_and_categories(self):
         self.ui.onClick(102)
@@ -159,9 +161,9 @@ class TestTVUI(unittest.TestCase):
     def test_window_controls_and_fallback(self):
         window = ET.parse(ROOT / 'plugin.video.konystream/resources/skins/Default/1080i/KonyStreamHome.xml').getroot()
         ids = {int(x.get('id')) for x in window.findall('.//control') if x.get('id')}
-        self.assertTrue({101,102,103,104,105,106,107,108,109,250,500}.issubset(ids))
+        self.assertTrue({101,102,103,104,105,106,107,108,109,250,500,501}.issubset(ids))
         addon = ET.parse(ROOT / 'plugin.video.konystream/addon.xml').getroot()
-        self.assertEqual(addon.get('version'), '0.5.0')
+        self.assertEqual(addon.get('version'), '0.5.1')
         self.assertIn('tv_ui', (ROOT/'plugin.video.konystream/resources/settings.xml').read_text(encoding='utf-8'))
 
 

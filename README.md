@@ -1,4 +1,11 @@
-# KONY STREAM Kodi 0.5.0 – grafické detaily, sezóny, epizody a obsazení
+## Nově skutečně upravené XML a Python v 0.5.1
+
+- `resources/skins/Default/1080i/KonyStreamHome.xml` je nově navržené 1920×1080 prostředí pro Kodi: tmavý horní pruh, hero banner, dvě samostatné vodorovné řady a dvě rozlišitelné navigační zóny (panel ID 500 a 501).
+- `resources/lib/tv_ui.py` nyní skutečně plní obě řady rozdílnými položkami ČT. Nejde pouze o grafický náhled.
+- Nastavení Kodi obsahuje samostatnou kartu TMDB pro v3 API klíč či v4 Read Access Token.
+- Funkce přehrávání z 0.4.2 nejsou pozměněné. Ověření v Kodi 20.2 na Windows je nutné.
+
+# KONY STREAM Kodi 0.5.1 – nové hlavní TV prostředí + TMDB nastavení
 
 **Vývojová testovací verze pro Kodi 20+ (Python 3).** Podklad vychází z funkčního přehrávání ČT ve verzi 0.4.2 a **nemění** jeho stream resolver ani HLS/DASH předání. V Kodi je nutné ověřit vizuální rozložení a chování na skutečné televizi.
 

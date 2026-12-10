@@ -40,4 +40,8 @@ msgstr "ČT: upřednostnit DASH před HLS (test)"
 
 msgctxt "#32008"
 msgid "TMDB API key (optional for cast/filmography)"
-msgstr "TMDB API klíč (nepovinný – fotografie herců a filmografie)"
+msgstr "TMDB API klíč v3 nebo Read Access Token"
+
+msgctxt "#32009"
+msgid "Metadata TMDB – actors and movies"
+msgstr "TMDB – fotografie, herci a filmografie"

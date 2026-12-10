@@ -60,6 +60,7 @@ class KonyWindow(xbmcgui.WindowXMLDialog):
         self.history_file = kwargs.get("history_file", "")
         self.rows = []
         self.items = []
+        self.row_items = {500: [], 501: []}
         self.section = "Úvodní nabídka"
         self.stage = "home"
         self.hero = None
@@ -72,7 +73,9 @@ class KonyWindow(xbmcgui.WindowXMLDialog):
         return os.path.join(self.addon.getAddonInfo("path"), "resources", "media", name)
 
     def onInit(self):
-        self.setProperty("kony.background", self._media("tv_background.jpg"))
+        self.setProperty("kony.background", self._media("home_bg_051.jpg"))
+        self.setProperty("kony.hero.shadow", self._media("hero_shadow_051.png"))
+        self.setProperty("kony.card.focus", self._media("tile_focus_051.png"))
         self.setProperty("kony.logo", self._media("logo_kony.png"))
         self.setProperty("kony.focus", self._media("nav_focus.png"))
         self.setProperty("kony.poster.focus", self._media("poster_focus.png"))
@@ -84,7 +87,8 @@ class KonyWindow(xbmcgui.WindowXMLDialog):
         self.setProperty("kony.hero.description", "Načítám aktuální nabídku ČT…")
         self.setProperty("kony.hero.action", "▶  Otevřít detail")
         self.setProperty("kony.status", "ŠIPKY: pohyb   •   OK: výběr   •   ZPĚT: návrat")
-        self.setProperty("kony.section", "AKTUÁLNÍ NABÍDKA")
+        self.setProperty("kony.section", "NOVINKY A DOPORUČENÉ")
+        self.setProperty("kony.section2", "DALŠÍ Z ČT")
         self.setProperty("kony.counter", "")
         try:
             self.rows = list(self.get_home(0))
@@ -97,26 +101,36 @@ class KonyWindow(xbmcgui.WindowXMLDialog):
         except Exception:
             pass
 
-    def _draw(self, cards, section, kicker=None):
-        self.items = list(cards)
+    def _fill_panel(self, control_id, cards):
+        """One on-screen Kodi row. Preserve source IDs for native detail routing."""
+        cards = list(cards)
+        self.row_items[control_id] = cards
+        panel = self.getControl(control_id)
+        panel.reset()
+        entries = []
+        fallback = self._media("placeholder.jpg")
+        for card in cards:
+            item = xbmcgui.ListItem(label=str(card.get("title") or "Bez názvu"), offscreen=True)
+            thumb = str(card.get("image") or "")
+            if not ct.valid_https(thumb):
+                thumb = fallback
+            item.setArt({"thumb": thumb, "poster": thumb, "icon": thumb})
+            entries.append(item)
+        if entries:
+            panel.addItems(entries)
+            panel.selectItem(0)
+
+    def _draw(self, cards, section, kicker=None, secondary=None, secondary_title="DALŠÍ Z ČT"):
+        primary = list(cards)
+        others = list(secondary or [])
+        self.items = primary + others
         self.section = section
         self.setProperty("kony.section", section)
-        self.setProperty("kony.counter", "%d položek" % len(self.items))
-        ctrl = self.getControl(500)
-        ctrl.reset()
-        from_kodi = []
-        fallback = self._media("placeholder.jpg")
-        for card in self.items:
-            item = xbmcgui.ListItem(label=str(card.get("title") or "Bez názvu"), offscreen=True)
-            image = str(card.get("image") or "")
-            if not ct.valid_https(image):
-                image = fallback
-            item.setArt({"thumb": image, "poster": image, "icon": image})
-            from_kodi.append(item)
-        if from_kodi:
-            ctrl.addItems(from_kodi)
-            ctrl.selectItem(0)
-        self.hero = self.items[0] if self.items else None
+        self.setProperty("kony.section2", secondary_title if others else "")
+        self.setProperty("kony.counter", "%d TITULŮ" % len(self.items))
+        self._fill_panel(500, primary)
+        self._fill_panel(501, others)
+        self.hero = primary[0] if primary else (others[0] if others else None)
         self._hero(self.hero, kicker)
 
     def _hero(self, card, kicker=None):
@@ -134,8 +148,18 @@ class KonyWindow(xbmcgui.WindowXMLDialog):
 
     def show_home(self):
         self.stage = "home"
-        cards = unique_cards(self.rows)
-        self._draw(cards[:90], "AKTUÁLNÍ POŘADY ČT", "KONY STREAM  •  ÚVODNÍ NABÍDKA")
+        # Separate genuinely different ČT catalogue selections, never duplicate
+        # a tile between the two Netflix-style rows.
+        first = unique_cards(self.rows[:1])[:36]
+        other = unique_cards(self.rows[1:])[:64]
+        first_ids = {str(c.get("id")) for c in first}
+        other = [c for c in other if str(c.get("id")) not in first_ids]
+        if not first:
+            first, other = other[:36], other[36:]
+        primary_title = str(self.rows[0].get("title") or "VÝBĚR ČT").upper() if self.rows else "DOPORUČENÉ Z ČT"
+        self._draw(first, primary_title,
+                   "KONY STREAM  •  ČT iVYSÍLÁNÍ", other,
+                   "DALŠÍ POŘADY Z ČT")
 
     def show_topic(self, topic):
         self.stage = "home"
@@ -226,6 +250,9 @@ class KonyWindow(xbmcgui.WindowXMLDialog):
         self.items = options
         panel = self.getControl(500)
         panel.reset()
+        self.row_items[501] = []
+        self.getControl(501).reset()
+        self.setProperty("kony.section2", "")
         objects = []
         for item in options:
             li = xbmcgui.ListItem(label=item["title"], offscreen=True)
@@ -234,6 +261,7 @@ class KonyWindow(xbmcgui.WindowXMLDialog):
             objects.append(li)
         panel.addItems(objects)
         panel.selectItem(0)
+        self.row_items[500] = list(options)
         self.setProperty("kony.counter", "%d akcí" % len(options))
         self.setFocusId(250)
 
@@ -306,11 +334,14 @@ class KonyWindow(xbmcgui.WindowXMLDialog):
         elif controlId == 250:
             if self.stage == "detail": self._start_detail()
             elif self.hero and self.stage != "categories": self.show_detail(self.hero)
-        elif controlId == 500:
-            sel = self.getControl(500).getSelectedPosition()
-            if sel < 0 or sel >= len(self.items):
+        elif controlId in (500, 501):
+            sel = self.getControl(controlId).getSelectedPosition()
+            choices = self.row_items.get(controlId) or []
+            if sel < 0 or sel >= len(choices):
                 return
-            item = self.items[sel]
+            item = choices[sel]
+            if self.stage != "detail":
+                self._hero(item)
             if self.stage == "detail": self._detail_action(item)
             elif self.stage == "categories":
                 idx = item.get("row_index", -1)

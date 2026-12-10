@@ -38,5 +38,9 @@ msgid "Prefer DASH for Czech TV"
 msgstr "Czech TV: prefer DASH over HLS (test)"
 
 msgctxt "#32008"
-msgid "TMDB API key (optional for cast/filmography)"
+msgid "TMDB API key v3 or Read Access Token"
 msgstr "TMDB API key (optional – actor photos and filmography)"
+
+msgctxt "#32009"
+msgid "Metadata TMDB – actors and movies"
+msgstr "TMDB metadata – cast and filmography"

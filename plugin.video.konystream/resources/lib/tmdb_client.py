@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Optional TMDB metadata for KONY STREAM. User supplies own TMDB v3 API key.
+"""Optional TMDB metadata for KONY STREAM. User supplies own TMDB v3 API key or API Read Access Token.
 
 No keys/tokens are written to logs or source control. No unofficial APIs.
 The catalogue and playback continue to work when TMDB is unconfigured.
@@ -22,7 +22,7 @@ class TMDBError(RuntimeError):
 
 def clean_key(value):
     value = str(value or '').strip()
-    return value if re.fullmatch(r'[0-9a-fA-F]{32}', value) else ''
+    return value if (re.fullmatch(r'[0-9a-fA-F]{32}', value) or re.fullmatch(r'eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+', value)) else ''
 
 
 def fold(value):
@@ -51,11 +51,15 @@ class Client:
         if not self.enabled:
             return {}
         params = dict(params)
-        params['api_key'] = self.key
-        # All paths and parameters are internal, IDs are validated separately.
+        if len(self.key) == 32:
+            params['api_key'] = self.key
+        # Bearer token stays in HTTPS Authorization header; never in URL.
         url = BASE + resource + '?' + urlencode(params)
         try:
-            req = Request(url, headers={'User-Agent': 'KONY-STREAM-Kodi/0.5.0', 'Accept': 'application/json'})
+            headers = {'User-Agent': 'KONY-STREAM-Kodi/0.5.1', 'Accept': 'application/json'}
+            if len(self.key) != 32:
+                headers['Authorization'] = 'Bearer ' + self.key
+            req = Request(url, headers=headers)
             with urlopen(req, timeout=9, context=ssl.create_default_context()) as f:
                 if f.status != 200:
                     raise TMDBError('TMDB HTTP %s' % f.status)

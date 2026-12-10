@@ -1,3 +1,13 @@
+KONY STREAM Kodi 0.5.1 — modernizace hlavní obrazovky
+• Kompletně přepracovaná televizní domovská obrazovka v tmavém stylu streamovacích služeb.
+• Dvě vodorovné řady katalogu; oddělené navigování ovladačem.
+• Přehledná horní navigace a výrazný úvodní banner.
+• TMDB má vlastní kategorii v nastavení Kodi, žádné hledání mezi hesly.
+• TMDB přijímá API klíč v3 i API Read Access Token (Bearer).
+• Stávající grafický detail pořadu, sezóny, epizody, herci a filmografie zachovány.
+• Stabilní přehrávání z verze 0.4.2 ponecháno beze změny.
+• Aktualizace a používání doplňku zůstávají zcela zdarma.
+
 KONY STREAM 0.5.0 – GRAFICKÉ DETAILY
 ===================================
 - Nový celoobrazovkový detail filmu či seriálu v tmavém TV stylu.
