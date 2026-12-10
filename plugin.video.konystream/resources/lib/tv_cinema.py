@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 import time
+import textwrap
 import unicodedata
 from urllib.parse import urlencode
 
@@ -35,7 +36,7 @@ GENRES = (
     ("rodinne", "Rodinné", ("rodin", "pohad", "deti", "decko")),
 )
 BACK_ACTIONS = (9, 10, 92, 216)
-VISIBLE_RAILS = (500, 501)
+VISIBLE_RAILS = (500, 501, 502)
 
 
 def fold(text):
@@ -79,6 +80,7 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
 
     PAGE_STEP = 6
     MAX_OFFSET = 120
+    ROW_SIZE = 8
 
     def __init__(self, *args, **kwargs):
         # Kodi creates this object with WindowXMLDialog's four positional args.
@@ -96,7 +98,7 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
         self.active_section = 101
         self.rails = []
         self.rail_start = 0
-        self.panels = {500: [], 501: []}
+        self.panels = {500: [], 501: [], 502: []}
         self.genres = []
         self.hero = None
         self.cached_data = {}
@@ -105,12 +107,28 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
         self.route_url = None
         self.is_ready = False
         self.last_focus = 101
+        self._nav_busy = False
 
     def _media(self, filename):
         return os.path.join(self.addon.getAddonInfo("path"), "resources", "media", filename)
 
     def _notice(self, text):
         xbmcgui.Dialog().notification("KONY STREAM", text)
+
+    @staticmethod
+    def _two_lines(value, width=19):
+        """Kodi [CR] break; never paint a third title line on the next poster."""
+        plain = " ".join(str(value or "Pořad").split())
+        if len(plain) <= width:
+            return plain
+        chunks = textwrap.wrap(plain, width=width, break_long_words=True,
+                                break_on_hyphens=False)
+        if len(chunks) <= 2:
+            return "[CR]".join(chunks)
+        second = " ".join(chunks[1:])
+        if len(second) > width:
+            second = second[:max(1, width - 1)].rstrip() + "…"
+        return chunks[0] + "[CR]" + second
 
     def _active(self, target):
         self.active_section = target
@@ -209,8 +227,9 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
         for card in cards:
             label = str(card.get("title") or "Pořad")
             item = xbmcgui.ListItem(label=label, offscreen=True)
+            item.setProperty("card_title", self._two_lines(label, width=18))
             if genre:
-                picture = self._media("genre_%s_061.png" % card.get("genre", "drama"))
+                picture = self._media("genre_%s_062.png" % card.get("genre", "drama"))
                 item.setArt({"thumb": picture, "poster": picture})
                 item.setProperty("genre", str(card.get("genre", "")))
             else:
@@ -219,7 +238,7 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
                 item.setProperty("source", "ČT")
                 detail = self._card_information(card, fetch=False)
                 title = str(detail.get("title") or card.get("title") or "Pořad")
-                item.setProperty("hero_title", title[:70])
+                item.setProperty("hero_title", self._two_lines(title, width=39))
                 item.setProperty("hero_kicker", "ČT iVYSÍLÁNÍ  •  " + ("SERIÁL" if detail and ct.is_series(detail) else "POŘAD"))
                 genres = ", ".join(str(x.get("title") or "") for x in (detail.get("flatGenres") or [])[:2] if isinstance(x,dict))
                 year = str(detail.get("year") or "")[:4]
@@ -265,7 +284,7 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
             self.setProperty("kony.hero.image", self._media("hero_empty_060.jpg"))
             return
         detail = self._card_information(card, fetch=fetch)
-        self.setProperty("kony.hero.title", str(detail.get("title") or card.get("title") or "Pořad")[:58])
+        self.setProperty("kony.hero.title", self._two_lines(detail.get("title") or card.get("title") or "Pořad", width=39))
         self.setProperty("kony.hero.kicker", "ČT iVYSÍLÁNÍ   •   " + ("SERIÁL" if detail and ct.is_series(detail) else "POŘAD"))
         genre = ", ".join(str(x.get("title")) for x in (detail.get("flatGenres") or [])[:2] if isinstance(x, dict))
         year = str(detail.get("year") or "")[:4]
@@ -286,21 +305,25 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
         self._render()
 
     def _render(self):
+        # Fetch verified hero metadata once BEFORE list arts are generated.
+        first = next((r["cards"][0] for r in self.rails[self.rail_start:self.rail_start+3] if r.get("cards")), None)
+        if first:
+            self._card_information(first, fetch=not self.is_ready)
         for idx, control_id in enumerate(VISIBLE_RAILS):
             n = self.rail_start + idx
             current = self.rails[n] if n < len(self.rails) else None
             self._list(control_id, current["cards"] if current else [])
             self.setProperty("kony.rail.%d.title" % (idx + 1), current["title"] if current else "")
         count = len(self.rails)
-        self.setProperty("kony.rail.more", ("ŘADY %s–%s / %s" % (self.rail_start + 1, min(self.rail_start + 2, count), count)) if count else "")
+        self.setProperty("kony.rail.more", ("ŘADY %s–%s / %s" % (
+            self.rail_start + 1, min(self.rail_start + len(VISIBLE_RAILS), count), count)) if count else "")
         self.setProperty("kony.more", "NAČÍST DALŠÍ ČT" if not self.end else "DALŠÍ TITULY NENALEZENY")
-        card = self.panels[500][0] if self.panels[500] else (self.panels[501][0] if self.panels[501] else None)
-        self._hero(card, fetch=bool(card))
+        self._hero(first, fetch=False)
 
     def show_home(self):
         groups = ct_categories.group(self.rows)
         mixed = deduplicate(self.rows[:3], with_context=True)
-        rails = split_rails(mixed, "DOPORUČUJEME Z ČT")
+        rails = split_rails(mixed, "DOPORUČUJEME Z ČT", self.ROW_SIZE)
         titles = {"filmy": "FILMY", "serialy": "SERIÁLY", "dokumenty": "DOKUMENTY",
                   "krimi": "KRIMI A NAPĚTÍ", "zabava": "KOMEDIE A ZÁBAVA",
                   "pohadky": "RODINNÉ A POHÁDKY", "historie": "HISTORIE"}
@@ -308,9 +331,9 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
             if key not in titles:
                 continue
             subset = deduplicate(original, with_context=True)
-            rails.extend(split_rails(subset, titles[key] + "  •  ČT"))
+            rails.extend(split_rails(subset, titles[key] + "  •  ČT", self.ROW_SIZE))
         rest = deduplicate([r for r in self.rows if ct_categories.classify(r.get("title")) == "ostatni"], with_context=True)
-        rails.extend(split_rails(rest, "DALŠÍ VÝBĚRY ČT"))
+        rails.extend(split_rails(rest, "DALŠÍ VÝBĚRY ČT", self.ROW_SIZE))
         self._set_rails(rails, "home", 101)
 
     def show_topic(self, kind):
@@ -318,20 +341,20 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
         catkey = {"films": "filmy", "series": "serialy", "docs": "dokumenty"}.get(kind, "filmy")
         groups = ct_categories.group(self.rows)
         matching = next((rows for key, _name, rows in groups if key == catkey), [])
-        if self.offset < 36 and not self.end:
-            self._get_more(3)
-            groups = ct_categories.group(self.rows)
-            matching = next((rows for key, _name, rows in groups if key == catkey), [])
+        # Do not do network I/O on sidebar focus; load more via the explicit button.
         selected = deduplicate(matching, with_context=True)
         section = {"films": 102, "series": 103, "docs": 104}[kind]
-        self._set_rails(split_rails(selected, NAV_LABELS[section].upper() + "  •  ČT"), kind, section)
+        rails = split_rails(selected, NAV_LABELS[section].upper() + "  •  ČT", self.ROW_SIZE)
+        for n, rail in enumerate(rails):
+            if n:
+                rail["title"] = "DALŠÍ " + NAV_LABELS[section].upper() + "  •  ČT"
+        self._set_rails(rails, kind, section)
         if not selected:
             self._notice("ČT zatím nevrátila výběr pro tuto sekci. Zkus Načíst další.")
 
     def show_genres(self):
         # No fictional collection: the genre bar filters available CT editorial titles / metadata.
-        self._set_rails(split_rails(deduplicate(self.rows, True), "VÝBĚRY A ŽÁNRY ČT"), "genres", 105)
-        self.setFocusId(400)
+        self._set_rails(split_rails(deduplicate(self.rows, True), "VÝBĚRY A ŽÁNRY ČT", self.ROW_SIZE), "genres", 105)
 
     def show_genre(self, genre):
         current = self.active_section
@@ -348,10 +371,11 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
         for c in candidates:
             detail = self._card_information(c, fetch=False)
             labels = " ".join(str(x.get("title") or "") for x in (detail.get("flatGenres") or []) if isinstance(x, dict))
-            if genre_matches(labels, genre) or genre_matches(c.get("_editorial"), genre):
+            if (genre_matches(labels, genre) or genre_matches(c.get("_editorial"), genre)
+                    or genre_matches(c.get("title"), genre)):
                 matches.append(c)
         label = next((name for key, name, words in GENRES if key == genre), "Žánr")
-        self._set_rails(split_rails(matches, label.upper() + "  •  ČT"), "genre:" + genre, current)
+        self._set_rails(split_rails(matches, label.upper() + "  •  ČT", self.ROW_SIZE), "genre:" + genre, current)
         if not matches:
             self._notice("Žánr v načtených výběrech není; použij Načíst další.")
 
@@ -359,14 +383,14 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
         cards = [dict(x, source="ct") for x in library.load(self.favorites_file if favorite else self.history_file)
                  if ct.valid_id(str(x.get("id") or ""))]
         section = 106 if favorite else 107
-        self._set_rails(split_rails(cards, NAV_LABELS[section].upper()), "favorites" if favorite else "history", section)
+        self._set_rails(split_rails(cards, NAV_LABELS[section].upper(), self.ROW_SIZE), "favorites" if favorite else "history", section)
 
     def show_search(self):
         term = xbmcgui.Dialog().input("Vyhledat v načtené nabídce ČT", type=xbmcgui.INPUT_ALPHANUM).strip()
         if not term:
             return
         result = [c for c in deduplicate(self.rows, True) if fold(term) in fold(c.get("title"))]
-        self._set_rails(split_rails(result, "VÝSLEDKY  •  " + term[:28].upper()), "search", 108)
+        self._set_rails(split_rails(result, "VÝSLEDKY  •  " + term[:28].upper(), self.ROW_SIZE), "search", 108)
         if not result:
             self._notice("Nenalezeno v načtené nabídce ČT.")
 
@@ -437,8 +461,8 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
 
     def onInit(self):
         assets = {"kony.logo": "logo_kony.png", "kony.nav.focus": "sidebar_focus_060.png",
-                  "kony.hero.fade": "hero_mask_061.png", "kony.bg": "cinema_bg_060.png",
-                  "kony.card.focus": "poster_focus_060.png", "kony.genre.focus": "genre_focus_060.png",
+                  "kony.hero.fade": "cinema_hero_fade_062.png", "kony.bg": "cinema_bg_060.png",
+                  "kony.card.focus": "poster_focus_062.png", "kony.genre.focus": "genre_focus_060.png",
                   "kony.button.focus": "cta_focus_060.png"}
         for key, file in assets.items():
             self.setProperty(key, self._media(file))
@@ -468,24 +492,55 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
         if 0 <= index < len(cards):
             self._hero(cards[index])
 
+    def _navigate_focused(self, control_id):
+        """Move content when focus changes, without pressing OK.
+
+        Search and Settings never open a modal just by crossing their menu item.
+        """
+        if self._nav_busy or not self.is_ready:
+            return
+        self._nav_busy = True
+        try:
+            if control_id == 101:
+                if self.mode != "home": self.show_home()
+            elif control_id in (102, 103, 104):
+                kind = NAV[control_id]
+                if self.mode != kind: self.show_topic(kind)
+            elif control_id == 105:
+                if self.mode != "genres": self.show_genres()
+            elif control_id == 106:
+                if self.mode != "favorites": self.show_library(True)
+            elif control_id == 107:
+                if self.mode != "history": self.show_library(False)
+            elif control_id in (108, 109):
+                # Explicit search/settings action only after OK, not on hover.
+                if self.active_section != control_id:
+                    self._set_rails([], NAV[control_id], control_id)
+            # Always switch active marker on the FOCUSED menu button.
+            self._active(control_id)
+        finally:
+            self._nav_busy = False
+
     def onFocus(self, controlId):
-        # Persist the selected poster when leaving its row (for the hero buttons).
-        # While inside a row, XML binds the hero DIRECTLY to the selected Kodi
-        # ListItem, never to an estimated next/previous position.
+        # Kodi calls this when a control gains focus. The purple marker and
+        # section content must switch immediately on remote UP/DOWN.
         if self.last_focus in VISIBLE_RAILS and self.last_focus != controlId:
             self._sync_hero_selection(self.last_focus)
         self.last_focus = controlId
         self.setProperty("kony.focus.id", str(controlId))
+        if controlId in NAV:
+            self._navigate_focused(controlId)
 
     def onClick(self, controlId):
         if controlId in NAV:
-            if controlId == 101: self.show_home()
-            elif controlId in (102, 103, 104): self.show_topic(NAV[controlId])
-            elif controlId == 105: self.show_genres()
-            elif controlId == 106: self.show_library(True)
-            elif controlId == 107: self.show_library(False)
-            elif controlId == 108: self.show_search()
-            elif controlId == 109: self.addon.openSettings()
+            if controlId == 108:
+                self.show_search()
+                if self.panels[500]: self.setFocusId(500)
+            elif controlId == 109:
+                self.addon.openSettings()
+            else:
+                self._navigate_focused(controlId)
+                self.setFocusId(400 if controlId == 105 else (500 if self.panels[500] else 400))
             return
         if controlId == 260:
             self._more()
@@ -536,11 +591,11 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
             if key == 1 and pos <= 0:
                 self.setFocusId(self.active_section)
                 return
-            if key in (4, 104) and focus == 501:
-                if self.rail_start + 2 < len(self.rails):
+            if key in (4, 104) and focus == 502:
+                if self.rail_start + len(VISIBLE_RAILS) < len(self.rails):
                     self.rail_start += 1
                     self._render()
-                    self.setFocusId(501)
+                    self.setFocusId(502)
                     return
             if key in (3, 103) and focus == 500 and self.rail_start > 0:
                 self.rail_start -= 1

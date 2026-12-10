@@ -1,3 +1,4 @@
+0.6.2 – Kompaktní Cinema UI: okamžitý focus menu, široký hero, 3 řady, dvouřádkové názvy; ČT přehrávání beze změny.
 0.6.1 (10.12.2026)
 - Kompaktní TV obrazovka, opravená navigace a filmové karty bez překryvu.
 - Výběr v horním náhledu sleduje skutečně zvolenou kartu.

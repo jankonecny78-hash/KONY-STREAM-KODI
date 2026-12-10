@@ -15,38 +15,47 @@
       <texture>$INFO[Window.Property(kony.bg)]</texture>
       <aspectratio>stretch</aspectratio>
     </control>
-    <control type="image" id="20">
-      <left>985</left>
-      <top>0</top>
-      <width>935</width>
-      <height>355</height>
-      <texture>$INFO[Window.Property(kony.hero.image)]</texture>
-      <aspectratio>keep</aspectratio>
-      <visible>!Control.HasFocus(500) + !Control.HasFocus(501)</visible>
-    </control>
-    <control type="image" id="1120">
-      <left>985</left>
-      <top>0</top>
-      <width>935</width>
-      <height>355</height>
-      <texture>$INFO[Container(500).ListItem.Art(fanart)]</texture>
-      <aspectratio>keep</aspectratio>
-      <visible>Control.HasFocus(500)</visible>
-    </control>
-    <control type="image" id="1121">
-      <left>985</left>
-      <top>0</top>
-      <width>935</width>
-      <height>355</height>
-      <texture>$INFO[Container(501).ListItem.Art(fanart)]</texture>
-      <aspectratio>keep</aspectratio>
-      <visible>Control.HasFocus(501)</visible>
-    </control>
-    <control type="image" id="21">
+    <control type="image">
       <left>285</left>
       <top>0</top>
       <width>1635</width>
-      <height>365</height>
+      <height>328</height>
+      <texture>$INFO[Window.Property(kony.hero.image)]</texture>
+      <aspectratio>scale</aspectratio>
+      <visible>!Control.HasFocus(500) + !Control.HasFocus(501) + !Control.HasFocus(502)</visible>
+    </control>
+    <control type="image">
+      <left>285</left>
+      <top>0</top>
+      <width>1635</width>
+      <height>328</height>
+      <texture>$INFO[Container(500).ListItem.Art(fanart)]</texture>
+      <aspectratio>scale</aspectratio>
+      <visible>Control.HasFocus(500)</visible>
+    </control>
+    <control type="image">
+      <left>285</left>
+      <top>0</top>
+      <width>1635</width>
+      <height>328</height>
+      <texture>$INFO[Container(501).ListItem.Art(fanart)]</texture>
+      <aspectratio>scale</aspectratio>
+      <visible>Control.HasFocus(501)</visible>
+    </control>
+    <control type="image">
+      <left>285</left>
+      <top>0</top>
+      <width>1635</width>
+      <height>328</height>
+      <texture>$INFO[Container(502).ListItem.Art(fanart)]</texture>
+      <aspectratio>scale</aspectratio>
+      <visible>Control.HasFocus(502)</visible>
+    </control>
+    <control type="image">
+      <left>285</left>
+      <top>0</top>
+      <width>1635</width>
+      <height>330</height>
       <texture>$INFO[Window.Property(kony.hero.fade)]</texture>
       <aspectratio>stretch</aspectratio>
     </control>
@@ -73,7 +82,7 @@
       <height>42</height>
       <texture>$INFO[Window.Property(kony.static.sidebar_marker_061)]</texture>
       <aspectratio>stretch</aspectratio>
-      <visible>String.IsEqual(Window.Property(kony.nav.active),101)</visible>
+      <visible>Control.HasFocus(101) | String.IsEqual(Window.Property(kony.nav.active),101)</visible>
     </control>
     <control type="button" id="101">
       <left>15</left>
@@ -109,7 +118,7 @@
       <height>42</height>
       <texture>$INFO[Window.Property(kony.static.sidebar_marker_061)]</texture>
       <aspectratio>stretch</aspectratio>
-      <visible>String.IsEqual(Window.Property(kony.nav.active),102)</visible>
+      <visible>Control.HasFocus(102) | String.IsEqual(Window.Property(kony.nav.active),102)</visible>
     </control>
     <control type="button" id="102">
       <left>15</left>
@@ -145,7 +154,7 @@
       <height>42</height>
       <texture>$INFO[Window.Property(kony.static.sidebar_marker_061)]</texture>
       <aspectratio>stretch</aspectratio>
-      <visible>String.IsEqual(Window.Property(kony.nav.active),103)</visible>
+      <visible>Control.HasFocus(103) | String.IsEqual(Window.Property(kony.nav.active),103)</visible>
     </control>
     <control type="button" id="103">
       <left>15</left>
@@ -181,7 +190,7 @@
       <height>42</height>
       <texture>$INFO[Window.Property(kony.static.sidebar_marker_061)]</texture>
       <aspectratio>stretch</aspectratio>
-      <visible>String.IsEqual(Window.Property(kony.nav.active),104)</visible>
+      <visible>Control.HasFocus(104) | String.IsEqual(Window.Property(kony.nav.active),104)</visible>
     </control>
     <control type="button" id="104">
       <left>15</left>
@@ -217,7 +226,7 @@
       <height>42</height>
       <texture>$INFO[Window.Property(kony.static.sidebar_marker_061)]</texture>
       <aspectratio>stretch</aspectratio>
-      <visible>String.IsEqual(Window.Property(kony.nav.active),105)</visible>
+      <visible>Control.HasFocus(105) | String.IsEqual(Window.Property(kony.nav.active),105)</visible>
     </control>
     <control type="button" id="105">
       <left>15</left>
@@ -253,7 +262,7 @@
       <height>42</height>
       <texture>$INFO[Window.Property(kony.static.sidebar_marker_061)]</texture>
       <aspectratio>stretch</aspectratio>
-      <visible>String.IsEqual(Window.Property(kony.nav.active),106)</visible>
+      <visible>Control.HasFocus(106) | String.IsEqual(Window.Property(kony.nav.active),106)</visible>
     </control>
     <control type="button" id="106">
       <left>15</left>
@@ -289,7 +298,7 @@
       <height>42</height>
       <texture>$INFO[Window.Property(kony.static.sidebar_marker_061)]</texture>
       <aspectratio>stretch</aspectratio>
-      <visible>String.IsEqual(Window.Property(kony.nav.active),107)</visible>
+      <visible>Control.HasFocus(107) | String.IsEqual(Window.Property(kony.nav.active),107)</visible>
     </control>
     <control type="button" id="107">
       <left>15</left>
@@ -325,7 +334,7 @@
       <height>42</height>
       <texture>$INFO[Window.Property(kony.static.sidebar_marker_061)]</texture>
       <aspectratio>stretch</aspectratio>
-      <visible>String.IsEqual(Window.Property(kony.nav.active),108)</visible>
+      <visible>Control.HasFocus(108) | String.IsEqual(Window.Property(kony.nav.active),108)</visible>
     </control>
     <control type="button" id="108">
       <left>15</left>
@@ -361,7 +370,7 @@
       <height>42</height>
       <texture>$INFO[Window.Property(kony.static.sidebar_marker_061)]</texture>
       <aspectratio>stretch</aspectratio>
-      <visible>String.IsEqual(Window.Property(kony.nav.active),109)</visible>
+      <visible>Control.HasFocus(109) | String.IsEqual(Window.Property(kony.nav.active),109)</visible>
     </control>
     <control type="button" id="109">
       <left>15</left>
@@ -468,139 +477,197 @@
       <aligny>center</aligny>
     </control>
     <control type="label">
-      <left>323</left>
-      <top>25</top>
-      <width>625</width>
-      <height>30</height>
+      <left>315</left>
+      <top>26</top>
+      <width>675</width>
+      <height>26</height>
       <label>$INFO[Window.Property(kony.hero.kicker)]</label>
-      <font>font12</font>
-      <textcolor>FFC59FEE</textcolor>
+      <font>font10</font>
+      <textcolor>FFCC9DF5</textcolor>
+      <align>left</align>
       <aligny>center</aligny>
-      <visible>!Control.HasFocus(500) + !Control.HasFocus(501)</visible>
-    </control>
-    <control type="label">
-      <left>323</left>
-      <top>25</top>
-      <width>625</width>
-      <height>30</height>
-      <label>$INFO[Container(500).ListItem.Property(hero_kicker)]</label>
-      <font>font12</font>
-      <textcolor>FFC59FEE</textcolor>
-      <aligny>center</aligny>
-      <visible>Control.HasFocus(500)</visible>
-    </control>
-    <control type="label">
-      <left>323</left>
-      <top>25</top>
-      <width>625</width>
-      <height>30</height>
-      <label>$INFO[Container(501).ListItem.Property(hero_kicker)]</label>
-      <font>font12</font>
-      <textcolor>FFC59FEE</textcolor>
-      <aligny>center</aligny>
-      <visible>Control.HasFocus(501)</visible>
+      <visible>!Control.HasFocus(500) + !Control.HasFocus(501) + !Control.HasFocus(502)</visible>
     </control>
     <control type="textbox">
-      <left>320</left>
-      <top>63</top>
-      <width>635</width>
-      <height>79</height>
+      <left>313</left>
+      <top>61</top>
+      <width>710</width>
+      <height>83</height>
       <label>$INFO[Window.Property(kony.hero.title)]</label>
-      <font>font30</font>
+      <font>font20</font>
       <textcolor>FFFFFFFF</textcolor>
-      <visible>!Control.HasFocus(500) + !Control.HasFocus(501)</visible>
-    </control>
-    <control type="textbox">
-      <left>320</left>
-      <top>63</top>
-      <width>635</width>
-      <height>79</height>
-      <label>$INFO[Container(500).ListItem.Label]</label>
-      <font>font30</font>
-      <textcolor>FFFFFFFF</textcolor>
-      <visible>Control.HasFocus(500)</visible>
-    </control>
-    <control type="textbox">
-      <left>320</left>
-      <top>63</top>
-      <width>635</width>
-      <height>79</height>
-      <label>$INFO[Container(501).ListItem.Label]</label>
-      <font>font30</font>
-      <textcolor>FFFFFFFF</textcolor>
-      <visible>Control.HasFocus(501)</visible>
+      <visible>!Control.HasFocus(500) + !Control.HasFocus(501) + !Control.HasFocus(502)</visible>
+      <autoscroll>false</autoscroll>
     </control>
     <control type="label">
-      <left>325</left>
-      <top>158</top>
-      <width>620</width>
-      <height>26</height>
+      <left>316</left>
+      <top>146</top>
+      <width>675</width>
+      <height>24</height>
       <label>$INFO[Window.Property(kony.hero.meta)]</label>
-      <font>font12</font>
-      <textcolor>FFD5D2DF</textcolor>
+      <font>font10</font>
+      <textcolor>FFE1D9EA</textcolor>
+      <align>left</align>
       <aligny>center</aligny>
-      <visible>!Control.HasFocus(500) + !Control.HasFocus(501)</visible>
-    </control>
-    <control type="label">
-      <left>325</left>
-      <top>158</top>
-      <width>620</width>
-      <height>26</height>
-      <label>$INFO[Container(500).ListItem.Property(hero_meta)]</label>
-      <font>font12</font>
-      <textcolor>FFD5D2DF</textcolor>
-      <aligny>center</aligny>
-      <visible>Control.HasFocus(500)</visible>
-    </control>
-    <control type="label">
-      <left>325</left>
-      <top>158</top>
-      <width>620</width>
-      <height>26</height>
-      <label>$INFO[Container(501).ListItem.Property(hero_meta)]</label>
-      <font>font12</font>
-      <textcolor>FFD5D2DF</textcolor>
-      <aligny>center</aligny>
-      <visible>Control.HasFocus(501)</visible>
+      <visible>!Control.HasFocus(500) + !Control.HasFocus(501) + !Control.HasFocus(502)</visible>
     </control>
     <control type="textbox">
-      <left>323</left>
-      <top>199</top>
-      <width>610</width>
-      <height>58</height>
+      <left>313</left>
+      <top>174</top>
+      <width>720</width>
+      <height>66</height>
       <label>$INFO[Window.Property(kony.hero.description)]</label>
-      <font>font12</font>
-      <textcolor>FFF0EDF2</textcolor>
-      <visible>!Control.HasFocus(500) + !Control.HasFocus(501)</visible>
+      <font>font10</font>
+      <textcolor>FFEEE9F5</textcolor>
+      <visible>!Control.HasFocus(500) + !Control.HasFocus(501) + !Control.HasFocus(502)</visible>
+      <autoscroll>false</autoscroll>
     </control>
-    <control type="textbox">
-      <left>323</left>
-      <top>199</top>
-      <width>610</width>
-      <height>58</height>
-      <label>$INFO[Container(500).ListItem.Property(hero_description)]</label>
-      <font>font12</font>
-      <textcolor>FFF0EDF2</textcolor>
+    <control type="label">
+      <left>315</left>
+      <top>26</top>
+      <width>675</width>
+      <height>26</height>
+      <label>$INFO[Container(500).ListItem.Property(hero_kicker)]</label>
+      <font>font10</font>
+      <textcolor>FFCC9DF5</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
       <visible>Control.HasFocus(500)</visible>
     </control>
     <control type="textbox">
-      <left>323</left>
-      <top>199</top>
-      <width>610</width>
-      <height>58</height>
-      <label>$INFO[Container(501).ListItem.Property(hero_description)]</label>
-      <font>font12</font>
-      <textcolor>FFF0EDF2</textcolor>
+      <left>313</left>
+      <top>61</top>
+      <width>710</width>
+      <height>83</height>
+      <label>$INFO[Container(500).ListItem.Property(hero_title)]</label>
+      <font>font20</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <visible>Control.HasFocus(500)</visible>
+      <autoscroll>false</autoscroll>
+    </control>
+    <control type="label">
+      <left>316</left>
+      <top>146</top>
+      <width>675</width>
+      <height>24</height>
+      <label>$INFO[Container(500).ListItem.Property(hero_meta)]</label>
+      <font>font10</font>
+      <textcolor>FFE1D9EA</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <visible>Control.HasFocus(500)</visible>
+    </control>
+    <control type="textbox">
+      <left>313</left>
+      <top>174</top>
+      <width>720</width>
+      <height>66</height>
+      <label>$INFO[Container(500).ListItem.Property(hero_description)]</label>
+      <font>font10</font>
+      <textcolor>FFEEE9F5</textcolor>
+      <visible>Control.HasFocus(500)</visible>
+      <autoscroll>false</autoscroll>
+    </control>
+    <control type="label">
+      <left>315</left>
+      <top>26</top>
+      <width>675</width>
+      <height>26</height>
+      <label>$INFO[Container(501).ListItem.Property(hero_kicker)]</label>
+      <font>font10</font>
+      <textcolor>FFCC9DF5</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
       <visible>Control.HasFocus(501)</visible>
     </control>
-    <control type="button" id="250">
-      <left>321</left>
-      <top>280</top>
-      <width>198</width>
+    <control type="textbox">
+      <left>313</left>
+      <top>61</top>
+      <width>710</width>
+      <height>83</height>
+      <label>$INFO[Container(501).ListItem.Property(hero_title)]</label>
+      <font>font20</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <visible>Control.HasFocus(501)</visible>
+      <autoscroll>false</autoscroll>
+    </control>
+    <control type="label">
+      <left>316</left>
+      <top>146</top>
+      <width>675</width>
+      <height>24</height>
+      <label>$INFO[Container(501).ListItem.Property(hero_meta)]</label>
+      <font>font10</font>
+      <textcolor>FFE1D9EA</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <visible>Control.HasFocus(501)</visible>
+    </control>
+    <control type="textbox">
+      <left>313</left>
+      <top>174</top>
+      <width>720</width>
+      <height>66</height>
+      <label>$INFO[Container(501).ListItem.Property(hero_description)]</label>
+      <font>font10</font>
+      <textcolor>FFEEE9F5</textcolor>
+      <visible>Control.HasFocus(501)</visible>
+      <autoscroll>false</autoscroll>
+    </control>
+    <control type="label">
+      <left>315</left>
+      <top>26</top>
+      <width>675</width>
+      <height>26</height>
+      <label>$INFO[Container(502).ListItem.Property(hero_kicker)]</label>
+      <font>font10</font>
+      <textcolor>FFCC9DF5</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <visible>Control.HasFocus(502)</visible>
+    </control>
+    <control type="textbox">
+      <left>313</left>
+      <top>61</top>
+      <width>710</width>
+      <height>83</height>
+      <label>$INFO[Container(502).ListItem.Property(hero_title)]</label>
+      <font>font20</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <visible>Control.HasFocus(502)</visible>
+      <autoscroll>false</autoscroll>
+    </control>
+    <control type="label">
+      <left>316</left>
+      <top>146</top>
+      <width>675</width>
+      <height>24</height>
+      <label>$INFO[Container(502).ListItem.Property(hero_meta)]</label>
+      <font>font10</font>
+      <textcolor>FFE1D9EA</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <visible>Control.HasFocus(502)</visible>
+    </control>
+    <control type="textbox">
+      <left>313</left>
+      <top>174</top>
+      <width>720</width>
+      <height>66</height>
+      <label>$INFO[Container(502).ListItem.Property(hero_description)]</label>
+      <font>font10</font>
+      <textcolor>FFEEE9F5</textcolor>
+      <visible>Control.HasFocus(502)</visible>
+      <autoscroll>false</autoscroll>
+    </control>
+    <control type="button" id="251">
+      <left>317</left>
+      <top>251</top>
+      <width>166</width>
       <height>45</height>
-      <label>DETAIL</label>
-      <font>font12</font>
-      <textcolor>FFE6E2F0</textcolor>
+      <label>PŘEHRÁT</label>
+      <font>font10</font>
+      <textcolor>FFE7E0EE</textcolor>
       <focusedcolor>FFFFFFFF</focusedcolor>
       <align>center</align>
       <aligny>center</aligny>
@@ -609,34 +676,16 @@
       <onup>101</onup>
       <ondown>400</ondown>
       <onleft>101</onleft>
-      <onright>251</onright>
+      <onright>250</onright>
     </control>
-    <control type="button" id="251">
-      <left>533</left>
-      <top>280</top>
-      <width>166</width>
+    <control type="button" id="250">
+      <left>495</left>
+      <top>251</top>
+      <width>146</width>
       <height>45</height>
-      <label>PŘEHRÁT</label>
-      <font>font12</font>
-      <textcolor>FFE6E2F0</textcolor>
-      <focusedcolor>FFFFFFFF</focusedcolor>
-      <align>center</align>
-      <aligny>center</aligny>
-      <texturefocus>$INFO[Window.Property(kony.button.focus)]</texturefocus>
-      <texturenofocus>$INFO[Window.Property(kony.static.sidebar_active_060)]</texturenofocus>
-      <onup>101</onup>
-      <ondown>400</ondown>
-      <onleft>250</onleft>
-      <onright>252</onright>
-    </control>
-    <control type="button" id="252">
-      <left>712</left>
-      <top>280</top>
-      <width>197</width>
-      <height>45</height>
-      <label>+  MŮJ SEZNAM</label>
-      <font>font12</font>
-      <textcolor>FFE6E2F0</textcolor>
+      <label>DETAIL</label>
+      <font>font10</font>
+      <textcolor>FFE7E0EE</textcolor>
       <focusedcolor>FFFFFFFF</focusedcolor>
       <align>center</align>
       <aligny>center</aligny>
@@ -647,55 +696,92 @@
       <onleft>251</onleft>
       <onright>252</onright>
     </control>
-    <control type="label">
-      <left>1540</left>
-      <top>20</top>
-      <width>335</width>
-      <height>25</height>
-      <label>$INFO[Window.Property(kony.provider.info)]</label>
+    <control type="button" id="252">
+      <left>654</left>
+      <top>251</top>
+      <width>196</width>
+      <height>45</height>
+      <label>+  MŮJ SEZNAM</label>
       <font>font10</font>
-      <textcolor>FFD6C7E4</textcolor>
+      <textcolor>FFE7E0EE</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <align>center</align>
       <aligny>center</aligny>
-      <align>right</align>
+      <texturefocus>$INFO[Window.Property(kony.button.focus)]</texturefocus>
+      <texturenofocus>$INFO[Window.Property(kony.static.sidebar_active_060)]</texturenofocus>
+      <onup>101</onup>
+      <ondown>400</ondown>
+      <onleft>250</onleft>
+      <onright>252</onright>
     </control>
     <control type="label">
-      <left>323</left>
-      <top>354</top>
-      <width>700</width>
-      <height>30</height>
+      <left>1510</left>
+      <top>14</top>
+      <width>360</width>
+      <height>24</height>
+      <label>$INFO[Window.Property(kony.provider.info)]</label>
+      <font>font10</font>
+      <textcolor>FFD5C6E5</textcolor>
+      <align>right</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="label">
+      <left>318</left>
+      <top>328</top>
+      <width>850</width>
+      <height>27</height>
       <label>$INFO[Window.Property(kony.genres.heading)]</label>
       <font>font12</font>
       <textcolor>FFFFFFFF</textcolor>
+      <align>left</align>
       <aligny>center</aligny>
     </control>
+    <control type="button" id="260">
+      <left>1525</left>
+      <top>324</top>
+      <width>355</width>
+      <height>33</height>
+      <label>$INFO[Window.Property(kony.more)]</label>
+      <font>font10</font>
+      <textcolor>FFE7E0EE</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus>$INFO[Window.Property(kony.button.focus)]</texturefocus>
+      <texturenofocus>-</texturenofocus>
+      <onup>101</onup>
+      <ondown>400</ondown>
+      <onleft>400</onleft>
+      <onright>260</onright>
+    </control>
     <control type="panel" id="400">
-      <left>313</left>
-      <top>394</top>
+      <left>307</left>
+      <top>359</top>
       <width>1595</width>
-      <height>76</height>
+      <height>66</height>
       <orientation>horizontal</orientation>
-      <scrolltime>175</scrolltime>
+      <scrolltime>140</scrolltime>
       <itemwidth>148</itemwidth>
-      <itemheight>72</itemheight>
+      <itemheight>62</itemheight>
       <focusposition>0</focusposition>
       <onleft>101</onleft>
       <onright>400</onright>
       <onup>250</onup>
       <ondown>500</ondown>
-      <itemlayout width="148" height="72">
+      <itemlayout width="148" height="62">
         <control type="image">
-          <left>3</left>
-          <top>5</top>
-          <width>142</width>
-          <height>62</height>
+          <left>4</left>
+          <top>3</top>
+          <width>138</width>
+          <height>55</height>
           <texture>$INFO[ListItem.Art(thumb)]</texture>
           <aspectratio>stretch</aspectratio>
         </control>
         <control type="label">
           <left>8</left>
-          <top>17</top>
-          <width>133</width>
-          <height>38</height>
+          <top>11</top>
+          <width>132</width>
+          <height>42</height>
           <label>$INFO[ListItem.Label]</label>
           <font>font10</font>
           <textcolor>FFFFFFFF</textcolor>
@@ -703,28 +789,28 @@
           <aligny>center</aligny>
         </control>
       </itemlayout>
-      <focusedlayout width="148" height="72">
+      <focusedlayout width="148" height="62">
         <control type="image">
-          <left>3</left>
-          <top>5</top>
-          <width>142</width>
-          <height>62</height>
+          <left>4</left>
+          <top>3</top>
+          <width>138</width>
+          <height>55</height>
           <texture>$INFO[ListItem.Art(thumb)]</texture>
           <aspectratio>stretch</aspectratio>
         </control>
         <control type="image">
-          <left>0</left>
-          <top>2</top>
-          <width>147</width>
-          <height>68</height>
+          <left>1</left>
+          <top>1</top>
+          <width>145</width>
+          <height>60</height>
           <texture>$INFO[Window.Property(kony.genre.focus)]</texture>
           <aspectratio>stretch</aspectratio>
         </control>
         <control type="label">
           <left>8</left>
-          <top>17</top>
-          <width>133</width>
-          <height>38</height>
+          <top>11</top>
+          <width>132</width>
+          <height>42</height>
           <label>$INFO[ListItem.Label]</label>
           <font>font10</font>
           <textcolor>FFFFFFFF</textcolor>
@@ -734,182 +820,235 @@
       </focusedlayout>
     </control>
     <control type="label">
-      <left>322</left>
-      <top>481</top>
-      <width>1100</width>
-      <height>28</height>
+      <left>316</left>
+      <top>433</top>
+      <width>1020</width>
+      <height>26</height>
       <label>$INFO[Window.Property(kony.rail.1.title)]</label>
       <font>font12</font>
-      <textcolor>FFFFFFFF</textcolor>
+      <textcolor>FFF8F5FC</textcolor>
+      <align>left</align>
       <aligny>center</aligny>
     </control>
     <control type="label">
-      <left>1560</left>
-      <top>481</top>
+      <left>1540</left>
+      <top>433</top>
       <width>320</width>
-      <height>27</height>
+      <height>26</height>
       <label>$INFO[Window.Property(kony.rail.more)]</label>
       <font>font10</font>
-      <textcolor>FFBA92E3</textcolor>
-      <aligny>center</aligny>
+      <textcolor>FFC493EB</textcolor>
       <align>right</align>
+      <aligny>center</aligny>
     </control>
     <control type="panel" id="500">
-      <left>312</left>
-      <top>512</top>
-      <width>1594</width>
-      <height>224</height>
+      <left>307</left>
+      <top>462</top>
+      <width>1595</width>
+      <height>179</height>
       <orientation>horizontal</orientation>
-      <scrolltime>175</scrolltime>
-      <itemwidth>166</itemwidth>
-      <itemheight>220</itemheight>
+      <scrolltime>140</scrolltime>
+      <itemwidth>162</itemwidth>
+      <itemheight>177</itemheight>
       <focusposition>0</focusposition>
       <onleft>101</onleft>
       <onright>500</onright>
       <onup>400</onup>
       <ondown>501</ondown>
-      <itemlayout width="166" height="220">
+      <itemlayout width="162" height="177">
         <control type="image">
-          <left>8</left>
-          <top>4</top>
-          <width>146</width>
-          <height>185</height>
+          <left>7</left>
+          <top>3</top>
+          <width>144</width>
+          <height>127</height>
           <texture>$INFO[ListItem.Art(poster)]</texture>
           <aspectratio>keep</aspectratio>
         </control>
-        <control type="label">
-          <left>9</left>
-          <top>192</top>
-          <width>150</width>
-          <height>24</height>
-          <label>$INFO[ListItem.Label]</label>
+        <control type="textbox">
+          <left>8</left>
+          <top>132</top>
+          <width>144</width>
+          <height>44</height>
+          <label>$INFO[ListItem.Property(card_title)]</label>
           <font>font10</font>
-          <textcolor>FFC8C2D3</textcolor>
-          <aligny>center</aligny>
-          <scroll>false</scroll>
+          <textcolor>FFCCC4DB</textcolor>
+          <autoscroll>false</autoscroll>
         </control>
       </itemlayout>
-      <focusedlayout width="166" height="220">
+      <focusedlayout width="162" height="177">
         <control type="image">
           <left>1</left>
           <top>0</top>
-          <width>162</width>
-          <height>216</height>
+          <width>159</width>
+          <height>175</height>
           <texture>$INFO[Window.Property(kony.card.focus)]</texture>
           <aspectratio>stretch</aspectratio>
         </control>
         <control type="image">
-          <left>8</left>
-          <top>4</top>
-          <width>146</width>
-          <height>185</height>
+          <left>7</left>
+          <top>3</top>
+          <width>144</width>
+          <height>127</height>
           <texture>$INFO[ListItem.Art(poster)]</texture>
           <aspectratio>keep</aspectratio>
         </control>
-        <control type="label">
-          <left>9</left>
-          <top>192</top>
-          <width>150</width>
-          <height>24</height>
-          <label>$INFO[ListItem.Label]</label>
+        <control type="textbox">
+          <left>8</left>
+          <top>132</top>
+          <width>144</width>
+          <height>44</height>
+          <label>$INFO[ListItem.Property(card_title)]</label>
           <font>font10</font>
           <textcolor>FFFFFFFF</textcolor>
-          <aligny>center</aligny>
-          <scroll>false</scroll>
+          <autoscroll>false</autoscroll>
         </control>
       </focusedlayout>
     </control>
     <control type="label">
-      <left>322</left>
-      <top>740</top>
-      <width>1100</width>
-      <height>28</height>
+      <left>316</left>
+      <top>646</top>
+      <width>1020</width>
+      <height>26</height>
       <label>$INFO[Window.Property(kony.rail.2.title)]</label>
       <font>font12</font>
-      <textcolor>FFFFFFFF</textcolor>
-      <aligny>center</aligny>
-    </control>
-    <control type="button" id="260">
-      <left>1530</left>
-      <top>735</top>
-      <width>340</width>
-      <height>33</height>
-      <label>$INFO[Window.Property(kony.more)]</label>
-      <font>font10</font>
-      <textcolor>FFE6E2F0</textcolor>
-      <focusedcolor>FFFFFFFF</focusedcolor>
+      <textcolor>FFF8F5FC</textcolor>
       <align>left</align>
       <aligny>center</aligny>
-      <textoffsetx>7</textoffsetx>
-      <texturefocus>$INFO[Window.Property(kony.button.focus)]</texturefocus>
-      <texturenofocus>-</texturenofocus>
-      <onup>501</onup>
-      <ondown>501</ondown>
-      <onleft>501</onleft>
-      <onright>260</onright>
     </control>
     <control type="panel" id="501">
-      <left>312</left>
-      <top>770</top>
-      <width>1594</width>
-      <height>224</height>
+      <left>307</left>
+      <top>675</top>
+      <width>1595</width>
+      <height>179</height>
       <orientation>horizontal</orientation>
-      <scrolltime>175</scrolltime>
-      <itemwidth>166</itemwidth>
-      <itemheight>220</itemheight>
+      <scrolltime>140</scrolltime>
+      <itemwidth>162</itemwidth>
+      <itemheight>177</itemheight>
       <focusposition>0</focusposition>
       <onleft>101</onleft>
       <onright>501</onright>
       <onup>500</onup>
-      <ondown>260</ondown>
-      <itemlayout width="166" height="220">
+      <ondown>502</ondown>
+      <itemlayout width="162" height="177">
         <control type="image">
-          <left>8</left>
-          <top>4</top>
-          <width>146</width>
-          <height>185</height>
+          <left>7</left>
+          <top>3</top>
+          <width>144</width>
+          <height>127</height>
           <texture>$INFO[ListItem.Art(poster)]</texture>
           <aspectratio>keep</aspectratio>
         </control>
-        <control type="label">
-          <left>9</left>
-          <top>192</top>
-          <width>150</width>
-          <height>24</height>
-          <label>$INFO[ListItem.Label]</label>
+        <control type="textbox">
+          <left>8</left>
+          <top>132</top>
+          <width>144</width>
+          <height>44</height>
+          <label>$INFO[ListItem.Property(card_title)]</label>
           <font>font10</font>
-          <textcolor>FFC8C2D3</textcolor>
-          <aligny>center</aligny>
-          <scroll>false</scroll>
+          <textcolor>FFCCC4DB</textcolor>
+          <autoscroll>false</autoscroll>
         </control>
       </itemlayout>
-      <focusedlayout width="166" height="220">
+      <focusedlayout width="162" height="177">
         <control type="image">
           <left>1</left>
           <top>0</top>
-          <width>162</width>
-          <height>216</height>
+          <width>159</width>
+          <height>175</height>
           <texture>$INFO[Window.Property(kony.card.focus)]</texture>
           <aspectratio>stretch</aspectratio>
         </control>
         <control type="image">
-          <left>8</left>
-          <top>4</top>
-          <width>146</width>
-          <height>185</height>
+          <left>7</left>
+          <top>3</top>
+          <width>144</width>
+          <height>127</height>
           <texture>$INFO[ListItem.Art(poster)]</texture>
           <aspectratio>keep</aspectratio>
         </control>
-        <control type="label">
-          <left>9</left>
-          <top>192</top>
-          <width>150</width>
-          <height>24</height>
-          <label>$INFO[ListItem.Label]</label>
+        <control type="textbox">
+          <left>8</left>
+          <top>132</top>
+          <width>144</width>
+          <height>44</height>
+          <label>$INFO[ListItem.Property(card_title)]</label>
           <font>font10</font>
           <textcolor>FFFFFFFF</textcolor>
-          <aligny>center</aligny>
-          <scroll>false</scroll>
+          <autoscroll>false</autoscroll>
+        </control>
+      </focusedlayout>
+    </control>
+    <control type="label">
+      <left>316</left>
+      <top>859</top>
+      <width>1020</width>
+      <height>26</height>
+      <label>$INFO[Window.Property(kony.rail.3.title)]</label>
+      <font>font12</font>
+      <textcolor>FFF8F5FC</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+    </control>
+    <control type="panel" id="502">
+      <left>307</left>
+      <top>888</top>
+      <width>1595</width>
+      <height>179</height>
+      <orientation>horizontal</orientation>
+      <scrolltime>140</scrolltime>
+      <itemwidth>162</itemwidth>
+      <itemheight>177</itemheight>
+      <focusposition>0</focusposition>
+      <onleft>101</onleft>
+      <onright>502</onright>
+      <onup>501</onup>
+      <ondown>260</ondown>
+      <itemlayout width="162" height="177">
+        <control type="image">
+          <left>7</left>
+          <top>3</top>
+          <width>144</width>
+          <height>127</height>
+          <texture>$INFO[ListItem.Art(poster)]</texture>
+          <aspectratio>keep</aspectratio>
+        </control>
+        <control type="textbox">
+          <left>8</left>
+          <top>132</top>
+          <width>144</width>
+          <height>44</height>
+          <label>$INFO[ListItem.Property(card_title)]</label>
+          <font>font10</font>
+          <textcolor>FFCCC4DB</textcolor>
+          <autoscroll>false</autoscroll>
+        </control>
+      </itemlayout>
+      <focusedlayout width="162" height="177">
+        <control type="image">
+          <left>1</left>
+          <top>0</top>
+          <width>159</width>
+          <height>175</height>
+          <texture>$INFO[Window.Property(kony.card.focus)]</texture>
+          <aspectratio>stretch</aspectratio>
+        </control>
+        <control type="image">
+          <left>7</left>
+          <top>3</top>
+          <width>144</width>
+          <height>127</height>
+          <texture>$INFO[ListItem.Art(poster)]</texture>
+          <aspectratio>keep</aspectratio>
+        </control>
+        <control type="textbox">
+          <left>8</left>
+          <top>132</top>
+          <width>144</width>
+          <height>44</height>
+          <label>$INFO[ListItem.Property(card_title)]</label>
+          <font>font10</font>
+          <textcolor>FFFFFFFF</textcolor>
+          <autoscroll>false</autoscroll>
         </control>
       </focusedlayout>
     </control>

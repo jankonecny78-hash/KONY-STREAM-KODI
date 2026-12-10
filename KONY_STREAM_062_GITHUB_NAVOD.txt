@@ -1,0 +1,10 @@
+KONY STREAM KODI 0.6.2 – aktualizace pro GitHub
+
+1) Rozbalte soubor KONY_STREAM_GITHUB_062_WEB_UPLOAD.zip.
+2) Otevřete https://github.com/jankonecny78-hash/KONY-STREAM-KODI/upload/main
+3) Přetáhněte obsah rozbaleného adresáře, včetně složek docs a plugin.video.konystream.
+4) Potvrďte Commit changes.
+5) GitHub Pages používají main/docs; lze ověřit docs/version.json (0.6.2).
+6) Před publikací nejprve otestujte samostatný ZIP v Kodi.
+
+Nedotčené soubory na GitHubu (historické verze, ostatní zdroje) se nemažou.
