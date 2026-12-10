@@ -21,77 +21,41 @@
       <width>1635</width>
       <height>436</height>
       <texture>$INFO[Window.Property(kony.hero.image)]</texture>
-      <aspectratio>scale</aspectratio>
+      <aspectratio align="center" aligny="top">scale</aspectratio>
       <visible>!Control.HasFocus(500) + !Control.HasFocus(501) + !Control.HasFocus(502)</visible>
-    <colordiffuse>77FFFFFF</colordiffuse></control>
+    <colordiffuse>FFFFFFFF</colordiffuse></control>
     <control type="image">
       <left>285</left>
       <top>0</top>
       <width>1635</width>
       <height>436</height>
       <texture>$INFO[Container(500).ListItem.Art(fanart)]</texture>
-      <aspectratio>scale</aspectratio>
+      <aspectratio align="center" aligny="top">scale</aspectratio>
       <visible>Control.HasFocus(500)</visible>
-    <colordiffuse>77FFFFFF</colordiffuse></control>
+    <colordiffuse>FFFFFFFF</colordiffuse></control>
     <control type="image">
       <left>285</left>
       <top>0</top>
       <width>1635</width>
       <height>436</height>
       <texture>$INFO[Container(501).ListItem.Art(fanart)]</texture>
-      <aspectratio>scale</aspectratio>
+      <aspectratio align="center" aligny="top">scale</aspectratio>
       <visible>Control.HasFocus(501)</visible>
-    <colordiffuse>77FFFFFF</colordiffuse></control>
+    <colordiffuse>FFFFFFFF</colordiffuse></control>
     <control type="image">
       <left>285</left>
       <top>0</top>
       <width>1635</width>
       <height>436</height>
       <texture>$INFO[Container(502).ListItem.Art(fanart)]</texture>
-      <aspectratio>scale</aspectratio>
-      <visible>Control.HasFocus(502)</visible>
-    <colordiffuse>77FFFFFF</colordiffuse></control>
-    <control type="image">
-      <left>820</left>
-      <top>3</top>
-      <width>1100</width>
-      <height>430</height>
-      <texture>$INFO[Window.Property(kony.hero.image)]</texture>
-      <aspectratio align="right" aligny="center">keep</aspectratio>
-      <visible>!Control.HasFocus(500) + !Control.HasFocus(501) + !Control.HasFocus(502)</visible>
-    <colordiffuse>FFFFFFFF</colordiffuse></control>
-    <control type="image">
-      <left>820</left>
-      <top>3</top>
-      <width>1100</width>
-      <height>430</height>
-      <texture>$INFO[Container(500).ListItem.Art(fanart)]</texture>
-      <aspectratio align="right" aligny="center">keep</aspectratio>
-      <visible>Control.HasFocus(500)</visible>
-    <colordiffuse>FFFFFFFF</colordiffuse></control>
-    <control type="image">
-      <left>820</left>
-      <top>3</top>
-      <width>1100</width>
-      <height>430</height>
-      <texture>$INFO[Container(501).ListItem.Art(fanart)]</texture>
-      <aspectratio align="right" aligny="center">keep</aspectratio>
-      <visible>Control.HasFocus(501)</visible>
-    <colordiffuse>FFFFFFFF</colordiffuse></control>
-    <control type="image">
-      <left>820</left>
-      <top>3</top>
-      <width>1100</width>
-      <height>430</height>
-      <texture>$INFO[Container(502).ListItem.Art(fanart)]</texture>
-      <aspectratio align="right" aligny="center">keep</aspectratio>
+      <aspectratio align="center" aligny="top">scale</aspectratio>
       <visible>Control.HasFocus(502)</visible>
     <colordiffuse>FFFFFFFF</colordiffuse></control>
     <control type="image">
       <left>285</left>
       <top>0</top>
       <width>1635</width>
-      <height>438</height>
+      <height>436</height>
       <texture>$INFO[Window.Property(kony.hero.fade)]</texture>
       <aspectratio>stretch</aspectratio>
     </control>

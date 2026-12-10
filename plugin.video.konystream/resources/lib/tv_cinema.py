@@ -550,7 +550,7 @@ class CinemaWindow(xbmcgui.WindowXMLDialog):
 
     def onInit(self):
         assets = {"kony.logo": "logo_kony.png", "kony.nav.focus": "sidebar_focus_060.png",
-                  "kony.hero.fade": "cinema_hero_fade_067.png", "kony.bg": "cinema_bg_060.png",
+                  "kony.hero.fade": "cinema_hero_fade_068.png", "kony.bg": "cinema_bg_060.png",
                   "kony.card.focus": "poster_focus_067.png", "kony.genre.focus": "genre_focus_060.png",
                   "kony.button.focus": "cta_focus_060.png"}
         for key, file in assets.items():

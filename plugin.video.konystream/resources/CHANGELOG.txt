@@ -1,3 +1,10 @@
+KONY STREAM 0.6.8 (10.12.2026)
+- Hero banner: jeden souvisly obrazek pres cely horni blok, bez prekryte samostatne fotky napravo.
+- Vyrez obrazku ukotven nahore, aby byla videt jeho horni cast (spodni cast se muze orezat).
+- Nova plynula tmava maska pod textem, nezakryva pravou cast obrazku.
+- Karty, leve menu, zdroje, navigace a prehravani bez dalsich zmen.
+- Skutecne vykresleni je nutne overit v Kodi.
+
 KONY STREAM 0.6.7 (10.12.2026)
 - Osm zvětšených obrázků v každé ze tří řad, bez popisků a s menšími mezerami.
 - Obrázky zachovávají poměr stran (na výšku i na šířku), bez deformace.
