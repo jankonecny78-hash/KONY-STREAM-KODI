@@ -1,18 +1,16 @@
 {
-  "latest_version": "0.5.2",
-  "released_at": "2026-12-10T18:53:13+00:00",
+  "latest_version": "0.6.0",
+  "released_at": "2026-12-10T19:16:31+00:00",
   "grace_days": 14,
   "release_notes": [
-    "Přepracovaná domovská obrazovka s fotografií vpravo a samostatnou textovou částí bez překrytí.",
-    "Výrazné bílo-fialové zvýraznění fokusované položky horního menu a označení aktivní sekce.",
-    "Více stránek skutečných tematických výběrů ČT, ne jen první stránka s deseti tituly.",
-    "Žánry z redakčních řad ČT (nikoliv kompletní archiv filmů) a jejich samostatné grafické karty.",
-    "Procházení vodorovných řad dolů/nahoru a tlačítko načítání dalších výběrů ČT.",
-    "Všechny položky a popisy jsou v bezpečných rozměrech pro Full HD Kodi.",
-    "Grafické detaily filmů, seriálů, sezón, dílů, herců a filmografie zachovány.",
-    "Stávající ČT HLS InputStream Adaptive, uložený TMDB klíč a uživatelská data beze změny.",
-    "Přehrávání a skutečné vykreslení je nutné ověřit v uživatelově Kodi 20."
+    "Nová nativní hlavní obrazovka Kodi s levým menu a viditelně fokusovanou položkou.",
+    "Filmový hero banner používající skutečné ČT podklady, s přehráváním a detaily.",
+    "Vodorovné řady svislých filmových plakátů, doplňované ověřenými obrázky TMDB podle cache.",
+    "Žánry jsou dostupné na domovské obrazovce i v sekcích Filmy, Seriály a Dokumenty.",
+    "Vodorovné i svislé procházení a načítání dalších výběrů ČT.",
+    "Prima+ a Oneplay jsou zatím pouze připravené nepřipojené zdroje, bez vymyšlených titulů.",
+    "Stávající grafické detaily i přehrávání HLS/DASH zachovány."
   ],
   "free_update": true,
-  "download_url": "https://jankonecny78-hash.github.io/KONY-STREAM-KODI/plugin.video.konystream/plugin.video.konystream-0.5.2.zip"
+  "download_url": "https://jankonecny78-hash.github.io/KONY-STREAM-KODI/plugin.video.konystream/plugin.video.konystream-0.6.0.zip"
 }

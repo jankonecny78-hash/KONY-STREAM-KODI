@@ -140,7 +140,7 @@ def root():
         pass
     if enabled:
         try:
-            from tv_ui import open_tv_home
+            from tv_cinema import open_tv_home
             open_tv_home(ADDON, ROOT, cached_home, cached_show, fav_path(), history_path())
         except Exception as exc:
             log_event("TV GUI", "TV rozhraní selhalo: " + type(exc).__name__)

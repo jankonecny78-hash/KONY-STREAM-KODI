@@ -1,3 +1,12 @@
+KONY STREAM 0.6.0 – CINEMA TV HOME
+---------------------------------
+- Nová filmová domovská obrazovka s jediným levým menu a viditelným fokusem.
+- Široký skutečný ČT banner, zdroje, žánry a rolovatelné řady obalů DVD.
+- Jednotné žánrové dlaždice na domovské obrazovce i v sekcích.
+- Další stránky původních výběrů ČT, žádná vymyšlená videa.
+- Předpřipravené sloty Prima+ a Oneplay jsou označené jako nepřipojené.
+- Původní detaily a funkční přehrávání ČT zůstávají beze změny.
+
 KONY STREAM Kodi 0.5.2 — OPRAVA NAVIGACE A NOVÝCH ŘADŮ
 • Přepracovaná domovská obrazovka s fotografií vpravo a samostatnou textovou částí bez překrytí.
 • Výrazné bílo-fialové zvýraznění fokusované položky horního menu a označení aktivní sekce.

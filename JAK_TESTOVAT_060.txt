@@ -1,0 +1,10 @@
+KONY STREAM TV 0.6.0 – test hlavní obrazovky
+
+1) Kodi → Doplňky → Instalovat ze souboru ZIP.
+2) Vybrat plugin.video.konystream-0.6.0.zip (bez odinstalování).
+3) Spustit KONY STREAM; ověřit, že zmizelo horní menu a levý panel je viditelně fokusovaný.
+4) Projít žánrové karty, horizontální řady svislých plakátů, další výběry, Filmy a Seriály.
+5) Otevřít známý film / seriál a ověřit, že přehrávač 0.4.2 stále funguje.
+6) Prima+ a Oneplay jsou pouze vizuální sloty; tuto verzi nejdřív odladíme podle screenshotu.
+
+GitHub balíček zveřejnit až po kontrole grafiky ve Windows Kodi.
