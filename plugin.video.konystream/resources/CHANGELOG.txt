@@ -1,3 +1,13 @@
+KONY STREAM Kodi 0.4.2 – OPRAVA PŘEHRÁVÁNÍ V KODI 20
+
+• Opraven chybějící povinný parametr manifest_type pro Kodi 20 (Nexus).
+• Pro DASH se používá manifest_type=mpd, pro HLS manifest_type=hls.
+• Oddělené HTTP hlavičky manifestů a segmentů; bez zápisu podepsaných URL do logu.
+• Kodi 21 a Kodi 22 používají kompatibilní nastavení bez zastaralého parametru.
+• Zachovány přepínače HLS Adaptive / FFmpeg a DASH, grafika, ČT katalog, historie a oblíbené.
+• Oprava odstraňuje zjištěnou konfigurační chybu. Reálné přehrávání vyžaduje test na Kodi.
+• DXVA2 není globálně měněno, výsledky závisejí na GPU a ovladačích.
+
 KONY STREAM Kodi 0.4.1 – TEST STABILITY PŘEHRÁVÁNÍ ČT
 
 • Nová možnost přehrávat HLS přes InputStream Adaptive (ve výchozím stavu zapnutá, pokud je doplněk dostupný).

@@ -1,8 +1,15 @@
 {
-  "latest_version": "0.4.1",
-  "released_at": "2026-12-10T17:47:53+00:00",
+  "latest_version": "0.4.2",
+  "released_at": "2026-12-10T17:59:11+00:00",
   "grace_days": 14,
   "release_notes": [
+    "Opraven chybějící povinný parametr manifest_type pro Kodi 20 (Nexus).",
+    "Pro DASH se používá manifest_type=mpd, pro HLS manifest_type=hls.",
+    "Oddělené HTTP hlavičky manifestů a segmentů; bez zápisu podepsaných URL do logu.",
+    "Kodi 21 a Kodi 22 používají kompatibilní nastavení bez zastaralého parametru.",
+    "Zachovány přepínače HLS Adaptive / FFmpeg a DASH, grafika, ČT katalog, historie a oblíbené.",
+    "Oprava odstraňuje zjištěnou konfigurační chybu. Reálné přehrávání vyžaduje test na Kodi.",
+    "DXVA2 není globálně měněno, výsledky závisejí na GPU a ovladačích.",
     "Nová možnost přehrávat HLS přes InputStream Adaptive (ve výchozím stavu zapnutá, pokud je doplněk dostupný).",
     "Lze vypnout a vrátit původní FFmpeg přehrávání HLS.",
     "Přibyla volba preferovat DASH před HLS pro ověření rozdílů na stejném pořadu.",
@@ -10,15 +17,8 @@
     "Grafika KONY STREAM Kodi 0.4.0, katalog ČT, oblíbené a historie beze změny.",
     "Testovací aktualizace; skutečná plynulost vyžaduje ověření na zařízení.",
     "Nová celoobrazovková úvodní obrazovka v Kodi bez WebView.",
-    "Horní menu podle KONY STREAM webu: Domů, Filmy, Seriály, Dokumenty, Kategorie, Můj seznam, Historie.",
-    "Velký banner pořadu, obrázky ČT, vodorovná řada filmových karet.",
-    "Detail pořadu s popisem, sezónami a předáním do původního přehrávače ČT.",
-    "Ovládání klávesnicí i dálkovým ovladačem, souřadnice 1920 × 1080 škálované Kodi.",
-    "Přepínač do původního seznamového režimu v nastavení (TV rozhraní: vypnout).",
-    "ZACHOVÁNO: přehrávání ČT HLS/DASH, historie, oblíbené a aktualizace z GitHubu.",
-    "Filmy, Seriály a Dokumenty zatím filtrují aktuální výběry ČT, ne kompletní archiv.",
-    "Oneplay a Prima+ zůstávají ve vývoji, přihlašovací údaje nejsou v této verzi propojené."
+    "Horní menu podle KONY STREAM webu: Domů, Filmy, Seriály, Dokumenty, Kategorie, Můj seznam, Historie."
   ],
   "free_update": true,
-  "download_url": "https://jankonecny78-hash.github.io/KONY-STREAM-KODI/plugin.video.konystream/plugin.video.konystream-0.4.1.zip"
+  "download_url": "https://jankonecny78-hash.github.io/KONY-STREAM-KODI/plugin.video.konystream/plugin.video.konystream-0.4.2.zip"
 }

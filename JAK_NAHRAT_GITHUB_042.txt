@@ -1,0 +1,15 @@
+KONY STREAM KODI 0.4.2 – KOMPATIBILITA KODI 20
+
+1) Rozbalte KONY_STREAM_GITHUB_042.zip.
+2) Nahrajte OBSAH rozbalene slozky do GitHub repozitare:
+   https://github.com/jankonecny78-hash/KONY-STREAM-KODI/upload/main
+3) Pri nahravani nahraďte existujici soubory; provedte Commit changes do main.
+4) GitHub Pages vychazi z main /docs. Overte version.json = 0.4.2.
+5) V Kodi vyvolejte kontrolu aktualizaci a nainstalujte 0.4.2.
+6) V Kodi 20 je opraven povinny manifest_type pro HLS a DASH.
+7) TEST: InputStream Adaptive HLS = ZAPNUTO, preferovat DASH = VYPNUTO;
+   stejne video nejmene 2 minuty. Potom lze otestovat DASH.
+8) Na tomto Windows PC ponechte DXVA2 VYPNUTE pro srovnatelny test.
+
+Aktualizace jsou vzdy ZDARMA. Prispevek na vyvoj je nezavisly.
+Zachovano graficke rozhrani, historie, oblibene a nastaveni.

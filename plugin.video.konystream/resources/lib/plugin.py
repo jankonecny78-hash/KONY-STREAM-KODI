@@ -345,6 +345,39 @@ def favorite_toggle(show_id, title, image):
     xbmc.executebuiltin("Container.Refresh")
 
 
+def _kodi_major():
+    """Kodi 20 needs a manifest_type property; Kodi 22 removed it."""
+    try:
+        raw = str(xbmc.getInfoLabel("System.BuildVersion"))
+        match = re.match(r"^\s*(\d+)", raw)
+        return int(match.group(1)) if match else 20
+    except (AttributeError, TypeError, ValueError):
+        # Conservative fallback for old Kodi installations.
+        return 20
+
+
+def _configure_adaptive(li, kind):
+    """Apply InputStream Adaptive properties compatible with Kodi 20-22."""
+    major = _kodi_major()
+    li.setProperty("inputstream", "inputstream.adaptive")
+    # Critical compatibility fix: Kodi 20 (Nexus) requires this property,
+    # even with a correctly set MIME type. Kodi 21 deprecates it; Kodi 22
+    # removes it and automatically detects the manifest type.
+    if major <= 20:
+        li.setProperty("inputstream.adaptive.manifest_type", "mpd" if kind == "dash" else "hls")
+    headers = urlencode({
+        "User-Agent": ct.USER_AGENT,
+        "Referer": "https://www.ceskatelevize.cz/ivysilani/",
+    })
+    # Kodi 20 / 21 understand both dedicated header settings. Kodi 22+
+    # additionally supports the unified common_headers setting.
+    li.setProperty("inputstream.adaptive.manifest_headers", headers)
+    li.setProperty("inputstream.adaptive.stream_headers", headers)
+    if major >= 22:
+        li.setProperty("inputstream.adaptive.common_headers", headers)
+    log_event("ČT ADAPTIVE", "Kodi %s, manifest %s; URL a tokeny se nezapisují" % (major, kind))
+
+
 def playback(idec, show_id, title, image, mode="hls"):
     if not ct.valid_id(idec) or not ct.valid_id(show_id):
         raise ct.CTError("Neplatné ID pro přehrávání.")
@@ -366,13 +399,7 @@ def playback(idec, show_id, title, image, mode="hls"):
     li.setContentLookup(False)
     if kind == "dash":
         li.setMimeType("application/dash+xml")
-        li.setProperty("inputstream", "inputstream.adaptive")
-        # Kodi 21+ detects manifest format from MIME type; Kodi 22 removed legacy manifest_type.
-        # Request headers match the public browser integration (no DRM bypass).
-        li.setProperty("inputstream.adaptive.common_headers", urlencode({
-            "User-Agent": ct.USER_AGENT,
-            "Referer": "https://www.ceskatelevize.cz/ivysilani/",
-        }))
+        _configure_adaptive(li, "dash")
         try:
             if not xbmc.getCondVisibility("System.HasAddon(inputstream.adaptive)"):
                 log_event("DASH CHYBA", "Chybí InputStream Adaptive")
@@ -397,11 +424,7 @@ def playback(idec, show_id, title, image, mode="hls"):
         except (AttributeError, TypeError):
             pass
         if use_adaptive and available:
-            li.setProperty("inputstream", "inputstream.adaptive")
-            li.setProperty("inputstream.adaptive.common_headers", urlencode({
-                "User-Agent": ct.USER_AGENT,
-                "Referer": "https://www.ceskatelevize.cz/ivysilani/",
-            }))
+            _configure_adaptive(li, "hls")
             log_event("ČT HLS", "Přehrávač InputStream Adaptive")
         else:
             log_event("ČT HLS", "Přehrávač vestavěný FFmpeg" +

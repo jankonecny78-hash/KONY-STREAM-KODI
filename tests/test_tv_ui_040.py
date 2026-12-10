@@ -156,7 +156,7 @@ class TestTVUI(unittest.TestCase):
         ids = {int(x.get('id')) for x in window.findall('.//control') if x.get('id')}
         self.assertTrue({101,102,103,104,105,106,107,108,109,250,500}.issubset(ids))
         addon = ET.parse(ROOT / 'plugin.video.konystream/addon.xml').getroot()
-        self.assertEqual(addon.get('version'), '0.4.1')
+        self.assertEqual(addon.get('version'), '0.4.2')
         self.assertIn('tv_ui', (ROOT/'plugin.video.konystream/resources/settings.xml').read_text(encoding='utf-8'))
 
 

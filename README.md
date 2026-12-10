@@ -1,12 +1,12 @@
-# Testovací oprava stability ČT 0.4.1
+# Kodi 0.4.2 – kompatibilita přehrávání s Kodi 20
 
-Při používání ČT v KONY STREAM se některým uživatelům pravidelně zasekává obraz, zatímco zvuk jde dál. Nová volba v nastavení zpřístupňuje HLS přes InputStream Adaptive a volitelně DASH. Toto je testovací alternativní metoda přehrávání, nikoli garantované odstranění problému.
+Při používání ČT v KONY STREAM se některým uživatelům pravidelně zasekává obraz, zatímco zvuk jde dál. Verze 0.4.2 opravuje parametr `inputstream.adaptive.manifest_type`, který Kodi 20 vyžaduje; 0.4.1 jej chybně vynechala. Volba HLS přes InputStream Adaptive a volitelně DASH zůstává dostupná. Toto je testovací alternativní metoda přehrávání, nikoli garantované odstranění problému.
 
 **Doporučený test:** Nastavení doplňku → „Přehrávat ČT HLS přes InputStream Adaptive“ ZAPNUTO, „ČT: upřednostnit DASH“ VYPNUTO. Přehraj stejný pořad alespoň 2 minuty. Potom srovnej s FFmpeg (vypnout první přepínač) nebo DASH (zapnout druhý přepínač).
 
 **Nevypínej globální hardwarovou akceleraci automaticky všem uživatelům**. DXVA2 je systémové nastavení Kodi a výsledek závisí na ovladači, GPU a kodeku. Na tomto konkrétním Windows PC uživatel pozoroval zlepšení po jejím vypnutí.
 
-# KONY STREAM pro Kodi (vývojová verze 0.4.1)
+# KONY STREAM pro Kodi (vývojová verze 0.4.2)
 
 Neoficiální testovací doplněk pro Kodi 19+ (Python 3). Projekt je ve vývoji. Přehrávání ČT zatím **nebylo potvrzeno na všech zařízeních**. Prima+ a Oneplay zatím **nemají funkční přihlášení ani přehrávání**, pouze konfiguraci.
 
