@@ -1,13 +1,12 @@
 {
-  "latest_version": "0.6.8",
-  "released_at": "2026-12-10T21:16:15+00:00",
+  "latest_version": "0.6.9",
+  "released_at": "2026-12-10T21:19:30+00:00",
   "grace_days": 14,
   "release_notes": [
-    "Hlavní fotografie znovu vyplňuje celý horní banner, bez svislého předělu.",
-    "Výřez obrázku ukotven nahoře; nahoře více vidět, oříznutí případně až dole.",
-    "Jemný přechod do tmavého pozadí u textu, pravá část fotografie čistá.",
-    "Plakátky bez názvů, žánry vpravo, levé menu a přehrávání beze změny."
+    "Hlavní fotografie stále vyplňuje celý horní banner, bez svislého předělu.",
+    "Výřez fotografie je nyní vycentrovaný svisle i vodorovně, místo ukotvení nahoře.",
+    "Plynulé ztmavení vlevo, zvětšené plakátky bez názvů a ovládání zůstávají stejné."
   ],
   "free_update": true,
-  "download_url": "https://jankonecny78-hash.github.io/KONY-STREAM-KODI/plugin.video.konystream/plugin.video.konystream-0.6.8.zip"
+  "download_url": "https://jankonecny78-hash.github.io/KONY-STREAM-KODI/plugin.video.konystream/plugin.video.konystream-0.6.9.zip"
 }

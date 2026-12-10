@@ -21,7 +21,7 @@
       <width>1635</width>
       <height>436</height>
       <texture>$INFO[Window.Property(kony.hero.image)]</texture>
-      <aspectratio align="center" aligny="top">scale</aspectratio>
+      <aspectratio align="center" aligny="center">scale</aspectratio>
       <visible>!Control.HasFocus(500) + !Control.HasFocus(501) + !Control.HasFocus(502)</visible>
     <colordiffuse>FFFFFFFF</colordiffuse></control>
     <control type="image">
@@ -30,7 +30,7 @@
       <width>1635</width>
       <height>436</height>
       <texture>$INFO[Container(500).ListItem.Art(fanart)]</texture>
-      <aspectratio align="center" aligny="top">scale</aspectratio>
+      <aspectratio align="center" aligny="center">scale</aspectratio>
       <visible>Control.HasFocus(500)</visible>
     <colordiffuse>FFFFFFFF</colordiffuse></control>
     <control type="image">
@@ -39,7 +39,7 @@
       <width>1635</width>
       <height>436</height>
       <texture>$INFO[Container(501).ListItem.Art(fanart)]</texture>
-      <aspectratio align="center" aligny="top">scale</aspectratio>
+      <aspectratio align="center" aligny="center">scale</aspectratio>
       <visible>Control.HasFocus(501)</visible>
     <colordiffuse>FFFFFFFF</colordiffuse></control>
     <control type="image">
@@ -48,7 +48,7 @@
       <width>1635</width>
       <height>436</height>
       <texture>$INFO[Container(502).ListItem.Art(fanart)]</texture>
-      <aspectratio align="center" aligny="top">scale</aspectratio>
+      <aspectratio align="center" aligny="center">scale</aspectratio>
       <visible>Control.HasFocus(502)</visible>
     <colordiffuse>FFFFFFFF</colordiffuse></control>
     <control type="image">
